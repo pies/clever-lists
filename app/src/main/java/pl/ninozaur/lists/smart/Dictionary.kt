@@ -16,7 +16,7 @@ package pl.ninozaur.lists.smart
  * A brand under several headings belongs to all of them ("Hortex": drinks and frozen); brands
  * under `# ANY` (shops' own brands on everything) go with any product. Other `#` lines are comments.
  */
-class Entry(val category: Category, val pl: List<String>, val en: List<String>, val brand: Boolean = false) {
+class Entry(val category: Category, val pl: List<String>, val en: List<String>, val brand: Boolean = false, val learned: Boolean = false) {
   /** All sections it can be in; more than one only for brands. */
   var categories: Set<Category> = setOf(category)
 
@@ -54,6 +54,35 @@ object Dictionary {
   val byStem: Map<String, List<Form>> get() = data().byStem
   /** Numbered forms by the words before the number ("worki na smieci"), longest ending first. */
   val wildcards: Map<String, List<Wildcard>> get() = data().wildcards
+
+  /** What the user taught by correcting items: product names (kept whole and written their way)
+   *  and misheard phrases with what they should be. Checked before the built-in words. */
+  @Volatile private var learned: Map<String, List<Form>> = emptyMap()
+
+  /** Learned forms keyed by their first word, longest first. */
+  val learnedByFirstWord: Map<String, List<Form>> get() = learned
+
+  /** Replaces the learned layer. [products]: name → section; [aliases]: misheard phrase → name. */
+  fun setLearned(products: Map<String, Category>, aliases: Map<String, String>) {
+    val forms = mutableListOf<Form>()
+    val entries = products.mapValues { (name, c) -> Entry(c, listOf(name), listOf(name), learned = true) }
+    fun add(phrase: String, e: Entry) {
+      val words = productKey(phrase).split(" ").filter { it.isNotEmpty() }
+      if (words.isNotEmpty()) { forms += Form(words, true, e); forms += Form(words, false, e) }
+    }
+    entries.forEach { (name, e) -> add(name, e) }
+    aliases.forEach { (said, name) ->
+      add(said, entries[name] ?: Entry(products[name] ?: Category.OTHER, listOf(name), listOf(name), learned = true))
+    }
+    learned = forms.groupBy { it.words.first() }.mapValues { (_, v) -> v.sortedByDescending { it.words.size } }
+  }
+
+  /** True if [name] is exactly one built-in product ("Mleko", "jabłek"), not words it doesn't know. */
+  fun isKnownProduct(name: String): Boolean {
+    val words = productKey(name).split(" ").filter { it.isNotEmpty() }
+    if (words.isEmpty()) return false
+    return byFirstWord[words[0]]?.any { it.words == words && !it.entry.brand } == true || (words.size == 1 && Matcher.stemAt(words[0]) != null)
+  }
 
   /** The word without its final vowels: "kawa" → "kaw", "pomidor" → "pomidor". */
   fun stem(word: String): String = word.trimEnd('a', 'e', 'i', 'o', 'u', 'y')

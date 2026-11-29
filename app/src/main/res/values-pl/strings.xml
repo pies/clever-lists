@@ -73,4 +73,9 @@
   <string name="cat_BABY">Dla dziecka</string>
   <string name="cat_PETS">Zwierzęta</string>
   <string name="cat_OTHER">Inne</string>
+  <string name="learned_title">Zapamiętane z Twoich poprawek</string>
+  <string name="learned_hint">Wpisane nazwy i wybrane działy. Dotknij ✕, żeby zapomnieć.</string>
+  <string name="learned_empty">Jeszcze nic. Zmień nazwę albo dział pozycji, a pojawi się tutaj.</string>
+  <string name="forget">Zapomnij</string>
+  <string name="split_hint">Przecinki dzielą na osobne pozycje</string>
 </resources>

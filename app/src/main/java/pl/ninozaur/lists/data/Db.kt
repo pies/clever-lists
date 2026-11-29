@@ -46,6 +46,17 @@ data class ProductEntity(
   val userCategory: Boolean = false,
   val uses: Int = 0,
   val lastUsed: Long = 0,
+  /** The user wrote this name when correcting an item: it's kept whole and written their way. */
+  @ColumnInfo(defaultValue = "0") val learned: Boolean = false,
+)
+
+/** A phrase the app got wrong (often misheard) and the name the user corrected it to. */
+@Entity(tableName = "aliases")
+data class AliasEntity(
+  @PrimaryKey val key: String,
+  val said: String,
+  val name: String,
+  val createdAt: Long = System.currentTimeMillis(),
 )
 
 data class ListSummary(
@@ -83,13 +94,24 @@ interface ListDao {
   @Query("UPDATE items SET category = :category WHERE key = :key AND category IS NOT NULL") suspend fun recategorize(key: String, category: String)
 
   @Query("SELECT * FROM products WHERE key = :key") suspend fun product(key: String): ProductEntity?
-  @Query("SELECT * FROM products WHERE userCategory") suspend fun learned(): List<ProductEntity>
+  @Query("SELECT * FROM products WHERE userCategory OR learned") suspend fun learned(): List<ProductEntity>
+  @Query("SELECT * FROM products WHERE userCategory OR learned ORDER BY name COLLATE NOCASE") fun learnedFlow(): Flow<List<ProductEntity>>
+  @Query("UPDATE products SET learned = 0, userCategory = 0 WHERE key = :key") suspend fun forgetProduct(key: String)
+
+  @Query("SELECT * FROM aliases") suspend fun aliases(): List<AliasEntity>
+  @Query("SELECT * FROM aliases ORDER BY said COLLATE NOCASE") fun aliasesFlow(): Flow<List<AliasEntity>>
+  @Upsert suspend fun upsertAlias(a: AliasEntity)
+  @Query("DELETE FROM aliases WHERE key = :key") suspend fun deleteAlias(key: String)
   @Upsert suspend fun upsertProduct(p: ProductEntity)
   @Query("SELECT * FROM products WHERE key LIKE :prefix || '%' OR key LIKE '% ' || :prefix || '%' ORDER BY uses DESC, lastUsed DESC LIMIT 8")
   suspend fun suggest(prefix: String): List<ProductEntity>
 }
 
-@Database(entities = [ListEntity::class, ItemEntity::class, ProductEntity::class], version = 1)
+@Database(
+  entities = [ListEntity::class, ItemEntity::class, ProductEntity::class, AliasEntity::class],
+  version = 2,
+  autoMigrations = [AutoMigration(from = 1, to = 2)],
+)
 @TypeConverters(Converters::class)
 abstract class AppDb : RoomDatabase() {
   abstract fun dao(): ListDao

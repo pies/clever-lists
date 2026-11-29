@@ -8,15 +8,18 @@ object Matcher {
 
   /** The longest product phrase that starts at word [i], or null. */
   fun at(words: List<String>, i: Int): Match? {
-    Dictionary.byFirstWord[words[i]]?.firstOrNull { f ->
-      i + f.words.size <= words.size && f.words.indices.all { words[i + it] == f.words[it] }
-    }?.let { return Match(i, it.words.size, it, true) }
+    fun fits(f: Form) = i + f.words.size <= words.size && f.words.indices.all { words[i + it] == f.words[it] }
+    // What the user taught wins over the built-in words when at least as long.
+    val learned = Dictionary.learnedByFirstWord[words[i]]?.firstOrNull(::fits)
+    val builtIn = Dictionary.byFirstWord[words[i]]?.firstOrNull(::fits)
+    val best = if (learned != null && (builtIn == null || learned.words.size >= builtIn.words.size)) learned else builtIn
+    best?.let { return Match(i, it.words.size, it, true) }
     return stemAt(words[i])?.let { Match(i, 1, it, false) }
   }
 
   /** A single-word product the word is an unlisted form of ("pomidorków" → pomidory), not counting
    *  adjectives made from it ("pomidorowa"). */
-  private fun stemAt(word: String): Form? {
+  fun stemAt(word: String): Form? {
     for (cut in word.length downTo 3) {
       val stem = word.substring(0, cut)
       val forms = Dictionary.byStem[stem] ?: continue

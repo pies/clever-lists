@@ -271,6 +271,8 @@ object ItemParser {
     val kept = words.dropWhile { it.norm in fillers || it.norm in joiners }.dropLastWhile { it.norm in joiners }
     if (kept.isEmpty()) return null
     val norms = kept.map { it.norm }
+    // Exactly something the user taught: write it their way ("kale sony" → "Kalesony").
+    Matcher.at(norms, 0)?.takeIf { it.form.entry.learned && it.length == norms.size }?.let { return it.form.entry.pl.first().capitalised() }
     // One known word said in another grammatical form ("jabłek", "kawę"): write its list form.
     val text = if (norms.size == 1) listForm(norms[0]) ?: kept[0].raw else {
       // Brands in their own spelling ("coca cola" → "Coca-Cola"), other words as said.

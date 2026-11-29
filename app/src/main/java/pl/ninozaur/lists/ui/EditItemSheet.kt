@@ -42,7 +42,8 @@ fun EditItemSheet(
     Column(Modifier.padding(horizontal = 20.dp).padding(bottom = 24.dp).verticalScroll(rememberScrollState()),
       verticalArrangement = Arrangement.spacedBy(12.dp)) {
       Text(stringResource(R.string.edit_item), style = MaterialTheme.typography.titleLarge)
-      OutlinedTextField(name, { name = it }, Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.name)) }, singleLine = true)
+      OutlinedTextField(name, { name = it }, Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.name)) }, singleLine = true,
+        supportingText = if (',' in name) { { Text(stringResource(R.string.split_hint)) } } else null)
       if (shopping) {
         OutlinedTextField(qty, { qty = it }, Modifier.width(140.dp), label = { Text(stringResource(R.string.amount)) }, singleLine = true,
           keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal))

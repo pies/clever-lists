@@ -85,7 +85,7 @@ fun ListScreen(repo: Repository, listId: Long, back: () -> Unit) {
   suspend fun add(text: String): AddResult? {
     val kind = list?.kind ?: return null
     return if (kind == ListKind.SHOPPING) {
-      val parsed = ItemParser.parseShopping(text, voicePolish)
+      val parsed = repo.parseShopping(text, voicePolish)
       if (parsed.isEmpty()) null else repo.addShopping(listId, parsed, voicePolish)
     } else {
       val tasks = ItemParser.parseTodo(text)
@@ -219,7 +219,10 @@ fun ListScreen(repo: Repository, listId: Long, back: () -> Unit) {
 
   editing?.let { item ->
     EditItemSheet(repo, item, shopping, dismiss = { editing = null },
-      save = { updated, remember -> editing = null; scope.launch { repo.saveItem(updated, remember) } },
+      save = { updated, remember ->
+        editing = null
+        scope.launch { repo.saveItem(item, updated, remember, list?.kind ?: ListKind.SHOPPING) }
+      },
       delete = { editing = null; scope.launch { repo.dao.deleteItems(listOf(item.id)) } })
   }
   if (renaming) list?.let { l ->
