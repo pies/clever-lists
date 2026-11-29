@@ -47,7 +47,8 @@ fun StoreLogo(name: String, chain: String?, size: Dp = 24.dp) {
   }
   val shape = RoundedCornerShape(size / 4)
   if (image != null) {
-    Image(image, name, Modifier.size(size).clip(shape))
+    // White behind it: some logos are see-through and vanish on the dark theme (Żabka).
+    Image(image, name, Modifier.size(size).clip(shape).background(Color.White))
   } else {
     val hue = (productKey(name).hashCode().mod(360)).toFloat()
     Box(Modifier.size(size).clip(shape).background(Color.hsl(hue, 0.55f, 0.45f)), contentAlignment = Alignment.Center) {

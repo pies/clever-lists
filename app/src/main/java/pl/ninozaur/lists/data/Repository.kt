@@ -191,6 +191,12 @@ class Repository(context: Context) {
     refreshLearned()
   }
 
+  /** Puts an item in a store (null: the grocery store); its product goes there from now on. */
+  suspend fun moveToStore(item: ItemEntity, storeId: Long?) = db.withTransaction {
+    dao.updateItem(item.copy(storeId = storeId))
+    dao.product(item.key)?.let { dao.upsertProduct(it.copy(storeId = storeId)) }
+  }
+
   /** Forgets what was learned about a product (its name and its section). */
   suspend fun forgetProduct(key: String) { dao.forgetProduct(key); refreshLearned() }
 

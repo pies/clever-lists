@@ -10,6 +10,10 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.unit.DpOffset
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
@@ -71,10 +75,7 @@ fun ListScreen(repo: Repository, listId: Long, back: () -> Unit) {
   var showChecked by rememberSaveable { mutableStateOf(true) }
   val stores by repo.dao.storesFlow().collectAsState(initial = emptyList())
   val storeById = stores.associateBy { it.id }
-  // Shopping in one store: its items and the grocery store's (not put in a store); the other stores' are hidden.
-  // The grocery store alone shows only its own.
-  var storeFilter by rememberSaveable { mutableStateOf<Long?>(null) }
-  val inStore = storeFilter?.takeIf { it in storeById || it == GROCERY }
+  // Each item is in a store's section; those not put in one are in the grocery store.
   val storeOf = { item: ItemEntity -> item.storeId?.takeIf { it in storeById } ?: GROCERY }
 
   // Adding: text typed or said is split into items. One snackbar per add, with undo.
@@ -187,15 +188,8 @@ fun ListScreen(repo: Repository, listId: Long, back: () -> Unit) {
       }
     },
   ) { pad ->
-    val shown = when (inStore) {
-      null -> items
-      GROCERY -> items.filter { storeOf(it) == GROCERY }
-      else -> items.filter { storeOf(it) == GROCERY || storeOf(it) == inStore }
-    }
-    // Badges only tell stores apart: none while everything is in the grocery store.
-    val mixed = items.any { storeOf(it) != GROCERY }
-    val open = shown.filter { !it.checked }
-    val done = shown.filter { it.checked }.sortedByDescending { it.checkedAt ?: 0 }
+    val open = items.filter { !it.checked }
+    val done = items.filter { it.checked }.sortedByDescending { it.checkedAt ?: 0 }
     if (items.isEmpty() && list != null) {
       Box(Modifier.fillMaxSize().padding(pad).padding(32.dp), contentAlignment = Alignment.Center) {
         Text(stringResource(R.string.empty_list), style = MaterialTheme.typography.bodyLarge,
@@ -203,34 +197,24 @@ fun ListScreen(repo: Repository, listId: Long, back: () -> Unit) {
       }
     }
     LazyColumn(Modifier.fillMaxSize().padding(pad), contentPadding = PaddingValues(bottom = 16.dp)) {
-      if (shopping && stores.isNotEmpty() && items.isNotEmpty()) item(key = "stores") {
-        val counts = items.filter { !it.checked }.groupingBy { storeOf(it) }.eachCount()
-        LazyRow(contentPadding = PaddingValues(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-          item { FilterChip(inStore == null, { storeFilter = null }, { Text(stringResource(R.string.all_stores)) }) }
-          item {
-            val n = counts[GROCERY]
-            val label = stringResource(R.string.any_store)
-            FilterChip(inStore == GROCERY, { storeFilter = if (inStore == GROCERY) null else GROCERY },
-              { Text(if (n != null) "$label $n" else label) }, leadingIcon = { GroceryLogo(20.dp) })
-          }
-          items(stores, key = { it.id }) { st ->
-            val n = counts[st.id]
-            FilterChip(inStore == st.id, { storeFilter = if (inStore == st.id) null else st.id },
-              { Text(if (n != null) "${st.name} $n" else st.name) }, leadingIcon = { StoreLogo(st, 20.dp) })
-          }
-        }
-      }
       val row: @Composable (ItemEntity) -> Unit = { item ->
-        ItemRow(item, uiPolish, mixed && storeOf(item) != inStore, storeById[item.storeId],
+        ItemRow(item, uiPolish, if (shopping) stores else null,
+          move = { to -> scope.launch { repo.moveToStore(item, to) } },
           toggle = { scope.launch { repo.setChecked(item, !item.checked) } },
           edit = { editing = item },
           delete = { scope.launch { repo.dao.deleteItems(listOf(item.id)) } })
       }
       if (shopping) {
-        val groups = open.groupBy { Category.of(it.category) ?: Category.OTHER }
-        order.filter { it in groups }.forEach { c ->
-          stickyHeader(key = "h-${c.name}") { SectionHeader("${categoryEmoji(c)}  ${categoryLabel(c)}") }
-          items(groups.getValue(c), key = { it.id }) { Box(Modifier.animateItem()) { row(it) } }
+        // Stores in the user's order, the grocery store first; in each, the sections in shop order.
+        val byStore = open.groupBy(storeOf)
+        (listOf(GROCERY) + stores.map { it.id }).filter { it in byStore }.forEach { sid ->
+          val inStore = byStore.getValue(sid)
+          stickyHeader(key = "s-$sid") { StoreHeader(storeById[sid], inStore.size) }
+          val groups = inStore.groupBy { Category.of(it.category) ?: Category.OTHER }
+          order.filter { it in groups }.forEach { c ->
+            item(key = "h-$sid-${c.name}") { SectionHeader("${categoryEmoji(c)}  ${categoryLabel(c)}") }
+            items(groups.getValue(c), key = { it.id }) { Box(Modifier.animateItem()) { row(it) } }
+          }
         }
       } else {
         items(open, key = { it.id }) { Box(Modifier.animateItem()) { row(it) } }
@@ -271,6 +255,19 @@ fun ListScreen(repo: Repository, listId: Long, back: () -> Unit) {
 }
 
 @Composable
+private fun StoreHeader(store: StoreEntity?, count: Int) {
+  Surface(color = MaterialTheme.colorScheme.surfaceContainer, modifier = Modifier.fillMaxWidth()) {
+    Row(Modifier.padding(16.dp, 10.dp), verticalAlignment = Alignment.CenterVertically) {
+      StoreLogo(store, 28.dp)
+      Spacer(Modifier.width(12.dp))
+      Text(store?.name ?: stringResource(R.string.any_store), Modifier.weight(1f), style = MaterialTheme.typography.titleMedium,
+        fontWeight = FontWeight.SemiBold)
+      Text("$count", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+  }
+}
+
+@Composable
 private fun SectionHeader(text: String) {
   Text(text, Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surface).padding(16.dp, 14.dp, 16.dp, 4.dp),
     style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.SemiBold)
@@ -278,8 +275,15 @@ private fun SectionHeader(text: String) {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun ItemRow(item: ItemEntity, polish: Boolean, showStore: Boolean, store: StoreEntity?, toggle: () -> Unit, edit: () -> Unit, delete: () -> Unit) {
+private fun ItemRow(
+  item: ItemEntity, polish: Boolean,
+  /** Stores it can be moved to, by holding it; null on to-do lists. */
+  stores: List<StoreEntity>?, move: (Long?) -> Unit,
+  toggle: () -> Unit, edit: () -> Unit, delete: () -> Unit,
+) {
   val state = rememberSwipeToDismissBoxState()
+  var moving by remember { mutableStateOf(false) }
+  val haptics = LocalHapticFeedback.current
   SwipeToDismissBox(state,
     backgroundContent = {
       Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.errorContainer).padding(horizontal = 24.dp),
@@ -289,19 +293,31 @@ private fun ItemRow(item: ItemEntity, polish: Boolean, showStore: Boolean, store
     },
     onDismiss = { delete() },
   ) {
-    Row(Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surface).clickable(onClick = edit)
+    Box {
+    Row(Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surface)
+      .combinedClickable(onClick = edit, onLongClick = if (stores == null) null else ({
+        haptics.performHapticFeedback(HapticFeedbackType.LongPress); moving = true }))
       .padding(start = 4.dp, end = 16.dp), verticalAlignment = Alignment.CenterVertically) {
       Checkbox(item.checked, { toggle() })
       Text(item.name, Modifier.weight(1f).padding(vertical = 12.dp), style = MaterialTheme.typography.bodyLarge,
         textDecoration = if (item.checked) TextDecoration.LineThrough else null,
         color = if (item.checked) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface)
-      if (showStore) { StoreLogo(store, 22.dp); Spacer(Modifier.width(8.dp)) }
       val amount = amountText(item.quantity, item.unit, polish)
       if (amount.isNotEmpty()) {
         Surface(shape = CircleShape, color = MaterialTheme.colorScheme.secondaryContainer) {
           Text(amount, Modifier.padding(horizontal = 10.dp, vertical = 3.dp), style = MaterialTheme.typography.labelLarge)
         }
       }
+    }
+    if (stores != null) DropdownMenu(moving, { moving = false }, offset = DpOffset(48.dp, 0.dp)) {
+      Text(stringResource(R.string.move_to), Modifier.padding(16.dp, 8.dp), style = MaterialTheme.typography.labelLarge,
+        color = MaterialTheme.colorScheme.onSurfaceVariant)
+      val here = item.storeId?.takeIf { id -> stores.any { it.id == id } }
+      (listOf<StoreEntity?>(null) + stores).filter { it?.id != here }.forEach { st ->
+        DropdownMenuItem({ Text(st?.name ?: stringResource(R.string.any_store)) }, { moving = false; move(st?.id) },
+          leadingIcon = { StoreLogo(st, 24.dp) })
+      }
+    }
     }
   }
 }
