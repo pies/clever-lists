@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Themed-icon version: one colour, the clipboard cut out of the bulb.
+     Made by design/icon/make_launcher.py; edit that, not this. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+  <group android:scaleX="1.0" android:scaleY="1.0" android:translateX="0.00" android:translateY="0.25">
+    <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd" android:pathData="M44,68 C44,61 34,57 34,46 A20,20 0 1,1 74,46 C74,57 64,61 64,68 Z M44.70,32.00 H63.30 A2.20,2.20 0 0,1 65.50,34.20 V58.80 A2.20,2.20 0 0,1 63.30,61.00 H44.70 A2.20,2.20 0 0,1 42.50,58.80 V34.20 A2.20,2.20 0 0,1 44.70,32.00 Z"/>
+    <path android:fillColor="#FFFFFFFF" android:pathData="M47.70,38.80 H59.80 A1.20,1.20 0 0,1 61.00,40.00 V42.00 A1.20,1.20 0 0,1 59.80,43.20 H47.70 A1.20,1.20 0 0,1 46.50,42.00 V40.00 A1.20,1.20 0 0,1 47.70,38.80 Z M47.70,45.30 H59.80 A1.20,1.20 0 0,1 61.00,46.50 V48.50 A1.20,1.20 0 0,1 59.80,49.70 H47.70 A1.20,1.20 0 0,1 46.50,48.50 V46.50 A1.20,1.20 0 0,1 47.70,45.30 Z M47.70,51.80 H59.80 A1.20,1.20 0 0,1 61.00,53.00 V55.00 A1.20,1.20 0 0,1 59.80,56.20 H47.70 A1.20,1.20 0 0,1 46.50,55.00 V53.00 A1.20,1.20 0 0,1 47.70,51.80 Z"/>
+    <path android:fillColor="#FFFFFFFF" android:pathData="M46.50,68.00 H61.50 A2.50,2.50 0 0,1 64.00,70.50 V70.50 A2.50,2.50 0 0,1 61.50,73.00 H46.50 A2.50,2.50 0 0,1 44.00,70.50 V70.50 A2.50,2.50 0 0,1 46.50,68.00 Z M47.25,73.00 H60.75 A2.25,2.25 0 0,1 63.00,75.25 V75.25 A2.25,2.25 0 0,1 60.75,77.50 H47.25 A2.25,2.25 0 0,1 45.00,75.25 V75.25 A2.25,2.25 0 0,1 47.25,73.00 Z M48,77.5 H60 L57,81.5 H51 Z"/>
+  </group>
+</vector>
