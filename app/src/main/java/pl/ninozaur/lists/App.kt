@@ -7,6 +7,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import pl.ninozaur.lists.data.ListKind
 import pl.ninozaur.lists.data.Repository
+import pl.ninozaur.lists.smart.Dictionary
 
 class App : Application() {
   lateinit var repo: Repository
@@ -14,6 +15,9 @@ class App : Application() {
 
   override fun onCreate() {
     super.onCreate()
+    Dictionary.source = {
+      assets.open("products.txt").bufferedReader().readText() to assets.open("brands.txt").bufferedReader().readText()
+    }
     repo = Repository(this)
     // First start: one shopping list and one to-do list, so there's somewhere to add things.
     val sp = getSharedPreferences("prefs", MODE_PRIVATE)

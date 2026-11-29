@@ -58,7 +58,9 @@ class Categorizer(private val learned: (String) -> Category? = { null }) {
   companion object {
     /** The match that names the product: the longest phrase; then exact over guessed; then by
      *  language, the first (Polish) or last (English). */
-    fun head(matches: List<Match>, polishHint: Boolean): Match {
+    fun head(all: List<Match>, polishHint: Boolean): Match {
+      // A product names the section better than its brand ("Lavazza kawa" → coffee).
+      val matches = all.filter { !it.form.entry.brand }.ifEmpty { all }
       val polish = languageOf(matches) ?: polishHint
       val best = matches.maxOf { it.length }
       val candidates = matches.filter { it.length == best }.let { c -> c.filter { it.exact }.ifEmpty { c } }
@@ -67,8 +69,9 @@ class Categorizer(private val learned: (String) -> Category? = { null }) {
 
     /** True if the products found are only Polish words, false if only English, null if unclear. */
     fun languageOf(matches: List<Match>): Boolean? {
-      val pl = matches.any { m -> m.form.polish && !hasOtherSide(m, false) }
-      val en = matches.any { m -> !m.form.polish && !hasOtherSide(m, true) }
+      val words = matches.filter { !it.form.entry.brand }
+      val pl = words.any { m -> m.form.polish && !hasOtherSide(m, false) }
+      val en = words.any { m -> !m.form.polish && !hasOtherSide(m, true) }
       return if (pl && !en) true else if (en && !pl) false else null
     }
 

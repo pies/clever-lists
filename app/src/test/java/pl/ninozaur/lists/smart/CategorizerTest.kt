@@ -5,6 +5,8 @@ import org.junit.Test
 import pl.ninozaur.lists.smart.Category.*
 
 class CategorizerTest {
+  init { TestData.load() }
+
   private val c = Categorizer()
 
   @Test fun polish() {
@@ -24,6 +26,14 @@ class CategorizerTest {
       "frozen peas" to FROZEN, "orange juice" to DRINKS, "chicken breasts" to MEAT, "peanut butter" to BREAKFAST,
       "toilet paper" to HOUSEHOLD, "red wine" to ALCOHOL, "sourdough" to BAKERY, "smoked salmon" to FISH,
     ).forEach { (name, cat) -> assertEquals(name, cat, c.categorize(name, false)) }
+  }
+
+  @Test fun brands() {
+    mapOf(
+      "Persil" to HOUSEHOLD, "Lavazza kawa" to BREAKFAST, "Pilos" to DAIRY, "Pikok parówki" to MEAT, "Tyskie" to ALCOHOL,
+      "Żywiec Zdrój" to DRINKS, "Milka" to SNACKS, "Pampers" to BABY, "Whiskas" to PETS, "Nivea krem" to PERSONAL,
+      "masło Carrefour Classic" to DAIRY, "Szamamm" to CHILLED, "W5" to HOUSEHOLD, "Freshona" to FROZEN,
+    ).forEach { (name, cat) -> assertEquals(name, cat, c.categorize(name, true)) }
   }
 
   @Test fun learnedWins() = assertEquals(SNACKS, Categorizer { if (it == "mleko") SNACKS else null }.categorize("Mleko"))

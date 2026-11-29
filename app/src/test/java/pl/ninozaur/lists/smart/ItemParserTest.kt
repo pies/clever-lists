@@ -4,6 +4,8 @@ import org.junit.Assert.assertEquals
 import org.junit.Test
 
 class ItemParserTest {
+  init { TestData.load() }
+
   private fun pl(text: String) = ItemParser.parseShopping(text, polish = true).map { show(it) }
   private fun en(text: String) = ItemParser.parseShopping(text, polish = false).map { show(it) }
   private fun show(p: ParsedItem) = listOfNotNull(p.quantity?.let { if (it % 1.0 == 0.0) it.toInt().toString() else it.toString() }, p.unit?.name, p.name).joinToString(" ")
@@ -28,6 +30,23 @@ class ItemParserTest {
   @Test fun polishUnknownThenAdjective() = assertEquals(listOf("Mleko", "Skarpetki wełniane"), pl("mleko skarpetki wełniane"))
   @Test fun polishMidFiller() = assertEquals(listOf("Mleko", "Chleb"), pl("mleko kup chleb"))
   @Test fun englishUnknownAfter() = assertEquals(listOf("Milk", "Socks", "Bread"), en("milk socks bread"))
+
+  @Test fun brandAfterProduct() = assertEquals(listOf("Kawa Lavazza", "Mleko Łaciate", "Chleb"), pl("kawa lavazza mleko łaciate chleb"))
+  @Test fun brandBeforeProduct() = assertEquals(listOf("Pilos jogurt", "Pepsi"), pl("pilos jogurt pepsi"))
+  @Test fun brandsAlone() = assertEquals(listOf("Coca-Cola", "Persil", "Pampers"), pl("coca cola persil pampers"))
+  @Test fun brandOtherKind() = assertEquals(listOf("Chleb", "Pepsi"), pl("chleb pepsi"))
+  @Test fun shopBrand() = assertEquals(listOf("Masło Carrefour Classic", "Jajka"), pl("masło carrefour classic jajka"))
+  @Test fun unitWordProduct() = assertEquals(listOf("Worki na śmieci", "2 BAG Ziemniaki"), pl("worki na śmieci dwa worki ziemniaków"))
+  @Test fun newProducts() = assertEquals(listOf("Kalesony", "Skarpetki", "Tahini", "Ser halloumi"), pl("kalesony skarpetki tahini ser halloumi"))
+
+  @Test fun doughnutsNotPacks() = assertEquals(listOf("2 Pączki", "1 PACK Makaron"), pl("dwa pączki paczka makaronu"))
+
+  @Test fun sizeInName() = assertEquals(listOf("Worki na śmieci 60l", "Worki na śmieci 120l", "2 Mleko 3,2%"),
+    pl("worki na śmieci 60l worki na śmieci sto dwadzieścia litrów dwa mleka 3,2%"))
+  @Test fun sizeSpoken() = assertEquals(listOf("2 Mleko 2%", "Śmietana 18%", "Pieluchy rozmiar 4"),
+    pl("dwa mleka dwa procent śmietana osiemnaście procent pieluchy rozmiar cztery"))
+  @Test fun sizeNotAmount() = assertEquals(listOf("Mleko", "2 L Woda"), pl("mleko 2 litry wody"))
+  @Test fun bigNumbers() = assertEquals(listOf("125 G Masło"), pl("sto dwadzieścia pięć gram masła"))
 
   @Test fun englishNoCommas() = assertEquals(listOf("Milk", "2 KG Apples", "Bread"), en("milk two kilos of apples bread"))
   @Test fun englishCompound() = assertEquals(listOf("Orange juice", "Goat cheese", "Eggs"), en("orange juice goat cheese eggs"))

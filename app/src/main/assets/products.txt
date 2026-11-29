@@ -1,0 +1,691 @@
+# PRODUCE
+jabłka, jabłko, jabłek, jabłkami | apples, apple
+gruszki, gruszka, gruszek, gruszkę | pears, pear
+banany, banan, bananów, banana | bananas, banana
+pomarańcze, pomarańcza, pomarańczy, pomarańczę | oranges, orange
+mandarynki, mandarynka, mandarynek | tangerines, tangerine, mandarins, mandarin, clementines, clementine
+cytryny, cytryna, cytryn, cytrynę | lemons, lemon
+limonki, limonka, limonek, limonkę | limes, lime
+grejpfrut, grejpfruty, grejpfrutów, grejpfruta | grapefruit, grapefruits
+winogrona, winogron, winogrono | grapes, grape
+truskawki, truskawka, truskawek | strawberries, strawberry
+maliny, malina, malin | raspberries, raspberry
+borówki, borówka, borówek, jagody, jagoda, jagód | blueberries, blueberry
+jeżyny, jeżyna, jeżyn | blackberries, blackberry
+wiśnie, wiśnia, wiśni, czereśnie, czereśnia, czereśni | cherries, cherry
+śliwki, śliwka, śliwek | plums, plum
+brzoskwinie, brzoskwinia, brzoskwiń | peaches, peach
+nektarynki, nektarynka, nektarynek | nectarines, nectarine
+morele, morela, moreli | apricots, apricot
+arbuz, arbuza, arbuzy | watermelon, watermelons
+melon, melona, melony | melon, melons
+ananas, ananasa, ananasy | pineapple, pineapples
+mango | mango, mangoes, mangos
+kiwi | kiwi, kiwis
+awokado | avocado, avocados
+granat, granaty | pomegranate, pomegranates
+ziemniaki, ziemniak, ziemniaków, kartofle, kartofli, młode ziemniaki | potatoes, potato
+bataty, batat, batatów | sweet potatoes, sweet potato
+marchew, marchewka, marchewki, marchewek, marchwi | carrots, carrot
+pietruszka, pietruszki, pietruszkę, natka pietruszki, natka, natki | parsley, parsnip, parsnips
+seler, selera, selery, seler naciowy | celery, celeriac
+buraki, burak, buraków, buraczki | beetroot, beetroots, beets, beet
+cebula, cebule, cebuli, cebulę, cebulka, cebulki | onions, onion
+czerwona cebula, czerwonej cebuli | red onion, red onions
+dymka, dymki, szczypior | spring onions, spring onion, scallions, scallion, green onions
+szczypiorek, szczypiorku | chives
+czosnek, czosnku, główka czosnku | garlic
+por, pory, pora, porów | leeks, leek
+pomidory, pomidor, pomidorów, pomidora, pomidorki, pomidorki koktajlowe | tomatoes, tomato, cherry tomatoes
+ogórki, ogórek, ogórków, ogórka | cucumbers, cucumber
+papryka, papryki, paprykę, papryk | peppers, pepper, bell peppers, bell pepper
+cukinia, cukinie, cukinii, cukinię | courgettes, courgette, zucchini, zucchinis
+bakłażan, bakłażany, bakłażana | aubergine, aubergines, eggplant, eggplants
+dynia, dyni, dynię | pumpkin, squash, butternut squash
+sałata, sałaty, sałatę, sałatka lodowa, sałata lodowa, rukola, rukoli, roszponka, roszponki | lettuce, salad leaves, rocket, arugula
+szpinak, szpinaku | spinach
+kapusta, kapusty, kapustę, kapusta pekińska, kapusty pekińskiej | cabbage, chinese cabbage
+brokuły, brokuł, brokułów, brokuła | broccoli
+kalafior, kalafiora, kalafiory | cauliflower, cauliflowers
+brukselka, brukselki | brussels sprouts, sprouts
+jarmuż, jarmużu | kale
+fasolka szparagowa, fasolki szparagowej | green beans
+szparagi, szparag, szparagów | asparagus
+groszek cukrowy | sugar snap peas, mangetout
+kukurydza, kukurydzy, kolby kukurydzy | corn on the cob, sweet corn
+rzodkiewki, rzodkiewka, rzodkiewek | radishes, radish
+koper, koperek, koperku, kopru | dill
+bazylia, bazylii, bazylię | basil
+kolendra, kolendry | coriander, cilantro
+mięta, mięty | mint
+imbir, imbiru | ginger
+pieczarki, pieczarka, pieczarek, grzyby, grzybów, boczniaki | mushrooms, mushroom
+kiełki, kiełków | bean sprouts
+owoce, owoców | fruit, fruits
+warzywa, warzyw | vegetables, veg, veggies
+kiwi gold | gold kiwi
+figi, figa, fig, figę | figs, fig
+daktyle świeże | fresh dates
+liczi | lychee, lychees
+marakuja, marakui, marakuję | passion fruit
+papaja, papai, papaję | papaya
+pitaja, smoczy owoc | dragon fruit, pitaya
+kaki, persymona | persimmon, sharon fruit
+pomelo | pomelo
+karambola | star fruit
+agrest, agrestu | gooseberries, gooseberry
+porzeczki, porzeczka, porzeczek, czarne porzeczki, czerwone porzeczki | currants, blackcurrants, redcurrants
+żurawina, żurawiny | cranberries, cranberry
+rabarbar, rabarbaru | rhubarb
+kokos, kokosa, kokosy | coconut, coconuts
+gruszka konferencja | conference pears
+jabłka ligol, jabłka gala, jabłka golden, jabłka szampion, jabłka jonagold, jabłka lobo | gala apples, granny smith, pink lady, golden delicious
+banany bio | organic bananas
+cytryny bio | organic lemons
+młoda kapusta, kapusta biała, kapusta czerwona, kapusta włoska | white cabbage, red cabbage, savoy cabbage
+kalarepa, kalarepy, kalarepę | kohlrabi
+rzepa, rzepy | turnip, turnips
+pasternak, pasternaku | parsnips
+topinambur | jerusalem artichoke
+karczochy, karczoch | artichokes, artichoke
+fenkuł, koper włoski | fennel
+cykoria, cykorii | chicory, endive
+botwina, botwinki, botwinka | beet greens
+szczaw, szczawiu | sorrel
+rzeżucha, rzeżuchy | cress, watercress
+roszponka | lamb's lettuce
+sałata masłowa, sałata rzymska, sałata lodowa, mix sałat | butter lettuce, romaine, iceberg lettuce, mixed salad
+rukola | rocket
+pak choi, pak choy | pak choi, bok choy
+fasolka szparagowa żółta | wax beans
+bób, bobu | broad beans, fava beans
+groszek zielony | garden peas
+cukinia żółta | yellow courgette
+patisony, patison | pattypan squash
+dynia hokkaido, dynia piżmowa | hokkaido pumpkin, butternut
+papryczki chili, papryczka chili, chili świeże, jalapeno, jalapeño | chillies, chili peppers, jalapenos, jalapeno
+papryka czerwona, papryka żółta, papryka zielona | red pepper, yellow pepper, green pepper
+pomidory malinowe, pomidory na gałązce, pomidory śliwkowe | vine tomatoes, plum tomatoes, beef tomatoes
+ogórki gruntowe, ogórki szklarniowe, ogórek długi | mini cucumbers
+szalotki, szalotka, szalotek | shallots, shallot
+czosnek niedźwiedzi | wild garlic
+imbir świeży | fresh ginger
+kurkuma świeża | fresh turmeric
+trawa cytrynowa | lemongrass
+estragon | tarragon
+tymianek świeży, rozmaryn świeży, szałwia świeża | fresh thyme, fresh rosemary, fresh sage
+zioła w doniczce | potted herbs
+kiełki brokuła, kiełki rzodkiewki | broccoli sprouts
+grzyby leśne, borowiki, kurki, podgrzybki | wild mushrooms, porcini, chanterelles
+boczniaki, shiitake | oyster mushrooms, shiitake
+ziemniaki sałatkowe, ziemniaki jadalne, ziemniaki do frytek | salad potatoes, baking potatoes, new potatoes
+cebula czerwona, cebula biała, cebula dymka | white onion
+chrzan korzeń | horseradish root
+oliwki świeże | fresh olives
+orzechy włoskie świeże | fresh walnuts
+kasztany jadalne | chestnuts
+
+# BAKERY
+chleb, chleba, chlebek, chlebka, chleb razowy, chleb żytni, chleb tostowy | bread, toast bread, sourdough, rye bread
+bułki, bułka, bułek, bułkę, bułeczki, kajzerki, kajzerka, grahamki, grahamka | rolls, roll, bread rolls, buns, bun
+bagietka, bagietki, bagietkę, bagietek | baguette, baguettes
+rogaliki, rogalik, rogalików, croissanty, croissant | croissants, croissant
+pączki, pączek, pączków | doughnuts, doughnut, donuts, donut
+drożdżówki, drożdżówka, drożdżówek | sweet buns, sweet bun
+ciasto, ciasta, ciastko, ciastka, ciastek, sernik, szarlotka, babka | cake, cakes, pastry, pastries, cheesecake
+tortille, tortilla, tortilli, wrapy, wrap | tortillas, tortilla, wraps, wrap
+pita, pity, chlebek pita | pitta, pita, pita bread
+bajgle, bajgiel, bajgli | bagels, bagel
+bułka tarta, bułki tartej | breadcrumbs
+chleb pszenny, chleb wiejski, chleb orkiszowy, chleb na zakwasie, chleb bezglutenowy, chleb graham, chleb słonecznikowy | white bread, wholemeal bread, spelt bread, gluten free bread, seeded bread, granary bread
+chleb tostowy pełnoziarnisty | wholemeal toast bread
+bułki do hamburgerów, bułki hamburgerowe | burger buns, hamburger buns
+bułki do hot dogów, bułki hot dog | hot dog buns
+bułki maślane, maślanki bułki, brioszka, brioszki | brioche, brioche buns
+chałka, chałki, chałkę | challah
+ciabatta, ciabatty, ciabattę | ciabatta
+focaccia | focaccia
+naan, chlebek naan | naan, naan bread
+lawasz | lavash, flatbread
+pumpernikiel | pumpernickel
+pieczywo chrupkie, chrupkie pieczywo, wasa | crispbread, crackerbread
+precle, precel | soft pretzel
+obwarzanki, obwarzanek | bagel krakow
+sucharki, sucharek, sucharków | rusks, zwieback
+babeczki, babeczka, muffinki, muffinka, muffiny | muffins, muffin, cupcakes, cupcake
+eklerki, ekler | eclairs
+napoleonka, kremówka, kremówki | custard slice, cream slice
+rurki z kremem | cream horns
+makowiec, makowca | poppy seed cake
+piernik, pierniki, pierniczki | gingerbread
+keks | fruit cake
+tort, tortu, torty | birthday cake, gateau
+gofry, gofr | waffles, waffle
+naleśniki gotowe | ready pancakes, crepes
+spody do pizzy, spód do pizzy | pizza bases, pizza base
+tarta, tarty | tart, quiche
+strucla, strucle | strudel
+cynamonki, cynamonka | cinnamon rolls, cinnamon buns
+
+# MEAT
+kurczak, kurczaka, kurczaki, kurczakiem | chicken, chickens, whole chicken
+pierś z kurczaka, piersi z kurczaka, filet z kurczaka, filety z kurczaka, pierś, piersi | chicken breast, chicken breasts, chicken fillets, chicken fillet
+udka, udko, udek, udka z kurczaka, podudzia | chicken thighs, chicken legs, drumsticks
+skrzydełka, skrzydełek | chicken wings, wings
+indyk, indyka | turkey, turkey breast
+mięso mielone, mielone, mielonego, mielonej | mince, minced meat, ground beef, ground meat
+wołowina, wołowiny, wołowinę, stek, steki, steków | beef, steak, steaks
+wieprzowina, wieprzowiny, wieprzowinę, schab, schabu, karkówka, karkówki, łopatka, łopatki, żeberka, żeberek | pork, pork chops, ribs, spare ribs
+cielęcina, cielęciny | veal
+jagnięcina, jagnięciny | lamb
+kaczka, kaczki, kaczkę | duck
+boczek, boczku | bacon
+szynka, szynki, szynkę, szyneczka | ham
+kiełbasa, kiełbasy, kiełbasę, kiełbaski, kiełbasek | sausage, sausages
+parówki, parówka, parówek | hot dogs, frankfurters, wieners
+salami | salami, pepperoni
+wędlina, wędliny, wędlin, polędwica, polędwicy | cold cuts, deli meat, sliced meat
+kabanosy, kabanos, kabanosów | kabanos, meat sticks
+pasztet, pasztetu | pâté, pate, liver pate
+mięso, mięsa | meat
+wątróbka, wątróbki | liver
+filet z indyka, pierś z indyka, udziec z indyka | turkey breast, turkey fillet
+mielone wołowe, mięso mielone wołowe | minced beef, beef mince
+mielone wieprzowe, mięso mielone wieprzowe | pork mince, minced pork
+mielone z indyka, mielone drobiowe | turkey mince, chicken mince
+schab bez kości, schab z kością, kotlety schabowe | pork loin, pork chops
+polędwiczki wieprzowe, polędwiczka wieprzowa | pork tenderloin
+golonka, golonki, golonkę | pork knuckle, ham hock
+boczek wędzony, boczek surowy, boczek parzony | smoked bacon, streaky bacon, pancetta
+podgardle | pork jowl
+słonina, słoniny | pork fat, lard
+smalec, smalcu | lard, dripping
+antrykot, rostbef, ligawa, udziec wołowy, polędwica wołowa, rozbratel | ribeye, roast beef, sirloin, beef tenderloin, brisket
+gulasz wołowy, gulaszowe | stewing beef, diced beef
+żeberka wołowe | beef ribs
+burgery, burger, kotlety burgerowe | burgers, burger patties, beef burgers
+kotlety mielone | meatballs, rissoles
+klopsiki, klopsików | meatballs
+kurczak zagrodowy, kurczak cały | free range chicken, whole chicken
+ćwiartki z kurczaka, ćwiartka | chicken quarters
+korpus z kurczaka, korpusy, porcja rosołowa | chicken carcass, soup bones
+żołądki drobiowe, wątróbka drobiowa, serca drobiowe | chicken gizzards, chicken livers, chicken hearts
+gęś, gęsi, pierś z kaczki | goose, duck breast
+królik, królika | rabbit
+dziczyzna, sarnina, dzik | venison, game
+kiełbasa krakowska, kiełbasa śląska, kiełbasa podwawelska, kiełbasa biała, kiełbasa żywiecka, kiełbasa myśliwska, kiełbasa jałowcowa, kiełbasa toruńska | kielbasa, polish sausage, white sausage
+kiełbaski na grilla, kiełbaski grillowe | barbecue sausages, bbq sausages
+chorizo | chorizo
+szynka konserwowa, szynka gotowana, szynka wędzona, szynka parmeńska, szynka szwarcwaldzka, prosciutto | cooked ham, smoked ham, parma ham, prosciutto
+polędwica sopocka, polędwica łososiowa | sopot loin
+schab pieczony, karkówka pieczona | roast pork
+mortadela, mortadeli | mortadella, bologna
+kaszanka, kaszanki | black pudding, blood sausage
+salceson | head cheese, brawn
+pasztetowa, pasztetowej | liver sausage
+mielonka, mielonki, konserwa turystyczna | luncheon meat, spam
+kurczak wędzony, pierś wędzona | smoked chicken
+parówki z szynki, parówki cielęce, parówki drobiowe | chicken sausages, hot dog sausages
+boczek w plastrach, bekon | bacon rashers
+kebab, gyros, mięso do gyrosa | kebab meat, gyros meat
+szaszłyki, szaszłyk | kebabs, skewers
+flaki, flaczki | tripe
+
+# FISH
+ryba, ryby, rybę, ryb | fish
+łosoś, łososia, łososie, łosoś wędzony | salmon, smoked salmon
+dorsz, dorsza | cod
+tuńczyk, tuńczyka | tuna
+makrela, makreli, makrelę | mackerel
+śledź, śledzie, śledzia, śledzi | herring
+pstrąg, pstrąga | trout
+mintaj, mintaja | pollock
+krewetki, krewetka, krewetek | prawns, shrimp
+owoce morza | seafood
+paluszki rybne, paluszków rybnych | fish fingers, fish sticks
+paluszki krabowe | crab sticks, surimi
+kawior, kawioru | caviar
+łosoś norweski, filet z łososia, stek z łososia | salmon fillet, salmon fillets, salmon steak
+łosoś wędzony na zimno, łosoś na gorąco | cold smoked salmon, hot smoked salmon
+halibut, halibuta | halibut
+sola, soli filet | sole
+dorada, dorady | sea bream, dorade
+okoń, okonia, sandacz, sandacza, szczupak | perch, pike perch, zander, pike
+karp, karpia, karpie | carp
+morszczuk, morszczuka | hake
+miruna, mirunę | blue grenadier, hoki
+tilapia, tilapii, panga, pangi | tilapia, pangasius, basa
+sardynki, sardynka, szprotki, szproty | sardines, sprats
+śledzie w oleju, śledzie w śmietanie, śledzie w occie, matiasy, rolmopsy | herring in oil, pickled herring, rollmops, matjes
+makrela wędzona | smoked mackerel
+pstrąg wędzony | smoked trout
+tuńczyk stek | tuna steak
+kalmary, kalmar, ośmiornica | squid, calamari, octopus
+małże, mule, omułki | mussels, clams
+ostrygi, przegrzebki | oysters, scallops
+krab, kraby, homar | crab, lobster
+pasta z łososia, pasta rybna | salmon spread, fish paste
+ikra, kawior czerwony | roe, salmon roe
+
+# DAIRY
+mleko, mleka, mlekiem | milk
+mleko owsiane, mleka owsianego, napój owsiany, mleko roślinne, mleko sojowe, mleko migdałowe | oat milk, soy milk, almond milk, plant milk
+jajka, jajko, jajek, jaja, jajo, jaj | eggs, egg
+masło, masła, masełko | butter
+margaryna, margaryny | margarine, spread
+ser, sera, sery, serów, ser żółty, sera żółtego, gouda, goudy, cheddar, edamski | cheese, cheddar, gouda
+mozzarella, mozzarelli, mozarella | mozzarella
+parmezan, parmezanu | parmesan
+feta, fety | feta
+twaróg, twarogu, ser biały, sera białego | quark, cottage cheese, curd cheese
+serek, serka, serki, serek wiejski, serek homogenizowany, serek kremowy, mascarpone | cream cheese, mascarpone, soft cheese
+jogurt, jogurtu, jogurty, jogurtów, jogurt naturalny, jogurt grecki | yogurt, yoghurt, yogurts, greek yogurt
+kefir, kefiru, kefiry | kefir
+maślanka, maślanki | buttermilk
+śmietana, śmietany, śmietanę, śmietanka, śmietanki | cream, sour cream, double cream, whipping cream
+budyń, budyniu, deser mleczny | pudding, custard
+mleko #%, mleko # %, mleko # procent, mleko # procenta, mleko # procentowe, mleko pełne, mleko odtłuszczone, mleko UHT, mleko świeże | whole milk, semi skimmed milk, skimmed milk, uht milk, fresh milk
+mleko bez laktozy, mleko bezlaktozowe | lactose free milk
+mleko zagęszczone, mleko skondensowane | condensed milk, evaporated milk
+mleko w proszku | milk powder, powdered milk
+napój sojowy, napój migdałowy, napój ryżowy, napój kokosowy | rice milk, coconut drink
+masło extra, masło klarowane, masło osełkowe, masło solone | salted butter, unsalted butter, ghee, clarified butter
+miks tłuszczowy, masło roślinne | butter blend, vegan butter
+ser gouda, ser edamski, ser tylżycki, ser królewski, ser morski, ser podlaski, ser salami, ser maasdam, ser emmentaler | edam, emmental, tilsit, maasdam
+ser w plastrach, ser plastry, ser tarty | sliced cheese, grated cheese
+ser pleśniowy, camembert, brie, lazur, gorgonzola, roquefort | blue cheese, camembert, brie, gorgonzola, stilton
+ser kozi, ser owczy, oscypek, bundz, bryndza | goat cheese, sheep cheese, halloumi
+ser halloumi, halloumi | halloumi
+ricotta, ricotty | ricotta
+burrata | burrata
+ser topiony, serek topiony, ser do smarowania | processed cheese, cheese spread, cheese triangles
+twarożek, serek twarogowy, twaróg półtłusty, twaróg chudy, twaróg tłusty | cottage cheese, low fat quark
+serek wiejski | cottage cheese
+serek waniliowy, serek homogenizowany waniliowy, danio | vanilla quark, quark dessert
+jogurt pitny, jogurt owocowy, jogurt truskawkowy, jogurt skyr, skyr, jogurt proteinowy | drinking yogurt, fruit yogurt, skyr, protein yogurt
+jogurty dla dzieci, serek dla dzieci | kids yogurts, petits filous
+zsiadłe mleko, mleko zsiadłe | soured milk
+ayran, ajran | ayran
+śmietana #%, śmietana # %, śmietana # procent, śmietana # procentowa, śmietany # procent, śmietany # procentowej, śmietanka do kawy, śmietanka kremówka | single cream, coffee creamer, whipping cream, crème fraîche
+bita śmietana, śmietana w sprayu | whipped cream, squirty cream
+jajka wiejskie, jajka z wolnego wybiegu, jajka ekologiczne, jajka L, jajka M | free range eggs, organic eggs, large eggs
+jajka przepiórcze | quail eggs
+
+# CHILLED
+hummus, hummusu | hummus
+tofu | tofu
+pierogi, pierogów | pierogi, dumplings
+sałatka, sałatki | salad, coleslaw
+gotowe danie, gotowe dania | ready meal, ready meals
+świeży makaron, świeżego makaronu | fresh pasta
+ciasto francuskie, ciasta francuskiego, ciasto na pizzę | puff pastry, pizza dough
+drożdże, drożdży | yeast
+pierogi ruskie, pierogi z mięsem, pierogi z kapustą, pierogi z serem, pierogi z jagodami | pierogi
+uszka, uszek | tortellini polish
+kopytka, kluski śląskie, kluski, kluseczki, gnocchi, knedle | gnocchi, dumplings
+tortellini, ravioli | tortellini, ravioli
+makaron świeży | fresh pasta
+pasta jajeczna, pasta z tuńczyka, pasta kanapkowa | egg salad, sandwich spread
+sałatka jarzynowa, sałatka grecka, sałatka z makaronem | potato salad, greek salad, pasta salad
+gotowe kanapki, kanapka, wrap gotowy | sandwiches, sandwich, meal deal
+sushi | sushi
+zupa gotowa, zupy gotowe, żurek, barszcz czerwony | fresh soup, ready soup, borscht
+gołąbki, bigos, gulasz gotowy | stuffed cabbage, ready stew
+falafel, falafele | falafel
+tempeh, seitan | tempeh, seitan
+kotlety sojowe, burgery wegańskie, kiełbaski wegańskie, roślinne mielone | veggie burgers, vegan sausages, plant based mince
+ciasto kruche, ciasto filo, ciasto drożdżowe, ciasto na pierogi | shortcrust pastry, filo pastry
+ciasto na tortille | tortilla dough
+naleśniki z serem, krokiety, krokietów | crepes with cheese, croquettes
+pesto świeże, sos świeży | fresh pesto, fresh sauce
+guacamole, salsa, tzatziki | guacamole, salsa, tzatziki
+dip, dipy | dip, dips
+
+# FROZEN
+pizza, pizzy, pizzę, pizze | pizza, pizzas
+lody, lodów | ice cream, ice lollies
+mrożonki, mrożonek | frozen food
+pizza mrożona, mrożona pizza | frozen pizza
+frytki, frytek | chips, fries, french fries
+groszek, groszku | peas, frozen peas
+mieszanka warzywna, warzywa mrożone, mrożone warzywa | frozen vegetables, frozen veg
+lód, kostki lodu | ice, ice cubes
+lody waniliowe, lody czekoladowe, lody truskawkowe, lody w kubku, lody na patyku, rożek, rożki, lody rożek | vanilla ice cream, chocolate ice cream, ice cream cones, ice lollies, ice pops
+sorbet, sorbetu | sorbet
+mrożone owoce, owoce mrożone, mieszanka kompotowa, truskawki mrożone, maliny mrożone | frozen fruit, frozen berries
+szpinak mrożony, brokuły mrożone, fasolka mrożona, marchewka z groszkiem, warzywa na patelnię, mieszanka chińska, mieszanka meksykańska | frozen spinach, frozen broccoli, stir fry vegetables
+kukurydza mrożona | frozen sweetcorn
+frytki mrożone, frytki karbowane, talarki, ziemniaki opiekane, placki ziemniaczane mrożone | oven chips, frozen fries, potato wedges, hash browns
+zapiekanki, zapiekanka | french bread pizza
+pierogi mrożone, uszka mrożone, kopytka mrożone, pyzy | frozen dumplings, frozen pierogi
+nuggetsy, nuggetsy z kurczaka, nuggets | chicken nuggets, nuggets
+krokiety mrożone, naleśniki mrożone | frozen pancakes
+ryba mrożona, filety mrożone, krewetki mrożone | frozen fish, frozen fish fillets, frozen prawns
+paluszki rybne mrożone | frozen fish fingers
+lody wegańskie | vegan ice cream
+ciasto mrożone, ciasto francuskie mrożone | frozen pastry
+bagietki czosnkowe, bagietka czosnkowa | garlic bread
+gofry mrożone | frozen waffles
+dania mrożone, danie mrożone | frozen meals, frozen ready meals
+zioła mrożone | frozen herbs
+
+# PANTRY
+makaron, makaronu, makarony, spaghetti, penne, świderki, kokardki | pasta, spaghetti, penne, noodles
+ryż, ryżu | rice
+kasza, kaszy, kaszę, kasza gryczana, kaszy gryczanej, kasza jaglana, kuskus, kuskusu, bulgur, bulguru, komosa | buckwheat, couscous, bulgur, quinoa, groats, millet
+mąka, mąki, mąkę | flour
+cukier, cukru, cukier puder | sugar, icing sugar
+olej, oleju, olej rzepakowy, oliwa, oliwy, oliwa z oliwek | oil, olive oil, vegetable oil, rapeseed oil
+ocet, octu | vinegar
+fasola, fasoli, fasolę, ciecierzyca, ciecierzycy, soczewica, soczewicy | beans, chickpeas, lentils
+pomidory z puszki, pomidory w puszce, passata, przecier pomidorowy, koncentrat pomidorowy | canned tomatoes, chopped tomatoes, passata, tomato puree, tomato paste
+kukurydza konserwowa, kukurydza z puszki | canned corn, sweetcorn
+tuńczyk w puszce, tuńczyk z puszki | canned tuna, tinned tuna
+konserwa, konserwy | canned food, tinned food
+oliwki, oliwek | olives
+ogórki konserwowe, ogórki kiszone, ogórków kiszonych, kiszone ogórki | pickles, gherkins
+zupa, zupy, zupkę, zupki chińskie | soup, instant noodles
+bulion, bulionu, kostki rosołowe, kostka rosołowa | stock, stock cubes, broth
+proszek do pieczenia, soda oczyszczona, sody | baking powder, baking soda
+kakao | cocoa, cocoa powder
+orzechy, orzechów, migdały, migdałów, orzeszki, orzeszków, nerkowce, pestki dyni, słonecznik, słonecznika | nuts, almonds, peanuts, walnuts, cashews, seeds
+rodzynki, rodzynek, suszone owoce, daktyle, żurawina suszona | raisins, dried fruit, dates
+mleko kokosowe, mleczko kokosowe | coconut milk
+makaron spaghetti, makaron penne, makaron fusilli, makaron farfalle, makaron tagliatelle, makaron lasagne, płaty lasagne, makaron rurki, makaron nitki, makaron muszelki, makaron kolanka, makaron jajeczny, makaron pełnoziarnisty, makaron razowy, makaron bezglutenowy | spaghetti, penne, fusilli, farfalle, tagliatelle, lasagne sheets, macaroni, egg noodles, wholewheat pasta
+makaron ryżowy, makaron sojowy, makaron udon, makaron soba, makaron ramen, makaron chiński | rice noodles, udon, soba, ramen noodles
+ryż basmati, ryż jaśminowy, ryż brązowy, ryż do sushi, ryż arborio, ryż parboiled, ryż w woreczkach, ryż dziki | basmati rice, jasmine rice, brown rice, sushi rice, arborio rice, risotto rice, boil in the bag rice, wild rice
+kasza manna, kasza jęczmienna, kasza pęczak, kasza kukurydziana, polenta | semolina, pearl barley, polenta, cornmeal
+płatki jaglane, otręby, otrąb | bran, oat bran
+mąka pszenna, mąka tortowa, mąka żytnia, mąka orkiszowa, mąka razowa, mąka ziemniaczana, skrobia, mąka kukurydziana, mąka migdałowa, mąka kokosowa, mąka bezglutenowa | plain flour, self raising flour, bread flour, rye flour, spelt flour, wholemeal flour, cornflour, cornstarch, potato starch, almond flour
+cukier trzcinowy, cukier brązowy, ksylitol, erytrytol, słodzik, stewia | brown sugar, cane sugar, xylitol, erythritol, sweetener, stevia
+cukier kryształ, cukier w kostkach | granulated sugar, sugar cubes, caster sugar
+olej słonecznikowy, olej kokosowy, olej lniany, olej sezamowy, olej z pestek winogron, olej do smażenia | sunflower oil, coconut oil, linseed oil, sesame oil, frying oil
+oliwa extra virgin | extra virgin olive oil
+ocet jabłkowy, ocet balsamiczny, ocet winny, ocet spirytusowy, ocet ryżowy | apple cider vinegar, balsamic vinegar, wine vinegar, white vinegar, rice vinegar
+fasola czerwona, fasola biała, fasola jaś, fasolka po bretońsku, fasola w puszce, fasola w sosie pomidorowym | kidney beans, white beans, cannellini beans, baked beans, black beans, butter beans
+ciecierzyca w puszce, soczewica czerwona, soczewica zielona, groch łuskany, grochu | tinned chickpeas, red lentils, green lentils, split peas
+groszek konserwowy, groszek w puszce | tinned peas
+pomidory krojone, pomidory całe, pomidory suszone, suszone pomidory | chopped tomatoes, whole tomatoes, sun dried tomatoes
+koncentrat, koncentratu | tomato concentrate
+pieczarki marynowane, grzybki marynowane | pickled mushrooms
+papryka konserwowa, papryka marynowana | roasted peppers, pickled peppers
+buraczki z puszki, ćwikła | pickled beetroot
+kapusta kiszona, kapusty kiszonej | sauerkraut
+kapary, kaparów | capers
+karczochy marynowane | marinated artichokes
+ananas w puszce, brzoskwinie w puszce, owoce w puszce, mandarynki w puszce | tinned pineapple, tinned peaches, tinned fruit
+mleczko kokosowe, śmietanka kokosowa | coconut cream
+sardynki w puszce, szproty w oleju, makrela w puszce, łosoś w puszce | tinned sardines, tinned mackerel, tinned salmon
+pasztet w puszce, konserwa mięsna, gulasz angielski | tinned meat, corned beef
+zupa w proszku, zupka chińska, zupki błyskawiczne, gorący kubek | instant soup, cup soup, pot noodle
+sos w proszku, fix, fiks, przyprawa w saszetce | sauce mix, seasoning mix
+żelatyna, galaretka, galaretki, kisiel, kisielu, budyń w proszku | gelatine, jelly, jelly crystals, custard powder
+cukier waniliowy, aromat, aromaty, olejek waniliowy, olejek migdałowy | vanilla essence, flavouring, almond extract
+drożdże suche, drożdże instant | dried yeast, instant yeast
+posypka, posypki, kandyzowana skórka, bakalie | sprinkles, candied peel, baking decorations
+czekolada do pieczenia, kakao w proszku, polewa czekoladowa, kuwertura | baking chocolate, chocolate chips, cocoa powder, chocolate coating
+masa krówkowa, kajmak, krem karmelowy | caramel, dulce de leche
+mak, maku, masa makowa | poppy seeds, poppy seed filling
+wiórki kokosowe | desiccated coconut, coconut flakes
+siemię lniane, chia, nasiona chia, sezam, sezamu, pestki słonecznika, pestki dyni łuskane | flaxseed, linseed, chia seeds, sesame seeds, sunflower seeds, pumpkin seeds
+orzechy laskowe, orzechy włoskie, orzechy nerkowca, orzechy pistacjowe, pistacje, orzechy brazylijskie, orzechy pekan, orzechy makadamia, orzeszki ziemne, orzeszki solone | hazelnuts, walnuts, cashew nuts, pistachios, brazil nuts, pecans, macadamia nuts, salted peanuts
+migdały płatki, płatki migdałowe | flaked almonds, ground almonds
+suszone śliwki, śliwki suszone, suszone morele, figi suszone, żurawina suszona, rodzynki sułtańskie | prunes, dried apricots, dried figs, dried cranberries, sultanas
+masło orzechowe | nut butter
+tahini, tahina | tahini
+konfitury, powidła, powideł | plum jam, plum butter
+syrop z agawy, syrop daktylowy, melasa | agave syrup, date syrup, molasses, golden syrup, treacle
+chrupki kukurydziane śniadaniowe | puffed corn
+sól do peklowania | curing salt
+
+# SPICES
+sól, soli | salt
+pieprz, pieprzu | black pepper, ground pepper
+przyprawy, przyprawa, przypraw | spices, spice, seasoning, herbs
+papryka słodka, papryka wędzona, chili, chilli | paprika, chili powder, chilli flakes
+cynamon, cynamonu | cinnamon
+oregano | oregano
+curry | curry powder
+ketchup, ketchupu, keczup | ketchup, tomato ketchup
+musztarda, musztardy, musztardę | mustard
+majonez, majonezu | mayonnaise, mayo
+sos, sosu, sosy, sos sojowy, sosu sojowego, sos pomidorowy, pesto | sauce, soy sauce, pesto, pasta sauce, hot sauce
+chrzan, chrzanu | horseradish
+cukier wanilinowy, wanilia | vanilla sugar, vanilla, vanilla extract
+sól morska, sól himalajska, sól kamienna, sól jodowana | sea salt, himalayan salt, rock salt, table salt
+pieprz czarny, pieprz ziołowy, pieprz cayenne, pieprz kolorowy, pieprz biały | white pepper, cayenne pepper, peppercorns
+papryka ostra, papryka mielona | hot paprika, smoked paprika
+kmin rzymski, kminek, kumin | cumin, caraway
+kurkuma, kurkumy | turmeric
+gałka muszkatołowa, gałki | nutmeg
+goździki, goździków | cloves
+ziele angielskie, liść laurowy, liście laurowe | allspice, bay leaves, bay leaf
+majeranek, majeranku | marjoram
+tymianek, tymianku, rozmaryn, rozmarynu, szałwia, bazylia suszona, oregano suszone | thyme, rosemary, sage, dried basil, dried oregano, mixed herbs
+zioła prowansalskie | herbes de provence
+czosnek granulowany, czosnek suszony, cebula suszona | garlic powder, garlic granules, onion powder
+imbir mielony, cynamon mielony, kardamon, anyż, wanilia laska | ground ginger, cardamom, star anise, vanilla pod
+garam masala, przyprawa curry, pasta curry | garam masala, curry paste
+przyprawa do kurczaka, przyprawa do mięsa, przyprawa do ryb, przyprawa do ziemniaków, przyprawa do gyrosa, przyprawa uniwersalna, vegeta, kucharek, jarzynka | chicken seasoning, meat seasoning, all purpose seasoning, stock powder
+glutaminian, maggi, przyprawa maggi | msg, seasoning sauce
+ketchup łagodny, ketchup pikantny | mild ketchup, spicy ketchup
+musztarda sarepska, musztarda francuska, musztarda miodowa, musztarda dijon, musztarda kremska | dijon mustard, wholegrain mustard, honey mustard, english mustard
+sos czosnkowy, sos barbecue, sos bbq, sos tatarski, sos tysiąca wysp, sos słodko-kwaśny, sos teriyaki, sos rybny, sos ostrygowy, sos hoisin, sos sriracha, sos chili, sos tabasco, sos worcestershire, sos sałatkowy, sos do sałatek, sos holenderski, sos pieczeniowy | garlic sauce, bbq sauce, tartare sauce, sweet and sour sauce, teriyaki sauce, fish sauce, oyster sauce, hoisin sauce, sriracha, sweet chilli sauce, tabasco, worcestershire sauce, salad dressing, hollandaise, gravy, gravy granules
+sos do spaghetti, sos boloński, sos bolognese, bolognese, sos carbonara, sos pomidorowy z bazylią, sos do makaronu | bolognese sauce, carbonara sauce, pasta sauce, tomato sauce
+pesto zielone, pesto czerwone, pesto genovese | green pesto, red pesto
+majonez kielecki, majonez lekki | light mayonnaise
+dressing, winegret, vinaigrette | dressing, vinaigrette
+sos sojowy jasny, sos sojowy ciemny, tamari | light soy sauce, dark soy sauce, tamari
+pasta miso, miso, wasabi, imbir marynowany | miso paste, wasabi, pickled ginger
+harissa, sambal | harissa, sambal
+ajvar, ajwar | ajvar
+chrzan tarty, ćwikła z chrzanem | grated horseradish, horseradish sauce
+koncentrat barszczu, zakwas na żurek, zakwas | borscht concentrate, sourdough starter
+
+# BREAKFAST
+płatki, płatków, płatki owsiane, płatków owsianych, płatki kukurydziane, owsianka, musli, granola | cereal, cereals, oats, porridge, porridge oats, cornflakes, muesli, granola
+dżem, dżemu, konfitura, konfitury | jam, jelly, marmalade
+miód, miodu | honey
+nutella, krem czekoladowy | nutella, chocolate spread
+masło orzechowe, masła orzechowego | peanut butter
+kawa, kawy, kawę, kawa mielona, kawa ziarnista, kawa rozpuszczalna, kapsułki, kapsułek | coffee, ground coffee, coffee beans, instant coffee, coffee pods
+herbata, herbaty, herbatę, herbatka, herbata zielona, herbata owocowa | tea, tea bags, green tea
+syrop klonowy | maple syrup
+płatki czekoladowe, płatki miodowe, płatki pełnoziarniste, kuleczki czekoladowe, muesli z owocami, granola orzechowa, owsianka instant | chocolate cereal, honey cereal, wholegrain cereal, chocolate puffs, instant oats, overnight oats
+płatki owsiane górskie, płatki owsiane błyskawiczne | rolled oats, quick oats, jumbo oats
+dżem truskawkowy, dżem wiśniowy, dżem brzoskwiniowy, dżem niskosłodzony, marmolada | strawberry jam, raspberry jam, cherry jam, apricot jam, marmalade
+miód wielokwiatowy, miód lipowy, miód gryczany, miód akacjowy, miód rzepakowy, miód manuka | wildflower honey, acacia honey, manuka honey
+krem orzechowy, krem czekoladowo-orzechowy | hazelnut spread
+kawa ziarnista, kawa mielona, kawa bezkofeinowa, kawa zbożowa, espresso, kawa w kapsułkach, kapsułki do kawy | coffee beans, ground coffee, decaf coffee, decaf, espresso, coffee capsules
+kawa rozpuszczalna, kawa 3w1, cappuccino w proszku | instant coffee, 3 in 1 coffee, cappuccino sachets
+herbata czarna, herbata zielona, herbata miętowa, herbata rumiankowa, herbata owocowa, herbata ziołowa, herbata earl grey, herbata liściasta, herbata ekspresowa, herbata w torebkach, herbata biała, rooibos, yerba mate, melisa, mięta suszona, rumianek | black tea, green tea, mint tea, peppermint tea, chamomile tea, fruit tea, herbal tea, earl grey, loose leaf tea, tea bags, rooibos, yerba mate
+napar, napary, herbatki | infusions
+kakao rozpuszczalne, czekolada na gorąco, gorąca czekolada | hot chocolate, drinking chocolate, cocoa drink
+mleko roślinne do kawy, śmietanka w proszku | coffee whitener, oat barista
+syropy do kawy | coffee syrup
+wafle ryżowe śniadaniowe | breakfast rice cakes
+
+# SNACKS
+czekolada, czekolady, czekoladę, czekoladki, czekoladek | chocolate, chocolates
+słodycze, słodyczy, cukierki, cukierków, żelki, żelków, lizaki | sweets, candy, candies, gummies
+batony, baton, batonów, batonik, batoniki | chocolate bars, cereal bars, snack bars, bar, bars
+chipsy, chipsów, chrupki, chrupek, nachosy | crisps, potato chips, tortilla chips, nachos
+paluszki, paluszków, krakersy, krakersów, precle | pretzels, crackers, breadsticks
+popcorn, popcornu | popcorn
+herbatniki, herbatników, wafelki, wafle, wafli, wafle ryżowe | biscuits, cookies, wafers, rice cakes
+przekąski, przekąsek | snacks
+czekolada mleczna, czekolada gorzka, czekolada biała, czekolada z orzechami, czekolada nadziewana | milk chocolate, dark chocolate, white chocolate
+bombonierka, bombonierki, praliny, pralinki | box of chocolates, pralines, truffles
+cukierki czekoladowe, krówki, krówek, landrynki, irysy, toffi, karmelki | toffees, fudge, boiled sweets, hard candy, caramels
+żelki owocowe, misie żelki, pianki, pianek, marshmallows | jelly babies, gummy bears, marshmallows
+guma do żucia, gumy do żucia, gumy, miętówki, dropsy, tic tac | chewing gum, gum, mints
+lizak, lizaki, lizaków | lollipops, lollipop
+batony proteinowe, baton proteinowy, batony zbożowe, baton musli | protein bars, protein bar, granola bars, muesli bars
+ciastka czekoladowe, ciastka owsiane, ciastka maślane, kruche ciastka, markizy, delicje, biszkopty, biszkoptów | chocolate biscuits, oat cookies, shortbread, digestives, sponge fingers, ladyfingers, jaffa cakes
+wafelki, wafelek, wafle, andruty | wafer bars
+pierniki w czekoladzie, pierniczki toruńskie | chocolate gingerbread
+chałwa, chałwy | halva
+sezamki, sezamek | sesame snaps
+chipsy ziemniaczane, chipsy solone, chipsy paprykowe, chipsy cebulowe, chipsy z warzyw, chipsy tortilla | ready salted crisps, paprika crisps, vegetable crisps, tortilla chips
+chrupki kukurydziane, chrupki serowe, prażynki, prażynek | corn puffs, cheese puffs, cheesy puffs
+paluszki solone, krakersy solone, precelki, krakersy serowe | salted sticks, cheese crackers, pretzel sticks
+popcorn do mikrofalówki | microwave popcorn
+orzeszki w panierce, mieszanka studencka, bakalie mieszanka | coated peanuts, trail mix, mixed nuts
+suszone owoce chipsy, chipsy jabłkowe, chipsy bananowe | apple chips, banana chips
+słone przekąski, słodkie przekąski | savoury snacks, sweet snacks
+
+# DRINKS
+woda, wody, wodę, woda mineralna, woda gazowana, woda niegazowana | water, sparkling water, still water, mineral water
+sok, soku, soki, soków, sok pomarańczowy, sok jabłkowy | juice, orange juice, apple juice
+cola, coli, colę, pepsi, fanta, sprite | cola, coke, pepsi, lemonade, soda, fizzy drinks
+napój, napoju, napoje, napojów, napój gazowany | drink, drinks, soft drinks
+lemoniada, lemoniady | lemonade
+energetyk, energetyki, energetyków, red bull | energy drink, energy drinks
+syrop, syropu | squash, cordial, syrup
+izotonik, izotoniki | sports drink
+woda źródlana, woda w butelce, woda 5l, woda smakowa, woda kokosowa, woda z cytryną | spring water, bottled water, flavoured water, coconut water
+sok marchwiowy, sok wieloowocowy, sok grejpfrutowy, sok pomidorowy, sok z buraka, sok tłoczony, sok ananasowy, sok czarna porzeczka, nektar, nektary | carrot juice, multivitamin juice, grapefruit juice, tomato juice, beetroot juice, cold pressed juice, pineapple juice, nectar
+smoothie, smoothies, koktajl owocowy | smoothie, smoothies, fruit smoothie
+napój izotoniczny, oranżada, oranżady, tonik, tonic, woda tonik, ginger ale, piwo imbirowe | tonic water, ginger beer, ginger ale, soda water
+cola zero, cola light, napój bez cukru | diet coke, coke zero, sugar free drinks
+herbata mrożona, ice tea, napój herbaciany | iced tea, ice tea
+kawa mrożona, kawa w puszce, latte w kubku | iced coffee, canned coffee
+kompot, kompotu, kwas chlebowy, kwasu | compote drink, kvass
+kefir pitny, napój mleczny, shake, szejk, mleko czekoladowe, mleko smakowe | milkshake, chocolate milk, flavoured milk
+syrop malinowy, syrop do wody, sok do rozcieńczania | raspberry syrup, cordial, squash
+napój energetyczny | energy drinks
+kombucha | kombucha
+piwo bezalkoholowe, piwo 0%, piwo zero, radler bezalkoholowy | alcohol free beer, non alcoholic beer, alcohol-free beer
+wino bezalkoholowe | alcohol free wine
+
+# ALCOHOL
+piwo, piwa, piw | beer, beers, lager, ale
+wino, wina, win, wino czerwone, wino białe, prosecco, szampan | wine, red wine, white wine, prosecco, champagne
+wódka, wódki, wódkę | vodka
+whisky, whiskey | whisky, whiskey
+gin, ginu, rum, rumu | gin, rum
+cydr, cydru | cider
+nalewka, likier | liqueur
+piwo jasne, piwo ciemne, piwo pszeniczne, piwo kraftowe, ipa, porter, stout, radler, piwa smakowe | lager, dark beer, wheat beer, craft beer, ipa, stout, porter, shandy
+wino różowe, wino musujące, wino półsłodkie, wino wytrawne, wino słodkie, wino grzane, cava, rose | rosé, rose wine, sparkling wine, dry wine, sweet wine, mulled wine, cava
+szampana | champagne
+koniak, brandy, rum, tequila, likier jajeczny, advocaat, aperol, martini, vermouth, wermut, porto, sherry | cognac, brandy, tequila, advocaat, aperol, vermouth, port, sherry
+żubrówka, wiśniówka, krupnik, miodówka, nalewki | flavoured vodka
+bimber | moonshine
+drinki w puszce, drink gotowy | canned cocktails, premixed drinks, hard seltzer
+
+# HOUSEHOLD
+papier toaletowy, papieru toaletowego, papier | toilet paper, toilet roll, loo roll
+ręczniki papierowe, ręcznik papierowy, ręczników papierowych | paper towels, kitchen roll
+chusteczki, chusteczek, chusteczki higieniczne | tissues
+płyn do naczyń, płynu do naczyń | washing up liquid, dish soap
+tabletki do zmywarki, kapsułki do zmywarki, sól do zmywarki | dishwasher tablets, dishwasher pods
+proszek do prania, proszku do prania, płyn do prania, kapsułki do prania | laundry detergent, washing powder, washing liquid, laundry pods
+płyn do płukania, płynu do płukania | fabric softener, conditioner
+gąbki, gąbka, gąbek, zmywaki, ściereczki, ścierki | sponges, sponge, cloths
+worki na śmieci, worków na śmieci | bin bags, trash bags, garbage bags
+folia aluminiowa, folia spożywcza, papier do pieczenia, woreczki | foil, aluminium foil, cling film, baking paper, freezer bags
+płyn do mycia, środek czystości, domestos, cif, odkamieniacz | cleaner, bleach, cleaning spray, descaler
+baterie, bateria, baterii | batteries, battery
+żarówki, żarówka, żarówek | light bulbs, light bulb, bulbs
+świeczki, świeczka, świece | candles
+zapałki, zapalniczka | matches, lighter
+płyn do mycia naczyń, płyn do naczyń cytrynowy | washing up liquid, dish soap
+kapsułki do prania, żel do prania, płyn do prania kolorów, proszek do prania białego, proszek do prania kolor | laundry capsules, laundry gel, colour detergent, bio detergent, non bio detergent
+odplamiacz, odplamiacza, wybielacz, chusteczki wyłapujące kolor | stain remover, bleach, colour catcher
+krochmal, płyn do prasowania | starch, ironing spray
+płyn do szyb, płyn do podłóg, płyn do łazienki, płyn do kuchni, płyn do wc, żel do wc, kostka do wc, mleczko do czyszczenia, odtłuszczacz, płyn uniwersalny, spray do czyszczenia | glass cleaner, window cleaner, floor cleaner, bathroom cleaner, kitchen cleaner, toilet cleaner, toilet gel, toilet block, cream cleaner, degreaser, multi surface cleaner, all purpose cleaner
+kret, udrażniacz, udrażniacz do rur | drain cleaner, drain unblocker
+odkamieniacz do czajnika, odkamieniacz do pralki, płyn do zmywarki, nabłyszczacz | kettle descaler, washing machine cleaner, rinse aid, dishwasher salt
+środek do mebli, pronto, pasta do butów, impregnat | furniture polish, shoe polish
+odświeżacz powietrza, odświeżacze, świeca zapachowa, patyczki zapachowe, kadzidełka | air freshener, scented candle, reed diffuser, incense
+środek na owady, spray na komary, pułapka na mole, łapka na myszy, trutka | insect spray, mosquito repellent, moth traps, mouse trap
+papier toaletowy nawilżany, chusteczki do nosa, chusteczki higieniczne w pudełku | moist toilet tissue, facial tissues, tissues box
+serwetki, serwetek, serwetki papierowe, obrus papierowy | napkins, serviettes, paper napkins
+talerzyki jednorazowe, kubki jednorazowe, sztućce jednorazowe, słomki, słomek | paper plates, paper cups, plastic cutlery, straws
+worki na śmieci #l, worki na śmieci # l, worki na śmieci # litrów, worki na śmieci # litry, worki do segregacji, woreczki śniadaniowe, woreczki strunowe, woreczki do mrożenia | bin liners, sandwich bags, zip bags, freezer bags
+folia do pieczenia, rękaw do pieczenia, papier śniadaniowy, foremki do muffinek, papilotki | roasting bags, greaseproof paper, muffin cases, cupcake cases
+ściereczki z mikrofibry, ścierka, ścierki, mop, wkład do mopa, miotła, szufelka, szczotka, wiadro, zmiotka | microfibre cloths, dishcloth, tea towels, mop, mop head, broom, dustpan, brush, bucket
+rękawice gumowe, rękawiczki gumowe, rękawiczki jednorazowe | rubber gloves, disposable gloves
+zmywak, druciak, zmywaki, gąbki do naczyń | scourer, scouring pad
+worki do odkurzacza, filtr do okapu, filtry do wody, wkład do dzbanka, brita wkład | vacuum bags, hoover bags, water filter, filter cartridges
+żarówka led, żarówki led, żarówka #W, żarówka # w, żarówka # wat, żarówka # watów | led bulbs, led light bulb
+baterie aa, baterie aaa, paluszki baterie, baterie r6, baterie r3, bateria cr2032 | aa batteries, aaa batteries, button battery
+taśma klejąca, taśma, klej, klej w sztyfcie, nożyczki, sznurek | sticky tape, tape, glue, glue stick, scissors, string
+przedłużacz, ładowarka, kabel usb | extension cable, charger, usb cable
+węgiel drzewny, brykiet, podpałka, rozpałka | charcoal, briquettes, firelighters
+nawóz, ziemia do kwiatów, ziemia, nasiona | fertiliser, compost, potting soil, seeds
+płyn do spryskiwaczy, płyn do chłodnic, olej silnikowy | screenwash, antifreeze, engine oil
+sól drogowa | grit salt
+
+# PERSONAL
+mydło, mydła, mydło w płynie | soap, hand soap, hand wash
+szampon, szamponu, szampony | shampoo
+odżywka, odżywki, odżywkę | hair conditioner
+żel pod prysznic, żelu pod prysznic, płyn do kąpieli | shower gel, body wash, bubble bath
+pasta do zębów, pasty do zębów | toothpaste
+szczoteczka do zębów, szczoteczki, nić dentystyczna, płyn do płukania ust | toothbrush, toothbrushes, floss, mouthwash
+dezodorant, dezodorantu, antyperspirant | deodorant, antiperspirant
+krem, kremu, balsam, balsamu, krem do rąk | lotion, moisturiser, moisturizer, hand cream, body lotion
+maszynki, maszynka, maszynki do golenia, pianka do golenia, żyletki | razors, razor, shaving foam
+podpaski, podpasek, tampony, tamponów, wkładki | pads, sanitary pads, tampons, panty liners
+patyczki, płatki kosmetyczne, waciki | cotton buds, cotton pads
+plastry, plastrów, leki, tabletki przeciwbólowe, witaminy | plasters, band aids, painkillers, vitamins, medicine
+mydło w kostce, mydło antybakteryjne, żel antybakteryjny, płyn do dezynfekcji | bar soap, antibacterial soap, hand sanitiser, hand sanitizer
+szampon przeciwłupieżowy, szampon dla dzieci, suchy szampon, odżywka do włosów, maska do włosów, olejek do włosów, lakier do włosów, żel do włosów, pianka do włosów, farba do włosów | anti dandruff shampoo, dry shampoo, hair mask, hair oil, hairspray, hair gel, mousse, hair dye
+żel pod prysznic męski, płyn do higieny intymnej, sól do kąpieli, kula do kąpieli | intimate wash, bath salts, bath bomb
+pasta do zębów wybielająca, pasta dla dzieci, szczoteczka elektryczna, końcówki do szczoteczki, nici dentystyczne, wykałaczki, płyn do ust | whitening toothpaste, kids toothpaste, electric toothbrush, toothbrush heads, dental floss, toothpicks, mouth wash
+dezodorant w kulce, dezodorant w sprayu, antyperspirant w sztyfcie, perfumy, woda toaletowa | roll on deodorant, deodorant spray, perfume, eau de toilette, aftershave
+krem do twarzy, krem na dzień, krem na noc, krem pod oczy, serum, tonik do twarzy, płyn micelarny, żel do mycia twarzy, peeling, maseczka, maseczki, krem z filtrem, filtr spf, krem do opalania, balsam po opalaniu | face cream, day cream, night cream, eye cream, serum, toner, micellar water, face wash, scrub, face mask, sunscreen, sun cream, spf, after sun
+balsam do ust, pomadka ochronna, wazelina, krem nivea, krem uniwersalny, oliwka, oliwka dla dzieci | lip balm, chapstick, vaseline, petroleum jelly, baby oil
+płatki kosmetyczne, patyczki higieniczne, waciki kosmetyczne, wata | cotton wool, cotton pads, q-tips
+podkład, puder, tusz do rzęs, maskara, szminka, pomadka, kredka do oczu, cienie do powiek, róż, lakier do paznokci, zmywacz do paznokci, demakijaż | foundation, powder, mascara, lipstick, eyeliner, eyeshadow, blusher, nail polish, nail varnish remover, makeup remover
+maszynka do golenia, maszynki jednorazowe, wkłady do maszynki, ostrza, żel do golenia, pianka do golenia, balsam po goleniu, krem do depilacji, plastry do depilacji | disposable razors, razor blades, razor cartridges, shaving gel, depilatory cream, wax strips
+podpaski na noc, wkładki higieniczne, kubeczek menstruacyjny | night pads, panty liners, menstrual cup
+prezerwatywy, prezerwatyw, lubrykant, test ciążowy | condoms, lubricant, pregnancy test
+leki przeciwbólowe, ibuprom, apap, paracetamol, ibuprofen, aspiryna, polopiryna, gripex, theraflu, coldrex, rutinoscorbin, witamina c, witamina d, witamina d3, magnez, omega 3, tran, probiotyk, elektrolity, węgiel aktywny, stoperan, smecta, rennie, syrop na kaszel, tabletki na gardło, strepsils, krople do nosa, krople do oczu, sól fizjologiczna, termometr | painkillers, paracetamol, ibuprofen, aspirin, cold and flu tablets, vitamin c, vitamin d, magnesium, omega 3, cod liver oil, probiotics, electrolytes, activated charcoal, imodium, antacid, cough syrup, throat lozenges, nasal spray, eye drops, saline, thermometer
+plastry opatrunkowe, bandaż, gaza, woda utleniona, octenisept, spirytus salicylowy, maść, żel na siniaki | bandage, gauze, hydrogen peroxide, antiseptic, ointment
+soczewki kontaktowe, płyn do soczewek | contact lenses, contact lens solution
+gumki do włosów, spinki, szczotka do włosów, grzebień | hair ties, hair clips, hairbrush, comb
+pilnik, obcinacz do paznokci, pęseta | nail file, nail clippers, tweezers
+
+# BABY
+pieluchy, pielucha, pieluch, pieluszki, pieluszek | nappies, nappy, diapers, diaper
+chusteczki nawilżane, chusteczek nawilżanych | wet wipes, baby wipes, wipes
+mleko modyfikowane, mleka modyfikowanego | formula, baby formula
+słoiczki, słoiczek, kaszka, kaszki | baby food
+pieluchy rozmiar #, pieluchy w rozmiarze #, pieluchomajtki, pieluszki do pływania | nappies size 3, pull ups, swim nappies
+chusteczki dla niemowląt, chusteczki pampers | baby wipes
+krem na odparzenia, sudocrem, bepanthen, maść na odparzenia | nappy cream, barrier cream, sudocrem
+mleko następne, mleko dla dzieci, bebiko, bebilon, nan, humana, hipp mleko | follow on milk, growing up milk, infant formula
+kaszka mleczna, kaszka ryżowa, kaszki dla dzieci, deserek, deserki, obiadek, obiadki, słoiczki dla dzieci, musy owocowe, tubki, musik | baby porridge, baby cereal, baby food jars, fruit pouches, baby pouches
+smoczek, smoczki, butelka dla niemowląt, butelka do karmienia, gryzak | dummy, pacifier, baby bottle, teether
+płyn do kąpieli dla dzieci, szampon dla niemowląt, oliwka dla niemowląt | baby bath, baby shampoo
+podkłady jednorazowe, wkładki laktacyjne | changing mats, breast pads
+
+# PETS
+karma dla kota, karmy dla kota, karma dla psa, karmy dla psa, karma, karmy | cat food, dog food, pet food
+żwirek, żwirku | cat litter, litter
+przysmaki dla psa, przysmaki dla kota | dog treats, cat treats
+karma mokra, karma sucha, saszetki dla kota, saszetki dla psa, puszki dla kota, puszki dla psa, karma dla kociąt, karma dla szczeniąt | wet food, dry food, cat pouches, dog pouches, kitten food, puppy food
+gryzaki dla psa, kości dla psa, kość dla psa, smakołyki | dog chews, dog bones, treats
+woreczki na kupę, worki na psie odchody | poo bags, dog poop bags
+kuweta, piasek dla kota, żwirek silikonowy, żwirek bentonitowy | litter tray, cat sand
+karma dla ryb, karma dla ptaków, ziarno dla ptaków, siano, karma dla chomika, karma dla królika | fish food, bird seed, bird food, hay, hamster food, rabbit food
+obroża przeciw kleszczom, krople na pchły | flea collar, flea treatment
+
+# OTHER
+kalesony, kalesonów | long johns, thermal underwear
+skarpetki, skarpetka, skarpet, skarpety, podkolanówki | socks, sock
+rajstopy, rajstop, pończochy, legginsy | tights, stockings, leggings
+majtki, majtek, bokserki, slipy, figi damskie, stringi, biustonosz, stanik | underwear, pants, knickers, boxers, briefs, bra
+podkoszulek, podkoszulki, koszulka, koszulki, t-shirt, piżama, piżamy | vest, undershirt, t-shirt, t-shirts, pyjamas, pajamas
+rękawiczki, czapka, szalik, kapcie, klapki | gloves, hat, scarf, slippers, flip flops
+sznurówki, wkładki do butów | shoelaces, insoles
+długopis, długopisy, ołówek, ołówki, zeszyt, zeszyty, kredki, flamastry, gumka do mazania, temperówka, blok rysunkowy, papier do drukarki, koperty, znaczki, karteczki samoprzylepne | pen, pens, pencil, pencils, notebook, exercise book, crayons, felt tips, rubber, eraser, sharpener, sketch pad, printer paper, envelopes, stamps, post-it notes, sticky notes
+gazeta, gazety, czasopismo, krzyżówki | newspaper, magazine, crosswords
+kwiaty, kwiatów, bukiet, tulipany, róże, doniczka | flowers, bouquet, tulips, roses, plant pot
+kartka urodzinowa, kartka, prezent, papier do pakowania, torebka prezentowa, świeczki na tort, balony | birthday card, card, gift, present, wrapping paper, gift bag, birthday candles, balloons
+papierosy, tytoń, bibułki, gilzy, e-papieros, liquid, wkłady do iqos, heets | cigarettes, tobacco, rolling papers, vape, e-liquid
+doładowanie, karta podarunkowa, bilet, bilety | top up, gift card, ticket, tickets
+torba na zakupy, torby, reklamówka, siatka | shopping bag, carrier bag, bag for life
