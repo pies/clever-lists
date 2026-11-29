@@ -9,6 +9,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Storefront
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -55,8 +57,23 @@ fun StoreLogo(name: String, chain: String?, size: Dp = 24.dp) {
   }
 }
 
+/** Items not put in a store go to a generic grocery store. */
+const val GROCERY = -1L
+
+/** The generic grocery store's badge: a shop front. */
 @Composable
-fun StoreLogo(store: StoreEntity, size: Dp = 24.dp) = StoreLogo(store.name, store.chain, size)
+fun GroceryLogo(size: Dp = 24.dp) {
+  Box(Modifier.size(size).clip(RoundedCornerShape(size / 4)).background(MaterialTheme.colorScheme.primaryContainer),
+    contentAlignment = Alignment.Center) {
+    Icon(Icons.Default.Storefront, null, Modifier.size(size * 0.7f), tint = MaterialTheme.colorScheme.onPrimaryContainer)
+  }
+}
+
+/** A store's badge, the grocery store's for null. */
+@Composable
+fun StoreLogo(store: StoreEntity?, size: Dp = 24.dp) {
+  if (store == null) GroceryLogo(size) else StoreLogo(store.name, store.chain, size)
+}
 
 /** Adding stores: popular chains for the app's language (tap to add), or a name of one's own. */
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)

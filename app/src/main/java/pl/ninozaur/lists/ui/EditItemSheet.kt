@@ -72,7 +72,7 @@ fun EditItemSheet(
         if (stores.isNotEmpty()) {
           Text(stringResource(R.string.store), style = MaterialTheme.typography.labelLarge)
           FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            FilterChip(storeId == null, { storeId = null }, { Text(stringResource(R.string.any_store)) })
+            FilterChip(storeId == null, { storeId = null }, { Text(stringResource(R.string.any_store)) }, leadingIcon = { GroceryLogo(20.dp) })
             stores.forEach { st ->
               FilterChip(storeId == st.id, { storeId = st.id }, { Text(st.name) }, leadingIcon = { StoreLogo(st, 20.dp) })
             }

@@ -85,6 +85,6 @@
   <string name="store_own_name">Własna nazwa</string>
   <string name="popular_stores">Popularne sieci</string>
   <string name="store">Sklep</string>
-  <string name="any_store">Dowolny</string>
+  <string name="any_store">Sklep spożywczy</string>
   <string name="all_stores">Wszystkie</string>
 </resources>

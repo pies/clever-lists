@@ -71,9 +71,11 @@ fun ListScreen(repo: Repository, listId: Long, back: () -> Unit) {
   var showChecked by rememberSaveable { mutableStateOf(true) }
   val stores by repo.dao.storesFlow().collectAsState(initial = emptyList())
   val storeById = stores.associateBy { it.id }
-  // Shopping in one store: its items and those for any store; the other stores' are hidden.
+  // Shopping in one store: its items and the grocery store's (not put in a store); the other stores' are hidden.
+  // The grocery store alone shows only its own.
   var storeFilter by rememberSaveable { mutableStateOf<Long?>(null) }
-  val inStore = storeFilter?.takeIf { it in storeById }
+  val inStore = storeFilter?.takeIf { it in storeById || it == GROCERY }
+  val storeOf = { item: ItemEntity -> item.storeId?.takeIf { it in storeById } ?: GROCERY }
 
   // Adding: text typed or said is split into items. One snackbar per add, with undo.
   val addedText = @Composable { n: Int -> pluralStringResource(R.plurals.added_n, n, n) }
@@ -185,7 +187,13 @@ fun ListScreen(repo: Repository, listId: Long, back: () -> Unit) {
       }
     },
   ) { pad ->
-    val shown = if (inStore == null) items else items.filter { it.storeId == null || it.storeId == inStore }
+    val shown = when (inStore) {
+      null -> items
+      GROCERY -> items.filter { storeOf(it) == GROCERY }
+      else -> items.filter { storeOf(it) == GROCERY || storeOf(it) == inStore }
+    }
+    // Badges only tell stores apart: none while everything is in the grocery store.
+    val mixed = items.any { storeOf(it) != GROCERY }
     val open = shown.filter { !it.checked }
     val done = shown.filter { it.checked }.sortedByDescending { it.checkedAt ?: 0 }
     if (items.isEmpty() && list != null) {
@@ -196,9 +204,15 @@ fun ListScreen(repo: Repository, listId: Long, back: () -> Unit) {
     }
     LazyColumn(Modifier.fillMaxSize().padding(pad), contentPadding = PaddingValues(bottom = 16.dp)) {
       if (shopping && stores.isNotEmpty() && items.isNotEmpty()) item(key = "stores") {
-        val counts = items.filter { !it.checked && it.storeId != null }.groupingBy { it.storeId }.eachCount()
+        val counts = items.filter { !it.checked }.groupingBy { storeOf(it) }.eachCount()
         LazyRow(contentPadding = PaddingValues(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
           item { FilterChip(inStore == null, { storeFilter = null }, { Text(stringResource(R.string.all_stores)) }) }
+          item {
+            val n = counts[GROCERY]
+            val label = stringResource(R.string.any_store)
+            FilterChip(inStore == GROCERY, { storeFilter = if (inStore == GROCERY) null else GROCERY },
+              { Text(if (n != null) "$label $n" else label) }, leadingIcon = { GroceryLogo(20.dp) })
+          }
           items(stores, key = { it.id }) { st ->
             val n = counts[st.id]
             FilterChip(inStore == st.id, { storeFilter = if (inStore == st.id) null else st.id },
@@ -207,7 +221,7 @@ fun ListScreen(repo: Repository, listId: Long, back: () -> Unit) {
         }
       }
       val row: @Composable (ItemEntity) -> Unit = { item ->
-        ItemRow(item, uiPolish, storeById[item.storeId]?.takeIf { it.id != inStore },
+        ItemRow(item, uiPolish, mixed && storeOf(item) != inStore, storeById[item.storeId],
           toggle = { scope.launch { repo.setChecked(item, !item.checked) } },
           edit = { editing = item },
           delete = { scope.launch { repo.dao.deleteItems(listOf(item.id)) } })
@@ -264,7 +278,7 @@ private fun SectionHeader(text: String) {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun ItemRow(item: ItemEntity, polish: Boolean, store: StoreEntity?, toggle: () -> Unit, edit: () -> Unit, delete: () -> Unit) {
+private fun ItemRow(item: ItemEntity, polish: Boolean, showStore: Boolean, store: StoreEntity?, toggle: () -> Unit, edit: () -> Unit, delete: () -> Unit) {
   val state = rememberSwipeToDismissBoxState()
   SwipeToDismissBox(state,
     backgroundContent = {
@@ -281,7 +295,7 @@ private fun ItemRow(item: ItemEntity, polish: Boolean, store: StoreEntity?, togg
       Text(item.name, Modifier.weight(1f).padding(vertical = 12.dp), style = MaterialTheme.typography.bodyLarge,
         textDecoration = if (item.checked) TextDecoration.LineThrough else null,
         color = if (item.checked) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface)
-      store?.let { StoreLogo(it, 22.dp); Spacer(Modifier.width(8.dp)) }
+      if (showStore) { StoreLogo(store, 22.dp); Spacer(Modifier.width(8.dp)) }
       val amount = amountText(item.quantity, item.unit, polish)
       if (amount.isNotEmpty()) {
         Surface(shape = CircleShape, color = MaterialTheme.colorScheme.secondaryContainer) {

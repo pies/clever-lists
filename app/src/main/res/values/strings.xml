@@ -87,6 +87,6 @@
   <string name="store_own_name">Your own name</string>
   <string name="popular_stores">Popular chains</string>
   <string name="store">Store</string>
-  <string name="any_store">Any</string>
+  <string name="any_store">Grocery store</string>
   <string name="all_stores">All</string>
 </resources>
