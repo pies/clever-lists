@@ -1,0 +1,41 @@
+package pl.ninozaur.lists
+
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import pl.ninozaur.lists.ui.HomeScreen
+import pl.ninozaur.lists.ui.ListScreen
+import pl.ninozaur.lists.ui.SettingsScreen
+import pl.ninozaur.lists.ui.ListsTheme
+
+/** Screens: home (all lists), one list, settings. [HOME] and [SETTINGS] are negative list ids. */
+private const val HOME = 0L
+private const val SETTINGS = -1L
+
+class MainActivity : ComponentActivity() {
+  override fun onCreate(savedInstanceState: Bundle?) {
+    super.onCreate(savedInstanceState)
+    enableEdgeToEdge()
+    val repo = (application as App).repo
+    setContent {
+      ListsTheme {
+        var screen by rememberSaveable { mutableLongStateOf(HOME) }
+        BackHandler(screen != HOME) { screen = HOME }
+        AnimatedContent(screen, label = "screen") { s ->
+          when (s) {
+            HOME -> HomeScreen(repo, open = { screen = it }, settings = { screen = SETTINGS })
+            SETTINGS -> SettingsScreen(repo, back = { screen = HOME })
+            else -> ListScreen(repo, s, back = { screen = HOME })
+          }
+        }
+      }
+    }
+  }
+}
