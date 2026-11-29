@@ -79,4 +79,6 @@
   <string name="forget">Zapomnij</string>
   <string name="split_hint">Przecinki dzielą na osobne pozycje</string>
   <string name="drag_to_reorder">Przeciągnij, by zmienić kolejność</string>
+  <string name="app_language">Język</string>
+  <string name="phone_language">Jak telefon</string>
 </resources>
