@@ -3,14 +3,15 @@ package pl.ninozaur.lists.ui
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.material.icons.filled.Close
 import kotlinx.coroutines.launch
 import pl.ninozaur.lists.smart.Category
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.KeyboardArrowDown
-import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -36,11 +37,14 @@ fun SettingsScreen(repo: Repository, back: () -> Unit) {
   val learned by repo.dao.learnedFlow().collectAsState(initial = emptyList())
   val aliases by repo.dao.aliasesFlow().collectAsState(initial = emptyList())
   val scope = rememberCoroutineScope()
+  val listState = rememberLazyListState()
+  var listBounds by remember { mutableStateOf(Rect.Zero) }
   Scaffold(topBar = {
     TopAppBar(title = { Text(stringResource(R.string.settings)) },
       navigationIcon = { IconButton(back) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.back)) } })
   }) { pad ->
-    LazyColumn(Modifier.fillMaxSize().padding(pad), contentPadding = PaddingValues(16.dp)) {
+    LazyColumn(Modifier.fillMaxSize().padding(pad).onGloballyPositioned { listBounds = it.boundsInRoot() },
+      state = listState, contentPadding = PaddingValues(16.dp)) {
       item {
         Text(stringResource(R.string.voice_language), style = MaterialTheme.typography.titleMedium)
         SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
@@ -56,16 +60,9 @@ fun SettingsScreen(repo: Repository, back: () -> Unit) {
           color = MaterialTheme.colorScheme.onSurfaceVariant)
         Spacer(Modifier.height(8.dp))
       }
-      itemsIndexed(order, key = { _, c -> c.name }) { i, c ->
-        Row(Modifier.fillMaxWidth().animateItem(), verticalAlignment = Alignment.CenterVertically) {
-          Text("${categoryEmoji(c)}  ${categoryLabel(c)}", Modifier.weight(1f))
-          IconButton({ repo.prefs.setCategoryOrder(order.toMutableList().apply { add(i - 1, removeAt(i)) }) }, enabled = i > 0) {
-            Icon(Icons.Default.KeyboardArrowUp, stringResource(R.string.move_up))
-          }
-          IconButton({ repo.prefs.setCategoryOrder(order.toMutableList().apply { add(i + 1, removeAt(i)) }) }, enabled = i < order.lastIndex) {
-            Icon(Icons.Default.KeyboardArrowDown, stringResource(R.string.move_down))
-          }
-        }
+      item(key = "order") {
+        DragOrder(order, key = { it.name }, listState = listState, viewport = listBounds,
+          onMoved = { repo.prefs.setCategoryOrder(it) }) { c -> "${categoryEmoji(c)}  ${categoryLabel(c)}" }
       }
       item {
         Spacer(Modifier.height(24.dp))

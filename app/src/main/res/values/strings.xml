@@ -43,7 +43,7 @@
   <string name="remember_category">Always put \"%1$s\" here</string>
   <string name="settings">Settings</string>
   <string name="category_order">Shop sections order</string>
-  <string name="category_order_hint">Order them the way you walk through your shop.</string>
+  <string name="category_order_hint">Drag them into the order you walk through your shop.</string>
   <string name="voice_language">Voice language</string>
   <string name="polish">Polski</string>
   <string name="english">English</string>
@@ -80,4 +80,5 @@
   <string name="learned_empty">Nothing yet. Edit an item\'s name or section and it shows up here.</string>
   <string name="forget">Forget</string>
   <string name="split_hint">Commas split it into separate items</string>
+  <string name="drag_to_reorder">Drag to reorder</string>
 </resources>

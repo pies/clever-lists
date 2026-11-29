@@ -43,7 +43,7 @@
   <string name="remember_category">Zawsze dawaj „%1$s” tutaj</string>
   <string name="settings">Ustawienia</string>
   <string name="category_order">Kolejność działów</string>
-  <string name="category_order_hint">Ułóż je w kolejności, w jakiej idziesz przez sklep.</string>
+  <string name="category_order_hint">Przeciągnij je w kolejności, w jakiej idziesz przez sklep.</string>
   <string name="voice_language">Język mowy</string>
   <string name="reset">Przywróć</string>
   <string name="empty_lists">Nie masz jeszcze list. Dotknij +, aby utworzyć.</string>
@@ -78,4 +78,5 @@
   <string name="learned_empty">Jeszcze nic. Zmień nazwę albo dział pozycji, a pojawi się tutaj.</string>
   <string name="forget">Zapomnij</string>
   <string name="split_hint">Przecinki dzielą na osobne pozycje</string>
+  <string name="drag_to_reorder">Przeciągnij, by zmienić kolejność</string>
 </resources>
