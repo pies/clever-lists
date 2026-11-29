@@ -45,6 +45,7 @@ import pl.ninozaur.lists.data.ItemEntity
 import pl.ninozaur.lists.data.ListKind
 import pl.ninozaur.lists.data.ProductEntity
 import pl.ninozaur.lists.data.Repository
+import pl.ninozaur.lists.data.StoreEntity
 import pl.ninozaur.lists.smart.Category
 import pl.ninozaur.lists.smart.ItemParser
 import pl.ninozaur.lists.smart.productKey
@@ -68,6 +69,11 @@ fun ListScreen(repo: Repository, listId: Long, back: () -> Unit) {
   var renaming by remember { mutableStateOf(false) }
   var deleting by remember { mutableStateOf(false) }
   var showChecked by rememberSaveable { mutableStateOf(true) }
+  val stores by repo.dao.storesFlow().collectAsState(initial = emptyList())
+  val storeById = stores.associateBy { it.id }
+  // Shopping in one store: its items and those for any store; the other stores' are hidden.
+  var storeFilter by rememberSaveable { mutableStateOf<Long?>(null) }
+  val inStore = storeFilter?.takeIf { it in storeById }
 
   // Adding: text typed or said is split into items. One snackbar per add, with undo.
   val addedText = @Composable { n: Int -> pluralStringResource(R.plurals.added_n, n, n) }
@@ -179,8 +185,9 @@ fun ListScreen(repo: Repository, listId: Long, back: () -> Unit) {
       }
     },
   ) { pad ->
-    val open = items.filter { !it.checked }
-    val done = items.filter { it.checked }.sortedByDescending { it.checkedAt ?: 0 }
+    val shown = if (inStore == null) items else items.filter { it.storeId == null || it.storeId == inStore }
+    val open = shown.filter { !it.checked }
+    val done = shown.filter { it.checked }.sortedByDescending { it.checkedAt ?: 0 }
     if (items.isEmpty() && list != null) {
       Box(Modifier.fillMaxSize().padding(pad).padding(32.dp), contentAlignment = Alignment.Center) {
         Text(stringResource(R.string.empty_list), style = MaterialTheme.typography.bodyLarge,
@@ -188,8 +195,19 @@ fun ListScreen(repo: Repository, listId: Long, back: () -> Unit) {
       }
     }
     LazyColumn(Modifier.fillMaxSize().padding(pad), contentPadding = PaddingValues(bottom = 16.dp)) {
+      if (shopping && stores.isNotEmpty() && items.isNotEmpty()) item(key = "stores") {
+        val counts = items.filter { !it.checked && it.storeId != null }.groupingBy { it.storeId }.eachCount()
+        LazyRow(contentPadding = PaddingValues(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+          item { FilterChip(inStore == null, { storeFilter = null }, { Text(stringResource(R.string.all_stores)) }) }
+          items(stores, key = { it.id }) { st ->
+            val n = counts[st.id]
+            FilterChip(inStore == st.id, { storeFilter = if (inStore == st.id) null else st.id },
+              { Text(if (n != null) "${st.name} $n" else st.name) }, leadingIcon = { StoreLogo(st, 20.dp) })
+          }
+        }
+      }
       val row: @Composable (ItemEntity) -> Unit = { item ->
-        ItemRow(item, uiPolish,
+        ItemRow(item, uiPolish, storeById[item.storeId]?.takeIf { it.id != inStore },
           toggle = { scope.launch { repo.setChecked(item, !item.checked) } },
           edit = { editing = item },
           delete = { scope.launch { repo.dao.deleteItems(listOf(item.id)) } })
@@ -246,7 +264,7 @@ private fun SectionHeader(text: String) {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun ItemRow(item: ItemEntity, polish: Boolean, toggle: () -> Unit, edit: () -> Unit, delete: () -> Unit) {
+private fun ItemRow(item: ItemEntity, polish: Boolean, store: StoreEntity?, toggle: () -> Unit, edit: () -> Unit, delete: () -> Unit) {
   val state = rememberSwipeToDismissBoxState()
   SwipeToDismissBox(state,
     backgroundContent = {
@@ -263,6 +281,7 @@ private fun ItemRow(item: ItemEntity, polish: Boolean, toggle: () -> Unit, edit:
       Text(item.name, Modifier.weight(1f).padding(vertical = 12.dp), style = MaterialTheme.typography.bodyLarge,
         textDecoration = if (item.checked) TextDecoration.LineThrough else null,
         color = if (item.checked) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface)
+      store?.let { StoreLogo(it, 22.dp); Spacer(Modifier.width(8.dp)) }
       val amount = amountText(item.quantity, item.unit, polish)
       if (amount.isNotEmpty()) {
         Surface(shape = CircleShape, color = MaterialTheme.colorScheme.secondaryContainer) {

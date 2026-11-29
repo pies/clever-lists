@@ -7,7 +7,9 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Close
+import pl.ninozaur.lists.data.StoreEntity
 import kotlinx.coroutines.launch
 import pl.ninozaur.lists.smart.Category
 import androidx.compose.material.icons.Icons
@@ -37,6 +39,9 @@ fun SettingsScreen(repo: Repository, back: () -> Unit) {
   val order by repo.prefs.categoryOrder.collectAsState()
   val learned by repo.dao.learnedFlow().collectAsState(initial = emptyList())
   val aliases by repo.dao.aliasesFlow().collectAsState(initial = emptyList())
+  val stores by repo.dao.storesFlow().collectAsState(initial = emptyList())
+  var addingStore by remember { mutableStateOf(false) }
+  var editingStore by remember { mutableStateOf<StoreEntity?>(null) }
   val scope = rememberCoroutineScope()
   val context = LocalContext.current
   val activity = context as? android.app.Activity
@@ -63,6 +68,23 @@ fun SettingsScreen(repo: Repository, back: () -> Unit) {
           }
         }
         Spacer(Modifier.height(16.dp))
+        Row(verticalAlignment = Alignment.CenterVertically) {
+          Text(stringResource(R.string.stores), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+          TextButton({ addingStore = true }) {
+            Icon(Icons.Default.Add, null, Modifier.size(18.dp)); Spacer(Modifier.width(4.dp)); Text(stringResource(R.string.add_store))
+          }
+        }
+        Text(stringResource(R.string.stores_hint), style = MaterialTheme.typography.bodySmall,
+          color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Spacer(Modifier.height(8.dp))
+      }
+      item(key = "stores") {
+        DragOrder(stores, key = { it.id }, listState = listState, viewport = listBounds,
+          onMoved = { scope.launch { repo.reorderStores(it) } }, onClick = { editingStore = it },
+          leading = { StoreLogo(it, 28.dp) }) { it.name }
+      }
+      item {
+        Spacer(Modifier.height(24.dp))
         Row(verticalAlignment = Alignment.CenterVertically) {
           Text(stringResource(R.string.category_order), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
           TextButton({ repo.prefs.resetCategoryOrder() }) { Text(stringResource(R.string.reset)) }
@@ -92,5 +114,11 @@ fun SettingsScreen(repo: Repository, back: () -> Unit) {
         LearnedRow("${p.name}  ·  ${categoryEmoji(c)} ${categoryLabel(c)}") { scope.launch { repo.forgetProduct(p.key) } }
       }
     }
+  }
+  if (addingStore) AddStoreSheet(stores, dismiss = { addingStore = false }) { name -> scope.launch { repo.addStore(name) } }
+  editingStore?.let { st ->
+    StoreDialog(st, dismiss = { editingStore = null },
+      rename = { n -> editingStore = null; scope.launch { repo.renameStore(st, n) } },
+      delete = { editingStore = null; scope.launch { repo.deleteStore(st.id) } })
   }
 }

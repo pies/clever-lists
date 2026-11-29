@@ -79,4 +79,12 @@
   <string name="split_hint">Przecinki dzielą na osobne pozycje</string>
   <string name="drag_to_reorder">Przeciągnij, by zmienić kolejność</string>
   <string name="app_language">Język</string>
+  <string name="stores">Sklepy</string>
+  <string name="stores_hint">Przypisz produkt do sklepu: powiedz „mleko z Lidla” albo wybierz sklep przy edycji. Dotknij sklepu, by zmienić nazwę, przeciągnij, by zmienić kolejność.</string>
+  <string name="add_store">Dodaj sklep</string>
+  <string name="store_own_name">Własna nazwa</string>
+  <string name="popular_stores">Popularne sieci</string>
+  <string name="store">Sklep</string>
+  <string name="any_store">Dowolny</string>
+  <string name="all_stores">Wszystkie</string>
 </resources>

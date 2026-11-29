@@ -34,6 +34,8 @@ fun EditItemSheet(
   var category by remember { mutableStateOf(Category.of(item.category) ?: Category.OTHER) }
   var categoryTouched by remember { mutableStateOf(false) }
   var rememberIt by remember { mutableStateOf(true) }
+  val stores by repo.dao.storesFlow().collectAsState(initial = emptyList())
+  var storeId by remember { mutableStateOf(item.storeId) }
 
   // A renamed product gets the section its new name suggests, unless one was picked by hand.
   LaunchedEffect(name) {
@@ -44,7 +46,7 @@ fun EditItemSheet(
     if (name.isBlank()) return
     val q = parseQty(qty)
     save(item.copy(name = name.trim(), quantity = if (shopping) q else item.quantity, unit = if (shopping) unit?.name else item.unit,
-      category = if (shopping) category.name else item.category), shopping && categoryTouched && rememberIt)
+      category = if (shopping) category.name else item.category, storeId = if (shopping) storeId else item.storeId), shopping && categoryTouched && rememberIt)
   }
 
   ModalBottomSheet(dismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
@@ -66,6 +68,15 @@ fun EditItemSheet(
         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
           FilterChip(unit == null, { unit = null }, { Text(stringResource(R.string.no_unit)) })
           Measure.entries.forEach { u -> FilterChip(unit == u, { unit = u }, { Text(u.label(polish)) }) }
+        }
+        if (stores.isNotEmpty()) {
+          Text(stringResource(R.string.store), style = MaterialTheme.typography.labelLarge)
+          FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            FilterChip(storeId == null, { storeId = null }, { Text(stringResource(R.string.any_store)) })
+            stores.forEach { st ->
+              FilterChip(storeId == st.id, { storeId = st.id }, { Text(st.name) }, leadingIcon = { StoreLogo(st, 20.dp) })
+            }
+          }
         }
         Text(stringResource(R.string.category), style = MaterialTheme.typography.labelLarge)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {

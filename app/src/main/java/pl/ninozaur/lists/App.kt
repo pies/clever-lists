@@ -22,6 +22,7 @@ class App : Application() {
     }
     repo = Repository(this)
     if (!languageChosen()) firstRun(if (Locale.getDefault().language == "pl") "pl" else "en")
+    scope.launch { repo.seedStores(AppLanguage.effective(this@App) == "pl") }
   }
 
   /** First start: the app takes the phone's language (Polish, or else English), and gets one

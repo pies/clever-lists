@@ -34,6 +34,8 @@ data class ItemEntity(
   val checked: Boolean = false,
   val position: Long = System.currentTimeMillis(),
   val checkedAt: Long? = null,
+  /** The [StoreEntity] it's to be bought in; null for any. */
+  @ColumnInfo(defaultValue = "NULL") val storeId: Long? = null,
 )
 
 /** Everything ever added to a shopping list: for suggestions and for sections the user chose. */
@@ -48,6 +50,17 @@ data class ProductEntity(
   val lastUsed: Long = 0,
   /** The user wrote this name when correcting an item: it's kept whole and written their way. */
   @ColumnInfo(defaultValue = "0") val learned: Boolean = false,
+  /** The store it was last put in: new items of it go there too. */
+  @ColumnInfo(defaultValue = "NULL") val storeId: Long? = null,
+)
+
+/** A shop the user buys in. [chain] is a [pl.ninozaur.lists.smart.Chain] id, for its logo. */
+@Entity(tableName = "stores")
+data class StoreEntity(
+  @PrimaryKey(autoGenerate = true) val id: Long = 0,
+  val name: String,
+  val chain: String?,
+  val position: Int,
 )
 
 /** A phrase the app got wrong (often misheard) and the name the user corrected it to. */
@@ -103,14 +116,23 @@ interface ListDao {
   @Upsert suspend fun upsertAlias(a: AliasEntity)
   @Query("DELETE FROM aliases WHERE key = :key") suspend fun deleteAlias(key: String)
   @Upsert suspend fun upsertProduct(p: ProductEntity)
+
+  @Query("SELECT * FROM stores ORDER BY position, id") fun storesFlow(): Flow<List<StoreEntity>>
+  @Query("SELECT * FROM stores ORDER BY position, id") suspend fun stores(): List<StoreEntity>
+  @Query("SELECT COUNT(*) FROM stores") suspend fun storeCount(): Int
+  @Insert suspend fun insertStore(s: StoreEntity): Long
+  @Update suspend fun updateStores(s: List<StoreEntity>)
+  @Query("DELETE FROM stores WHERE id = :id") suspend fun deleteStore(id: Long)
+  @Query("UPDATE items SET storeId = NULL WHERE storeId = :id") suspend fun unassignItems(id: Long)
+  @Query("UPDATE products SET storeId = NULL WHERE storeId = :id") suspend fun unassignProducts(id: Long)
   @Query("SELECT * FROM products WHERE key LIKE :prefix || '%' OR key LIKE '% ' || :prefix || '%' ORDER BY uses DESC, lastUsed DESC LIMIT 8")
   suspend fun suggest(prefix: String): List<ProductEntity>
 }
 
 @Database(
-  entities = [ListEntity::class, ItemEntity::class, ProductEntity::class, AliasEntity::class],
-  version = 2,
-  autoMigrations = [AutoMigration(from = 1, to = 2)],
+  entities = [ListEntity::class, ItemEntity::class, ProductEntity::class, AliasEntity::class, StoreEntity::class],
+  version = 3,
+  autoMigrations = [AutoMigration(from = 1, to = 2), AutoMigration(from = 2, to = 3)],
 )
 @TypeConverters(Converters::class)
 abstract class AppDb : RoomDatabase() {

@@ -1,7 +1,7 @@
 package pl.ninozaur.lists.smart
 
 /** One thing to buy, as said: "2 kg jabłek" → Jabłka, 2.0, KG. */
-data class ParsedItem(val name: String, val quantity: Double? = null, val unit: Measure? = null)
+data class ParsedItem(val name: String, val quantity: Double? = null, val unit: Measure? = null, val store: String? = null)
 
 /**
  * Splits dictated or typed text into separate items. Speech recognition rarely adds commas, so
@@ -101,8 +101,24 @@ object ItemParser {
     }
   }
 
-  /** Splits [text] into shopping items. [polish] is the language it was most likely said in. */
-  fun parseShopping(text: String, polish: Boolean = true): List<ParsedItem> {
+  /**
+   * Splits [text] into shopping items. [polish] is the language it was most likely said in.
+   * [stores] (name → other ways it's said) are the user's stores: "mleko z Lidla" puts milk in Lidl,
+   * "w Biedronce chleb i masło" puts both there.
+   */
+  fun parseShopping(text: String, polish: Boolean = true, stores: Map<String, List<String>> = emptyMap()): List<ParsedItem> {
+    val items = mutableListOf<ParsedItem>()
+    var current: String? = null
+    for (part in StoreMentions.split(text, stores)) when (part) {
+      is StoreMentions.Words -> items += parsePlain(part.text, polish).map { it.copy(store = current) }
+      is StoreMentions.Mention ->
+        if (part.leading || items.isEmpty()) current = part.store
+        else items[items.lastIndex] = items.last().copy(store = part.store)
+    }
+    return items
+  }
+
+  private fun parsePlain(text: String, polish: Boolean): List<ParsedItem> {
     val toks = tokenize(text)
     val items = mutableListOf<ParsedItem>()
     var words = mutableListOf<Word>()

@@ -81,4 +81,12 @@
   <string name="split_hint">Commas split it into separate items</string>
   <string name="drag_to_reorder">Drag to reorder</string>
   <string name="app_language">Language</string>
+  <string name="stores">Stores</string>
+  <string name="stores_hint">Put items in a store: say “milk from Lidl”, or pick the store when editing an item. Tap a store to rename it, drag to reorder.</string>
+  <string name="add_store">Add store</string>
+  <string name="store_own_name">Your own name</string>
+  <string name="popular_stores">Popular chains</string>
+  <string name="store">Store</string>
+  <string name="any_store">Any</string>
+  <string name="all_stores">All</string>
 </resources>

@@ -5,6 +5,7 @@ import androidx.room.withTransaction
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import pl.ninozaur.lists.smart.Categorizer
+import pl.ninozaur.lists.smart.Chains
 import pl.ninozaur.lists.smart.Category
 import pl.ninozaur.lists.smart.Dictionary
 import pl.ninozaur.lists.smart.ItemParser
@@ -42,7 +43,36 @@ class Repository(context: Context) {
   /** Splits typed or said text into shopping items, using what the user taught. */
   suspend fun parseShopping(text: String, polish: Boolean): List<ParsedItem> {
     loadLearned()
-    return ItemParser.parseShopping(text, polish)
+    return ItemParser.parseShopping(text, polish, storeWords())
+  }
+
+  /** Each store's name with the other ways it's said, for finding it in a phrase. */
+  private suspend fun storeWords(): Map<String, List<String>> =
+    dao.stores().associate { s -> s.name to (Chains.byId(s.chain)?.let { listOf(it.name) + it.said } ?: emptyList()) }
+
+  /** First start (or the first after an update): the big Polish chains for Polish, none for English. */
+  suspend fun seedStores(polish: Boolean) {
+    if (prefs.storesSeeded) return
+    prefs.storesSeeded = true
+    if (!polish || dao.storeCount() > 0) return
+    Chains.starters.forEach { addStore(it) }
+  }
+
+  /** Adds a store; a known chain's name gets its logo. */
+  suspend fun addStore(name: String): Long {
+    val chain = Chains.find(name)
+    return dao.insertStore(StoreEntity(name = name, chain = chain?.id, position = (dao.stores().maxOfOrNull { it.position } ?: 0) + 1))
+  }
+
+  suspend fun renameStore(store: StoreEntity, name: String) =
+    dao.updateStores(listOf(store.copy(name = name, chain = Chains.find(name)?.id ?: store.chain)))
+
+  suspend fun reorderStores(stores: List<StoreEntity>) =
+    dao.updateStores(stores.mapIndexed { i, s -> s.copy(position = i) })
+
+  /** Deletes a store; its items stay on the lists, for any store. */
+  suspend fun deleteStore(id: Long) = db.withTransaction {
+    dao.unassignItems(id); dao.unassignProducts(id); dao.deleteStore(id)
   }
 
   suspend fun createList(name: String, kind: ListKind): Long =
@@ -55,8 +85,11 @@ class Repository(context: Context) {
     val inserted = mutableListOf<Long>()
     val replaced = mutableListOf<ItemEntity>()
     val now = System.currentTimeMillis()
+    val storeIds = dao.stores().associate { it.name to it.id }
     db.withTransaction {
       parsed.forEachIndexed { n, p ->
+        // A store said with it ("mleko z Lidla") wins and is remembered; else the one it had last time.
+        val said = p.store?.let { storeIds[it] }
         val key = productKey(p.name)
         if (key.isEmpty()) return@forEachIndexed
         val known = dao.product(key)
@@ -72,12 +105,14 @@ class Repository(context: Context) {
             else -> p.quantity
           }
           val unit = if (existing.checked || p.quantity != null) p.unit?.name else existing.unit
-          dao.updateItem(existing.copy(quantity = qty, unit = unit, checked = false, checkedAt = null, position = now + n))
+          dao.updateItem(existing.copy(quantity = qty, unit = unit, checked = false, checkedAt = null, position = now + n,
+            storeId = said ?: existing.storeId))
         } else {
           inserted += dao.insertItem(ItemEntity(listId = listId, name = p.name, key = key, quantity = p.quantity,
-            unit = p.unit?.name, category = category, position = now + n))
+            unit = p.unit?.name, category = category, position = now + n, storeId = said ?: known?.storeId))
         }
-        dao.upsertProduct((known ?: ProductEntity(key, p.name, category)).copy(name = p.name, uses = (known?.uses ?: 0) + 1, lastUsed = now))
+        dao.upsertProduct((known ?: ProductEntity(key, p.name, category)).copy(name = p.name, uses = (known?.uses ?: 0) + 1, lastUsed = now,
+          storeId = said ?: known?.storeId))
       }
     }
     return AddResult(parsed.map { it.name }, inserted, replaced)
@@ -143,6 +178,10 @@ class Repository(context: Context) {
           dao.upsertAlias(AliasEntity(original.key, original.name, updated.name))
         }
       }
+      // The store picked is where this product goes from now on ("any" too).
+      if (updated.storeId != original.storeId || renamed) {
+        dao.product(updated.key)?.let { dao.upsertProduct(it.copy(storeId = updated.storeId)) }
+      }
       if (rememberCategory && updated.category != null) {
         val known = dao.product(updated.key)
         dao.upsertProduct((known ?: ProductEntity(updated.key, updated.name, updated.category)).copy(category = updated.category, userCategory = true))
@@ -178,6 +217,10 @@ class Prefs(context: Context) {
   private val _order = MutableStateFlow(readOrder())
   /** Shop sections in the order the user walks through the shop. */
   val categoryOrder: StateFlow<List<Category>> = _order
+
+  var storesSeeded: Boolean
+    get() = sp.getBoolean("storesSeeded", false)
+    set(v) { sp.edit().putBoolean("storesSeeded", v).apply() }
 
   private val _voicePolish = MutableStateFlow(sp.getBoolean("voicePolish", true))
   val voicePolish: StateFlow<Boolean> = _voicePolish

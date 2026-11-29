@@ -1,5 +1,6 @@
 package pl.ninozaur.lists.ui
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
 import androidx.compose.foundation.gestures.scrollBy
@@ -45,6 +46,10 @@ fun <T> DragOrder(
   /** The list's top and bottom on screen, for scrolling at the edges. */
   viewport: Rect,
   onMoved: (List<T>) -> Unit,
+  /** Tapping a row, if rows do something when tapped. */
+  onClick: ((T) -> Unit)? = null,
+  /** Drawn before the label, like a logo. */
+  leading: (@Composable (T) -> Unit)? = null,
   label: @Composable (T) -> String,
 ) {
   val rows = remember(items) { items.toMutableStateList() }
@@ -108,11 +113,13 @@ fun <T> DragOrder(
             .graphicsLayer { translationY = if (isDragged) offset else 0f }
             .then(if (isDragged) Modifier.shadow(6.dp, RoundedCornerShape(12.dp)) else Modifier)
             .onGloballyPositioned { rowTops[k] = it.positionInRoot().y }
+            .then(if (onClick != null) Modifier.clickable { onClick(item) } else Modifier)
             .pointerInput(k) { gestures(true) },
           shape = RoundedCornerShape(12.dp),
           color = if (isDragged) MaterialTheme.colorScheme.surfaceContainerHigh else MaterialTheme.colorScheme.surface,
         ) {
           Row(Modifier.padding(start = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+            leading?.let { it(item); Spacer(Modifier.width(12.dp)) }
             Text(label(item), Modifier.weight(1f))
             Box(Modifier.size(52.dp).pointerInput(k) { gestures(false) }, contentAlignment = Alignment.Center) {
               Icon(Icons.Default.DragIndicator, stringResource(R.string.drag_to_reorder),
