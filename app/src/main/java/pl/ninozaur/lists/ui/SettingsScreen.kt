@@ -35,7 +35,6 @@ private fun LearnedRow(text: String, forget: () -> Unit) {
 @Composable
 fun SettingsScreen(repo: Repository, back: () -> Unit) {
   val order by repo.prefs.categoryOrder.collectAsState()
-  val polish by repo.prefs.voicePolish.collectAsState()
   val learned by repo.dao.learnedFlow().collectAsState(initial = emptyList())
   val aliases by repo.dao.aliasesFlow().collectAsState(initial = emptyList())
   val scope = rememberCoroutineScope()
@@ -57,17 +56,11 @@ fun SettingsScreen(repo: Repository, back: () -> Unit) {
           options.forEachIndexed { i, (lang, label) ->
             SegmentedButton(appLanguage == lang, {
               appLanguage = lang
-              // Speak in the language the app is in; PL/EN by the mic still switches it.
+              // One language for the app and the voice; PL/EN by the mic switches only the voice, to dictate in the other.
               repo.prefs.setVoicePolish(lang == "pl")
               AppLanguage.set(context, lang, activity)
             }, SegmentedButtonDefaults.itemShape(i, options.size)) { Text(label, maxLines = 1) }
           }
-        }
-        Spacer(Modifier.height(16.dp))
-        Text(stringResource(R.string.voice_language), style = MaterialTheme.typography.titleMedium)
-        SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
-          SegmentedButton(polish, { repo.prefs.setVoicePolish(true) }, SegmentedButtonDefaults.itemShape(0, 2)) { Text(stringResource(R.string.polish)) }
-          SegmentedButton(!polish, { repo.prefs.setVoicePolish(false) }, SegmentedButtonDefaults.itemShape(1, 2)) { Text(stringResource(R.string.english)) }
         }
         Spacer(Modifier.height(16.dp))
         Row(verticalAlignment = Alignment.CenterVertically) {

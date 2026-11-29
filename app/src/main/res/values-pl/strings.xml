@@ -44,7 +44,6 @@
   <string name="settings">Ustawienia</string>
   <string name="category_order">Kolejność działów</string>
   <string name="category_order_hint">Przeciągnij je w kolejności, w jakiej idziesz przez sklep.</string>
-  <string name="voice_language">Język mowy</string>
   <string name="reset">Przywróć</string>
   <string name="empty_lists">Nie masz jeszcze list. Dotknij +, aby utworzyć.</string>
   <string name="empty_list">Pusto. Wpisz coś albo dotknij mikrofonu.</string>
