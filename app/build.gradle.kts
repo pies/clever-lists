@@ -13,6 +13,8 @@ android {
     targetSdk = 37
     versionCode = 1
     versionName = "1.0"
+    // A separate copy for testing first start without touching the installed app: -PidSuffix=.test
+    (project.findProperty("idSuffix") as String?)?.let { applicationIdSuffix = it }
   }
   buildTypes {
     release {

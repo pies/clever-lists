@@ -41,7 +41,7 @@ fun SettingsScreen(repo: Repository, back: () -> Unit) {
   val scope = rememberCoroutineScope()
   val context = LocalContext.current
   val activity = context as? android.app.Activity
-  var appLanguage by remember { mutableStateOf(AppLanguage.get(context)) }
+  var appLanguage by remember { mutableStateOf(AppLanguage.effective(context).takeIf { it == "pl" } ?: "en") }
   val listState = rememberLazyListState()
   var listBounds by remember { mutableStateOf(Rect.Zero) }
   Scaffold(topBar = {
@@ -52,13 +52,13 @@ fun SettingsScreen(repo: Repository, back: () -> Unit) {
       state = listState, contentPadding = PaddingValues(16.dp)) {
       item {
         Text(stringResource(R.string.app_language), style = MaterialTheme.typography.titleMedium)
-        val options = listOf(null to stringResource(R.string.phone_language), "pl" to stringResource(R.string.polish), "en" to stringResource(R.string.english))
+        val options = listOf("pl" to stringResource(R.string.polish), "en" to stringResource(R.string.english))
         SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
           options.forEachIndexed { i, (lang, label) ->
             SegmentedButton(appLanguage == lang, {
               appLanguage = lang
               // Speak in the language the app is in; PL/EN by the mic still switches it.
-              repo.prefs.setVoicePolish((lang ?: java.util.Locale.getDefault().language) == "pl")
+              repo.prefs.setVoicePolish(lang == "pl")
               AppLanguage.set(context, lang, activity)
             }, SegmentedButtonDefaults.itemShape(i, options.size)) { Text(label, maxLines = 1) }
           }

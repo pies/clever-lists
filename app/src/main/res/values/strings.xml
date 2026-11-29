@@ -82,5 +82,4 @@
   <string name="split_hint">Commas split it into separate items</string>
   <string name="drag_to_reorder">Drag to reorder</string>
   <string name="app_language">Language</string>
-  <string name="phone_language">Phone</string>
 </resources>

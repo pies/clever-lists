@@ -1,6 +1,8 @@
 package pl.ninozaur.lists
 
 import android.app.Application
+import android.content.res.Configuration
+import java.util.Locale
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -19,14 +21,29 @@ class App : Application() {
       assets.open("products.txt").bufferedReader().readText() to assets.open("brands.txt").bufferedReader().readText()
     }
     repo = Repository(this)
-    // First start: one shopping list and one to-do list, so there's somewhere to add things.
+    if (!languageChosen()) firstRun(if (Locale.getDefault().language == "pl") "pl" else "en")
+  }
+
+  /** First start: the app takes the phone's language (Polish, or else English), and gets one
+   *  shopping and one to-do list named in it. Settings can change the language later. */
+  private fun firstRun(language: String) {
+    AppLanguage.set(this, language, null)
     val sp = getSharedPreferences("prefs", MODE_PRIVATE)
+    sp.edit().putBoolean("languageChosen", true).apply()
+    repo.prefs.setVoicePolish(language == "pl")
     if (!sp.getBoolean("seeded", false)) {
       sp.edit().putBoolean("seeded", true).apply()
+      val res = createConfigurationContext(Configuration(resources.configuration).apply { setLocale(Locale(language)) }).resources
       scope.launch {
-        repo.createList(getString(R.string.default_shopping_name), ListKind.SHOPPING)
-        repo.createList(getString(R.string.default_todo_name), ListKind.TODO)
+        repo.createList(res.getString(R.string.default_shopping_name), ListKind.SHOPPING)
+        repo.createList(res.getString(R.string.default_todo_name), ListKind.TODO)
       }
     }
+  }
+
+  /** Whether the first-start setup ran (installs from before it count). */
+  private fun languageChosen(): Boolean {
+    val sp = getSharedPreferences("prefs", MODE_PRIVATE)
+    return sp.getBoolean("languageChosen", false) || sp.getBoolean("seeded", false)
   }
 }
