@@ -59,11 +59,9 @@ fun HomeScreen(repo: Repository, open: (Long) -> Unit, settings: () -> Unit) {
               Spacer(Modifier.width(16.dp))
               Column(Modifier.weight(1f)) {
                 Text(s.list.name, style = MaterialTheme.typography.titleMedium)
-                val left = s.total - s.done
                 if (s.total > 0) Text(stringResource(R.string.n_of_m, s.done, s.total), style = MaterialTheme.typography.bodySmall,
                   color = MaterialTheme.colorScheme.onSurfaceVariant)
                 if (s.total > 0) LinearProgressIndicator({ s.done.toFloat() / s.total }, Modifier.fillMaxWidth().padding(top = 6.dp))
-                if (left == 0 && s.total == 0) Text("—", style = MaterialTheme.typography.bodySmall)
               }
             }
           }

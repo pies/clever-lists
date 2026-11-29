@@ -115,7 +115,7 @@ class Prefs(context: Context) {
   /** Shop sections in the order the user walks through the shop. */
   val categoryOrder: StateFlow<List<Category>> = _order
 
-  private val _voicePolish = MutableStateFlow(sp.getBoolean("voicePolish", Repository.systemIsPolish()))
+  private val _voicePolish = MutableStateFlow(sp.getBoolean("voicePolish", true))
   val voicePolish: StateFlow<Boolean> = _voicePolish
 
   private fun readOrder(): List<Category> {
