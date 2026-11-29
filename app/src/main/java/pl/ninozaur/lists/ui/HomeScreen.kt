@@ -14,6 +14,10 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
@@ -35,7 +39,13 @@ fun HomeScreen(repo: Repository, open: (Long) -> Unit, settings: () -> Unit) {
   Scaffold(
     topBar = {
       TopAppBar(
-        title = { Text(stringResource(R.string.app_name)) },
+        title = {
+          Row(verticalAlignment = Alignment.CenterVertically) {
+            AppLogo(Modifier.size(40.dp))
+            Spacer(Modifier.width(12.dp))
+            Text(stringResource(R.string.app_name))
+          }
+        },
         actions = { IconButton(settings) { Icon(Icons.Default.Settings, stringResource(R.string.settings)) } },
       )
     },
@@ -61,7 +71,7 @@ fun HomeScreen(repo: Repository, open: (Long) -> Unit, settings: () -> Unit) {
                 Text(s.list.name, style = MaterialTheme.typography.titleMedium)
                 if (s.total > 0) Text(stringResource(R.string.n_of_m, s.done, s.total), style = MaterialTheme.typography.bodySmall,
                   color = MaterialTheme.colorScheme.onSurfaceVariant)
-                if (s.total > 0) LinearProgressIndicator({ s.done.toFloat() / s.total }, Modifier.fillMaxWidth().padding(top = 6.dp))
+                if (s.done > 0) LinearProgressIndicator({ s.done.toFloat() / s.total }, Modifier.fillMaxWidth().padding(top = 6.dp))
               }
             }
           }
@@ -88,6 +98,16 @@ fun HomeScreen(repo: Repository, open: (Long) -> Unit, settings: () -> Unit) {
       confirmButton = { TextButton({ deleting = null; scope.launch { repo.dao.delete(l.id) } }) { Text(stringResource(R.string.delete)) } },
       dismissButton = { TextButton({ deleting = null }) { Text(stringResource(R.string.cancel)) } },
       text = { Text(stringResource(R.string.delete_list_q, l.name)) })
+  }
+}
+
+/** The launcher icon, drawn from its layers: the visible middle of the 108dp canvas fills [modifier]. */
+@Composable
+fun AppLogo(modifier: Modifier) {
+  BoxWithConstraints(modifier.clip(RoundedCornerShape(28)), contentAlignment = Alignment.Center) {
+    val full = maxWidth * 108f / 72f
+    Image(painterResource(R.drawable.ic_launcher_background), null, Modifier.requiredSize(full))
+    Image(painterResource(R.drawable.ic_launcher_foreground), null, Modifier.requiredSize(full))
   }
 }
 
