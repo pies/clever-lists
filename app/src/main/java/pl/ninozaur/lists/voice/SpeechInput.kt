@@ -8,11 +8,12 @@ import android.os.Looper
 import android.speech.RecognitionListener
 import android.speech.RecognizerIntent
 import android.speech.SpeechRecognizer
+import android.util.Log
 
 /**
  * Listens until stopped: every phrase is handed over as soon as it's recognised and listening
  * starts again, so a whole shopping list can be said with pauses. Two silent rounds in a row
- * end it. Uses the phone's speech service (Google's, which knows Polish and English).
+ * end it. One recognizer serves the whole session. Uses the phone's speech service (Google's, which knows Polish and English).
  */
 class SpeechInput(private val context: Context, private val events: Events) {
   interface Events {
@@ -29,6 +30,10 @@ class SpeechInput(private val context: Context, private val events: Events) {
   private var active = false
   private var stopping = false
   private var silentRounds = 0
+  private var retries = 0
+  /** A round is one startListening; callbacks outside a round are leftovers and ignored. */
+  private var round = 0
+  private var roundOpen = false
 
   val available get() = SpeechRecognizer.isRecognitionAvailable(context)
 
@@ -37,6 +42,7 @@ class SpeechInput(private val context: Context, private val events: Events) {
     active = true
     stopping = false
     silentRounds = 0
+    retries = 0
     listen()
   }
 
@@ -44,38 +50,45 @@ class SpeechInput(private val context: Context, private val events: Events) {
   fun stop() {
     if (!active) return
     stopping = true
-    recognizer?.stopListening()
+    if (roundOpen) recognizer?.stopListening() else finish(null)
     // If the service never answers, end anyway.
     main.postDelayed({ if (active && stopping) finish(null) }, 3000)
   }
 
   fun cancel() {
     active = false
+    roundOpen = false
     recognizer?.destroy()
     recognizer = null
   }
 
-  private fun listen() {
-    recognizer?.destroy()
-    recognizer = SpeechRecognizer.createSpeechRecognizer(context).apply {
-      setRecognitionListener(listener)
-      startListening(Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
-        putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
-        putExtra(RecognizerIntent.EXTRA_LANGUAGE, language)
-        putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, language)
-        putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
-        putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 1)
-        putExtra(RecognizerIntent.EXTRA_CALLING_PACKAGE, context.packageName)
-        // Lists are said slowly, with pauses to think.
-        putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS, 2500L)
-        putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS, 2000L)
-      })
+  /** Starts a round, on the same recognizer as the last one unless [fresh]. */
+  private fun listen(fresh: Boolean = false) {
+    if (!active) return
+    if (fresh) { recognizer?.destroy(); recognizer = null }
+    val r = recognizer ?: SpeechRecognizer.createSpeechRecognizer(context).also {
+      it.setRecognitionListener(listener)
+      recognizer = it
     }
+    round++
+    roundOpen = true
+    r.startListening(Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
+      putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+      putExtra(RecognizerIntent.EXTRA_LANGUAGE, language)
+      putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, language)
+      putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
+      putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 1)
+      putExtra(RecognizerIntent.EXTRA_CALLING_PACKAGE, context.packageName)
+      // Lists are said slowly, with pauses to think.
+      putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS, 2500L)
+      putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS, 2000L)
+    })
   }
 
   private fun finish(error: Int?) {
     if (!active) return
     active = false
+    roundOpen = false
     recognizer?.destroy()
     recognizer = null
     events.onEnd(error)
@@ -84,41 +97,51 @@ class SpeechInput(private val context: Context, private val events: Events) {
   private val listener = object : RecognitionListener {
     override fun onReadyForSpeech(params: Bundle?) {}
     override fun onBeginningOfSpeech() {}
-    override fun onRmsChanged(rmsdB: Float) = events.onLevel(rmsdB)
+    override fun onRmsChanged(rmsdB: Float) { if (roundOpen) events.onLevel(rmsdB) }
     override fun onBufferReceived(buffer: ByteArray?) {}
     override fun onEndOfSpeech() {}
     override fun onEvent(eventType: Int, params: Bundle?) {}
 
     override fun onPartialResults(partialResults: Bundle?) {
+      if (!roundOpen) return
       partialResults?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull()
         ?.takeIf { it.isNotBlank() }?.let(events::onPartial)
     }
 
     override fun onResults(results: Bundle?) {
+      if (!active || !roundOpen) return
+      roundOpen = false
+      retries = 0
       val text = results?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull()
       if (!text.isNullOrBlank()) { silentRounds = 0; events.onPhrase(text) } else silentRounds++
-      if (active && !stopping && silentRounds < 2) listen() else finish(null)
+      if (!stopping && silentRounds < 2) listen() else finish(null)
     }
 
     override fun onError(error: Int) {
-      if (!active) return
+      Log.i(TAG, "error $error in round $round (open=$roundOpen, stopping=$stopping, active=$active)")
+      if (!active || !roundOpen) return
+      roundOpen = false
       when {
         stopping -> finish(null)
         error == SpeechRecognizer.ERROR_NO_MATCH || error == SpeechRecognizer.ERROR_SPEECH_TIMEOUT -> {
           silentRounds++
           if (silentRounds < 2) listen() else finish(null)
         }
-        error == SpeechRecognizer.ERROR_RECOGNIZER_BUSY -> main.postDelayed({ if (active) listen() }, 300)
+        isLanguageMissing(error) -> finish(error)
+        error == SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS -> finish(error)
+        // Busy, client, server, network: try again a couple of times on a new recognizer.
+        retries < 2 -> { retries++; main.postDelayed({ listen(fresh = true) }, 400) }
         else -> finish(error)
       }
     }
   }
 
   companion object {
-    /** Errors after which the system's own speech screen may still work. */
-    fun shouldFallBack(error: Int) = error == SpeechRecognizer.ERROR_LANGUAGE_NOT_SUPPORTED ||
-      error == SpeechRecognizer.ERROR_LANGUAGE_UNAVAILABLE || error == SpeechRecognizer.ERROR_SERVER ||
-      error == SpeechRecognizer.ERROR_SERVER_DISCONNECTED || error == SpeechRecognizer.ERROR_CLIENT
+    private const val TAG = "CleverVoice"
+
+    /** The phone's speech service lacks the language; the system's own speech screen may have it. */
+    fun isLanguageMissing(error: Int) = error == SpeechRecognizer.ERROR_LANGUAGE_NOT_SUPPORTED ||
+      error == SpeechRecognizer.ERROR_LANGUAGE_UNAVAILABLE
 
     fun fallbackIntent(polish: Boolean) = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
       val lang = if (polish) "pl-PL" else "en-US"

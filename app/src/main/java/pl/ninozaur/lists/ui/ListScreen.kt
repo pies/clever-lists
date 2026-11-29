@@ -119,7 +119,7 @@ fun ListScreen(repo: Repository, listId: Long, back: () -> Unit) {
         session.clear()
         if (all.isNotEmpty()) pendingSnack = AddResult(all.flatMap { it.names }, all.flatMap { it.inserted }, all.flatMap { it.replaced })
         when {
-          error != null && SpeechInput.shouldFallBack(error) && all.isEmpty() ->
+          error != null && SpeechInput.isLanguageMissing(error) && all.isEmpty() ->
             runCatching { fallback.launch(SpeechInput.fallbackIntent(voicePolish)) }
               .onFailure { scope.launch { snackbar.showSnackbar(unavailable) } }
           error != null -> scope.launch { snackbar.showSnackbar(voiceError) }
