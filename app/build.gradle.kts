@@ -52,6 +52,7 @@ dependencies {
   implementation(libs.compose.icons.extended)
   debugImplementation(libs.androidx.compose.ui.tooling)
 
+  implementation(libs.litertlm)
   implementation(libs.room.runtime)
   implementation(libs.room.ktx)
   ksp(libs.room.compiler)
