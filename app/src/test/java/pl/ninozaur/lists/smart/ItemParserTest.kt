@@ -20,6 +20,15 @@ class ItemParserTest {
   @Test fun polishTimes() = assertEquals(listOf("6 Jajka"), pl("jajka x 6"))
   @Test fun polishCompound() = assertEquals(listOf("25 DAG Szynka"), pl("dwadzieścia pięć deko szynki"))
 
+  @Test fun polishClosedPhrase() = assertEquals(listOf("Proszek do prania", "Kalesony"), pl("proszek do prania kalesony"))
+  @Test fun polishClosedGenitive() = assertEquals(listOf("Płyn do mycia szyb", "Mleko"), pl("płyn do mycia szyb mleko"))
+  @Test fun polishUnknownNoun() = assertEquals(listOf("Mleko", "Skarpetki", "Chleb"), pl("mleko skarpetki chleb"))
+  @Test fun polishAdjectives() = assertEquals(listOf("Czekolada gorzka", "Kiełbasa śląska", "Woda mineralna"), pl("czekolada gorzka kiełbasa śląska woda mineralna"))
+  @Test fun polishBrand() = assertEquals(listOf("Kawa Lavazza", "Piwo"), pl("kawa Lavazza piwo"))
+  @Test fun polishUnknownThenAdjective() = assertEquals(listOf("Mleko", "Skarpetki wełniane"), pl("mleko skarpetki wełniane"))
+  @Test fun polishMidFiller() = assertEquals(listOf("Mleko", "Chleb"), pl("mleko kup chleb"))
+  @Test fun englishUnknownAfter() = assertEquals(listOf("Milk", "Socks", "Bread"), en("milk socks bread"))
+
   @Test fun englishNoCommas() = assertEquals(listOf("Milk", "2 KG Apples", "Bread"), en("milk two kilos of apples bread"))
   @Test fun englishCompound() = assertEquals(listOf("Orange juice", "Goat cheese", "Eggs"), en("orange juice goat cheese eggs"))
   @Test fun englishArticle() = assertEquals(listOf("12 Eggs", "1 BOTTLE Wine", "Bananas"), en("a dozen eggs, a bottle of wine and bananas"))

@@ -36,6 +36,22 @@ object ItemParser {
     "buy", "get", "add", "a", "need", "we", "please", "some", "more", "the", "an", "also", "too", "x", "razy", "times",
   )
   /** English words that take a product word before them as a description ("apple juice", "chicken soup"). */
+  /** Polish adjective endings: "razowy", "żółty", "mrożone", "śląska", "gorzka". */
+  private val adjective = Regex(".*(ow[yaei]|owych|owej|owego|[nltwrł][yaei]|[nt]ych|[nt]ej|[nt]ego|sk[iaie]|ck[iaie]|skie|ckie|[zd]k[iaie]|kk[iaie]|cz[yae]|z[yae])$")
+  /** Polish genitive-looking endings, for what follows "do"/"z": "szyb", "naczyń", "zębów", "kolorowych". */
+  private val genitive = Regex(".*([^aeiouy]|ow|ych|ich|ej)$")
+
+  /** Whether an unknown word after a product describes it, rather than starting the next item.
+   *  "proszek do prania kalesony" is two items; "płyn do mycia szyb" and "chleb razowy" are one. */
+  private fun belongsToProduct(t: Word, words: List<Word>, polish: Boolean): Boolean {
+    val prev = words.lastOrNull()?.norm
+    if (t.norm in joiners || prev in joiners) return true
+    if (words.isNotEmpty() && t.raw.first().isUpperCase()) return true  // a brand: "kawa Lavazza"
+    if (!polish) return false  // English descriptions come before the product
+    val closed = words.any { it.norm in joiners }
+    return if (closed) genitive.matches(t.norm) else adjective.matches(t.norm)
+  }
+
   private val englishHeads = setOf(
     "juice", "sauce", "jam", "butter", "cheese", "chips", "crisps", "soup", "cream", "paste", "powder", "oil",
     "flakes", "salad", "cake", "pie", "sticks", "fingers", "nuggets", "fillet", "fillets", "breast", "breasts",
@@ -118,6 +134,13 @@ object ItemParser {
             val joined = prev != null && prev in joiners
             val englishCompound = !polish && hasProduct && lastProductWord == words.size - 1 &&
               m.form.words.last() in englishHeads && !prev!!.endsWith("s")
+            // Unknown nouns before a product are their own item ("skarpetki chleb"); descriptions
+            // are not ("pełnotłuste mleko", "goat cheese").
+            val lonePrefix = !hasProduct && !joined && words.isNotEmpty() && words.any { w ->
+              w.norm !in fillers && w.norm !in joiners && !w.raw.first().isUpperCase() &&
+                if (polish) !adjective.matches(w.norm) else w.norm.endsWith("s") && !w.norm.endsWith("ss")
+            }
+            if (lonePrefix) flush()
             if (hasProduct && !joined && !englishCompound) {
               // English puts descriptions before the product: "orange juice goat cheese".
               val carry = if (!polish) words.drop(lastProductWord + 1) else emptyList()
@@ -131,6 +154,7 @@ object ItemParser {
             i += m.length
             continue
           }
+          if (hasProduct && !belongsToProduct(t, words, polish)) flush()
           words += t
         }
       }
