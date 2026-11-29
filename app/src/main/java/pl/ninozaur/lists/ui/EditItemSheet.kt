@@ -2,7 +2,9 @@ package pl.ninozaur.lists.ui
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -38,12 +40,25 @@ fun EditItemSheet(
     if (shopping && !categoryTouched && productKey(name) != item.key && name.isNotBlank()) category = repo.guessCategory(name)
   }
 
+  fun submit() {
+    if (name.isBlank()) return
+    val q = parseQty(qty)
+    save(item.copy(name = name.trim(), quantity = if (shopping) q else item.quantity, unit = if (shopping) unit?.name else item.unit,
+      category = if (shopping) category.name else item.category), shopping && categoryTouched && rememberIt)
+  }
+
   ModalBottomSheet(dismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
     Column(Modifier.padding(horizontal = 20.dp).padding(bottom = 24.dp).verticalScroll(rememberScrollState()),
       verticalArrangement = Arrangement.spacedBy(12.dp)) {
-      Text(stringResource(R.string.edit_item), style = MaterialTheme.typography.titleLarge)
+      // Save at the top: the sections below can push the bottom off the screen.
+      Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Text(stringResource(R.string.edit_item), Modifier.weight(1f), style = MaterialTheme.typography.titleLarge)
+        TextButton(dismiss) { Text(stringResource(R.string.cancel)) }
+        Button(::submit) { Text(stringResource(R.string.save)) }
+      }
       OutlinedTextField(name, { name = it }, Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.name)) }, singleLine = true,
-        supportingText = if (',' in name) { { Text(stringResource(R.string.split_hint)) } } else null)
+        supportingText = if (',' in name) { { Text(stringResource(R.string.split_hint)) } } else null,
+        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done), keyboardActions = KeyboardActions(onDone = { submit() }))
       if (shopping) {
         OutlinedTextField(qty, { qty = it }, Modifier.width(140.dp), label = { Text(stringResource(R.string.amount)) }, singleLine = true,
           keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal))
@@ -63,17 +78,7 @@ fun EditItemSheet(
           Text(stringResource(R.string.remember_category, name.trim()))
         }
       }
-      Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        TextButton(delete) { Text(stringResource(R.string.delete), color = MaterialTheme.colorScheme.error) }
-        Spacer(Modifier.weight(1f))
-        TextButton(dismiss) { Text(stringResource(R.string.cancel)) }
-        Button({
-          if (name.isBlank()) return@Button
-          val q = parseQty(qty)
-          save(item.copy(name = name.trim(), quantity = if (shopping) q else item.quantity, unit = if (shopping && q != null) unit?.name else if (shopping) unit?.name else item.unit,
-            category = if (shopping) category.name else item.category), shopping && categoryTouched && rememberIt)
-        }) { Text(stringResource(R.string.save)) }
-      }
+      TextButton(delete) { Text(stringResource(R.string.delete), color = MaterialTheme.colorScheme.error) }
     }
   }
 }
