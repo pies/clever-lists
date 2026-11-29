@@ -12,8 +12,8 @@ import android.util.Log
 
 /**
  * Listens until stopped: every phrase is handed over as soon as it's recognised and listening
- * starts again, so a whole shopping list can be said with pauses. Two silent rounds in a row
- * end it. One recognizer serves the whole session. Uses the phone's speech service (Google's, which knows Polish and English).
+ * starts again, so a whole shopping list can be said with pauses. A silent round after
+ * something was said ends it (two before anything was said). One recognizer serves the whole session. Uses the phone's speech service (Google's, which knows Polish and English).
  */
 class SpeechInput(private val context: Context, private val events: Events) {
   interface Events {
@@ -30,6 +30,7 @@ class SpeechInput(private val context: Context, private val events: Events) {
   private var active = false
   private var stopping = false
   private var silentRounds = 0
+  private var heardSomething = false
   private var retries = 0
   /** A round is one startListening; callbacks outside a round are leftovers and ignored. */
   private var round = 0
@@ -42,6 +43,7 @@ class SpeechInput(private val context: Context, private val events: Events) {
     active = true
     stopping = false
     silentRounds = 0
+    heardSomething = false
     retries = 0
     listen()
   }
@@ -61,6 +63,10 @@ class SpeechInput(private val context: Context, private val events: Events) {
     recognizer?.destroy()
     recognizer = null
   }
+
+  /** Silent rounds before it stops: one once something was said (you've finished), two before
+   *  (time to think of the first thing). */
+  private fun silenceAllowed() = if (heardSomething) 1 else 2
 
   /** Starts a round, on the same recognizer as the last one unless [fresh]. */
   private fun listen(fresh: Boolean = false) {
@@ -113,8 +119,8 @@ class SpeechInput(private val context: Context, private val events: Events) {
       roundOpen = false
       retries = 0
       val text = results?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull()
-      if (!text.isNullOrBlank()) { silentRounds = 0; events.onPhrase(text) } else silentRounds++
-      if (!stopping && silentRounds < 2) listen() else finish(null)
+      if (!text.isNullOrBlank()) { silentRounds = 0; heardSomething = true; events.onPhrase(text) } else silentRounds++
+      if (!stopping && silentRounds < silenceAllowed()) listen() else finish(null)
     }
 
     override fun onError(error: Int) {
@@ -125,7 +131,7 @@ class SpeechInput(private val context: Context, private val events: Events) {
         stopping -> finish(null)
         error == SpeechRecognizer.ERROR_NO_MATCH || error == SpeechRecognizer.ERROR_SPEECH_TIMEOUT -> {
           silentRounds++
-          if (silentRounds < 2) listen() else finish(null)
+          if (silentRounds < silenceAllowed()) listen() else finish(null)
         }
         isLanguageMissing(error) -> finish(error)
         error == SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS -> finish(error)
