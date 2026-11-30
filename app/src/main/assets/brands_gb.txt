@@ -1,0 +1,375 @@
+# Brands sold in the UK, under section headings; # ANY: supermarkets' own brands, on anything.
+# BAKERY
+Warburtons
+Hovis
+Kingsmill
+Allinson's, allinsons
+Mr Kipling, mr kiplings
+Jacob's, jacobs
+Genius
+# DAIRY
+Cathedral City
+Pilgrims Choice
+Anchor
+Cravendale
+Yeo Valley
+Onken
+Petits Filous
+Frijj
+Flora
+Utterly Butterly
+Country Life
+Clover
+Benecol
+Arla Lactofree, lactofree
+# MEAT
+Richmond
+Wall's, walls
+Mattessons
+Bernard Matthews
+Peperami
+Heck
+Quorn
+Linda McCartney, linda mccartney
+# FISH
+John West
+Princes
+# FROZEN
+Aunt Bessie's, aunt bessies
+Goodfella's, goodfellas
+Chicago Town
+Young's, youngs
+Wall's Ice Cream
+Viennetta
+Cornetto
+# PANTRY
+Batchelors
+Pot Noodle
+Napolina
+Dolmio
+Loyd Grossman
+Homepride
+Sharwood's, sharwoods
+Patak's, pataks
+Baxters
+Branston
+Bisto
+Oxo
+Bovril
+Marmite
+Colman's, colmans
+Hartley's, hartleys
+Robertson's, robertsons
+Tate & Lyle, tate and lyle
+Silver Spoon
+McDougalls
+Tilda
+# SPICES
+HP, hp sauce
+Lea & Perrins, lea and perrins
+Schwartz
+Saxa
+Maldon
+# BREAKFAST
+Weetabix
+Shreddies
+Ready Brek
+Alpen
+Jordans
+Dorset Cereals
+Quaker
+PG Tips, pg tips
+Yorkshire Tea
+Tetley
+Typhoo
+Clipper
+Kenco
+Douwe Egberts
+Carte Noire
+Ovaltine
+Horlicks
+Lyle's Golden Syrup, golden syrup
+# SNACKS
+Cadbury, cadburys
+Dairy Milk
+Galaxy
+Thorntons
+Terry's, terrys
+Rowntree's, rowntrees
+Nestlé Aero, aero
+Wispa
+Twirl
+Crunchie
+Freddo
+Quality Street
+McVitie's, mcvities
+Hobnobs
+Fox's, foxs
+Tunnock's, tunnocks
+Walkers
+Monster Munch
+Hula Hoops
+Quavers
+Wotsits
+Skips
+Frazzles
+Kettle Chips, kettle
+Tyrrells
+McCoy's, mccoys
+Sensations
+Mini Cheddars
+Jelly Babies
+Fruit Pastilles
+Starburst
+Polo
+Werther's, werthers
+# DRINKS
+Irn-Bru, irn bru
+Vimto
+Ribena
+Robinsons
+Lucozade
+Tango
+Dr Pepper
+Fever-Tree, fever tree
+Fentimans
+Innocent
+Copella
+Volvic Touch of Fruit
+Highland Spring
+Buxton
+Oasis
+J2O
+Belvoir
+# ALCOHOL
+Strongbow
+Thatchers
+Magners
+Kopparberg
+Carling
+Foster's, fosters
+Peroni
+San Miguel
+Birra Moretti, moretti
+Old Speckled Hen
+London Pride
+Brewdog
+Tennent's, tennents
+Pimm's, pimms
+Tanqueray
+Hendrick's, hendricks
+Whitley Neill
+Glenfiddich
+Famous Grouse
+Bell's, bells
+Echo Falls
+Hardys
+Blossom Hill
+Yellow Tail
+Jacob's Creek, jacobs creek
+Oyster Bay
+Kumala
+# HOUSEHOLD
+Andrex
+Cushelle
+Velvet
+Plenty
+Regina
+Surf
+Daz
+Comfort
+Ecover
+Method
+Smol
+Flash
+Dettol
+Zoflora
+Toilet Duck
+Mr Muscle
+Viakal
+Cillit Bang
+Astonish
+Fairy Platinum
+Bacofoil
+Pledge
+Shake n' Vac
+# PERSONAL
+Simple
+E45
+Sanex
+Radox
+Imperial Leather
+Carex
+Original Source
+Lynx
+Mitchum
+Soap & Glory, soap and glory
+No7
+Bio-Oil, bio oil
+Aussie
+Tresemmé, tresemme
+VO5
+Macleans
+Corsodyl
+Bodyform
+Lil-lets, lillets
+Superdrug B, b by superdrug
+# HEALTH
+Calpol
+Lemsip
+Night Nurse
+Day Nurse
+Beechams
+Benylin
+Anadin
+Nurofen Express
+Germolene
+Savlon
+Elastoplast
+Piriton
+Clarityn
+Bonjela
+Gaviscon Advance
+Senokot
+Dioralyte
+Strepsils Plus
+Berocca
+Seven Seas
+Vitabiotics
+Wellman
+Wellwoman
+Pregnacare
+# BABY
+Cow & Gate, cow and gate
+SMA
+Kendamil
+Ella's Kitchen, ellas kitchen
+Kiddylicious
+Organix
+Little Freddie
+WaterWipes, water wipes
+Kit & Kin
+# PETS
+Bakers
+Webbox
+Lily's Kitchen, lilys kitchen
+Harringtons
+Butcher's, butchers
+Wagg
+Encore
+James Wellbeloved
+# HOME
+Dunelm
+Denby
+Portmeirion
+Emma Bridgewater
+Le Creuset
+Prestige
+Salter
+Swan
+Tower
+Morphy Richards
+Russell Hobbs
+Breville
+Dualit
+Igloo
+# DIY
+Dulux
+Crown
+Ronseal
+Cuprinol
+Sandtex
+Johnstone's, johnstones
+Polycell
+Unibond
+Evo-Stik, evostik
+No Nonsense
+Draper
+Erbauer
+Mac Allister, macallister
+Diall
+Titan Tools
+Wickes
+# GARDEN
+Westland
+Levington
+Scotts
+Mr Fothergill's, mr fothergills
+Suttons
+Thompson & Morgan, thompson and morgan
+Qualcast
+Mountfield
+Cobra
+Hozelock
+Kingfisher
+# ELECTRONICS
+Hotpoint
+Zanussi
+Logik
+Hoover
+Vax
+Shark
+Henry
+Numatic
+Swan
+Tower
+Morphy Richards
+Salter
+Ninja
+Goodmans
+Roberts
+# OFFICE
+Berol
+Pukka Pad, pukka
+Paperchase
+Collins
+Silvine
+Helix
+Maped
+# TOYS
+Hornby
+Scalextric
+Airfix
+Bluey
+# AUTO
+Halfords
+Autoglym
+Comma
+Duckhams
+Holts
+Simoniz
+Carplan
+Prestone
+# ANY
+Tesco
+Tesco Finest
+Tesco Everyday Value
+Stockwell
+Ms Molly's
+Hearty Food Co, hearty food
+Sainsbury's, sainsburys
+Taste the Difference
+Sainsbury's Basics
+by Sainsbury's
+Asda
+Asda Extra Special
+Just Essentials
+Asda Smart Price
+Morrisons
+Morrisons The Best
+Morrisons Savers
+M&S, m and s, marks and spencer
+M&S Collection
+Co-op, coop
+Co-op Irresistible
+Waitrose
+Waitrose Essential, essential waitrose
+Waitrose Duchy Organic, duchy
+Aldi
+Specially Selected
+Everyday Essentials
+Lidl
+Deluxe
+Iceland
+Ocado
+Boots

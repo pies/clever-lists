@@ -13,17 +13,22 @@ class DictionaryTest {
     "jeden", "dwa", "trzy", "one", "two", "three", "pol", "half", "tak", "nie", "yes", "no",
   )
 
-  @Test fun noReservedWords() {
-    val bad = Dictionary.byFirstWord.filterKeys { it in reserved }.values.flatten()
-      .filter { it.words.size == 1 }.map { it.words.joinToString(" ") + " (" + it.entry.display(true) + ")" }
+  /** Runs [check] with each country's brands. */
+  private fun everyCountry(check: () -> List<String>) {
+    val bad = Country.entries.flatMap { c -> Dictionary.country = c; check().map { "$c: $it" } }
+    Dictionary.country = Country.PL
     assertEquals(emptyList<String>(), bad)
   }
 
-  @Test fun noUnitWords() {
-    val bad = Dictionary.byFirstWord.values.flatten().filter { it.words.size == 1 && Measure.fromSpoken(it.words[0]) != null }
+  @Test fun noReservedWords() = everyCountry {
+    Dictionary.byFirstWord.filterKeys { it in reserved }.values.flatten()
+      .filter { it.words.size == 1 }.map { it.words.joinToString(" ") + " (" + it.entry.display(true) + ")" }
+  }
+
+  @Test fun noUnitWords() = everyCountry {
+    Dictionary.byFirstWord.values.flatten().filter { it.words.size == 1 && Measure.fromSpoken(it.words[0]) != null }
       .filter { it.entry.display(true) != "pączki" }  // told apart by its "ą"
       .map { it.words[0] + " (" + it.entry.display(true) + ")" }
-    assertEquals(emptyList<String>(), bad)
   }
 
   @Test fun size() {

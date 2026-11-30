@@ -1,0 +1,604 @@
+# Brands sold in the US, under section headings; # ANY: stores' own brands, on anything.
+# BAKERY
+Wonder Bread
+Sara Lee
+Nature's Own, natures own
+Dave's Killer Bread, daves killer bread
+Pepperidge Farm
+Thomas', thomas english muffins
+Martin's, martins
+King's Hawaiian, kings hawaiian
+Little Debbie
+Hostess
+Entenmann's, entenmanns
+# DAIRY
+Land O'Lakes, land o lakes
+Tillamook
+Horizon
+Fairlife
+Organic Valley
+Lactaid
+Chobani
+Yoplait
+Dannon
+Oikos
+Siggi's, siggis
+Sargento
+Kraft Singles
+Velveeta
+Breakstone's, breakstones
+Coffee mate, coffee-mate, coffeemate
+International Delight
+Egglands Best, eggland's best
+Kerrygold
+I Can't Believe It's Not Butter
+Country Crock
+# MEAT
+Oscar Mayer
+Hillshire Farm
+Ball Park
+Tyson
+Perdue
+Jimmy Dean
+Johnsonville
+Hormel
+Smithfield
+Boar's Head, boars head
+Applegate
+Butterball
+Bob Evans
+Beyond Meat
+Impossible Burger
+# FISH
+StarKist
+Bumble Bee
+Chicken of the Sea
+Gorton's, gortons
+# FROZEN
+Breyers
+Blue Bell
+Tillamook Ice Cream
+Talenti
+Halo Top
+Eggo
+Stouffer's, stouffers
+Hot Pockets
+DiGiorno
+Totino's, totinos
+Red Baron
+Tombstone
+Lean Cuisine
+Banquet
+Marie Callender's, marie callenders
+Healthy Choice
+Amy's, amys
+Ore-Ida, ore ida
+Green Giant
+Bagel Bites
+Pizza Rolls
+Kodiak
+# PANTRY
+Kraft, kraft mac and cheese
+Annie's, annies
+Campbell's, campbells
+Progresso
+Swanson
+Prego
+Ragu
+Rao's, raos
+Classico
+Rice-A-Roni, rice a roni
+Zatarain's, zatarains
+Minute Rice
+Goya
+Bush's, bushs
+Del Monte
+Dole
+Hunt's, hunts
+Libby's, libbys
+Jell-O, jello
+Betty Crocker
+Pillsbury
+Duncan Hines
+King Arthur
+Gold Medal
+Crisco
+Wesson
+Bob's Red Mill, bobs red mill
+Hamburger Helper
+Spam
+Chef Boyardee
+Kikkoman Teriyaki
+# SPICES
+French's, frenchs
+Hidden Valley
+Frank's RedHot, franks redhot, franks
+Cholula
+Sriracha Huy Fong, huy fong
+Old Bay
+Lawry's, lawrys
+Morton
+Heinz 57
+Sweet Baby Ray's, sweet baby rays
+Kraft Mayo
+Duke's, dukes
+Grey Poupon
+Vlasic
+Claussen
+Mt. Olive, mt olive
+# BREAKFAST
+Cheerios
+Honey Nut Cheerios
+Lucky Charms
+Frosted Flakes
+Froot Loops, fruit loops
+Cinnamon Toast Crunch
+Raisin Bran
+Rice Krispies
+Special K
+Cap'n Crunch, captain crunch
+Kix
+Chex
+Pop-Tarts, pop tarts
+Quaker Oats
+Aunt Jemima, pearl milling
+Mrs. Butterworth's, mrs butterworths
+Jif
+Skippy
+Peter Pan
+Smucker's, smuckers
+Welch's, welchs
+Folgers
+Maxwell House
+Dunkin', dunkin
+Starbucks
+Peet's, peets
+Green Mountain
+Keurig
+Celestial Seasonings
+Bigelow
+Swiss Miss
+Carnation
+# SNACKS
+Hershey's, hersheys
+Reese's, reeses
+Kit Kat
+Butterfinger
+Baby Ruth
+3 Musketeers
+Milky Way
+Almond Joy
+Heath
+Twizzlers
+Jolly Rancher
+Sour Patch Kids
+Swedish Fish
+Nerds
+Starburst
+Lifesavers
+Ghirardelli
+Russell Stover
+Lay's, lays
+Ruffles
+Fritos
+Tostitos
+Sun Chips
+Funyuns
+Cape Cod
+Kettle Brand
+Utz
+Pirate's Booty
+Smartfood
+Goldfish
+Cheez-It, cheez it, cheezit
+Ritz
+Triscuit
+Wheat Thins
+Chips Ahoy, chips ahoy!
+Nutter Butter
+Nilla
+Teddy Grahams
+Famous Amos
+Keebler
+Nabisco
+Nature Valley
+Clif, clif bar
+RXBar
+Blue Diamond
+Wonderful Pistachios
+Snyder's, snyders
+Rold Gold
+Orville Redenbacher's, orville
+Pop Secret
+Slim Jim
+Jack Link's, jack links
+Jell-O Pudding
+Snack Pack
+Uncrustables
+Lunchables
+# DRINKS
+Dr Pepper, doctor pepper
+Canada Dry
+A&W, a and w
+Sunkist
+Barq's, barqs
+Sierra Mist, starry
+LaCroix, la croix
+Bubly
+Polar
+Topo Chico
+Poland Spring
+Dasani
+Aquafina
+Arrowhead
+Deer Park
+Smartwater, smart water
+Fiji
+Essentia
+Minute Maid
+Simply Orange
+Ocean Spray
+Capri Sun
+Hawaiian Punch
+Kool-Aid, kool aid
+Crystal Light
+V8
+Snapple
+Arizona
+Pure Leaf
+Gold Peak
+Honest Tea
+Vitaminwater, vitamin water
+BodyArmor, body armor
+Celsius
+Rockstar
+5-hour Energy, five hour energy
+Muscle Milk
+Premier Protein
+Silk
+# ALCOHOL
+Bud Light
+Coors
+Coors Light
+Miller Lite
+Michelob Ultra
+Modelo
+Pabst, pbr
+Busch
+Natural Light
+Yuengling
+Samuel Adams, sam adams
+Blue Moon
+Sierra Nevada
+Lagunitas
+White Claw
+High Noon
+Twisted Tea
+Mike's Hard Lemonade, mikes hard lemonade
+Angry Orchard
+Tito's, titos
+Grey Goose
+Svedka
+Fireball
+Crown Royal
+Maker's Mark, makers mark
+Wild Turkey
+Jose Cuervo
+Patrón, patron
+Barefoot
+Kendall-Jackson, kendall jackson
+Josh Cellars
+Sutter Home
+Franzia
+Woodbridge
+# HOUSEHOLD
+Charmin
+Cottonelle
+Angel Soft
+Quilted Northern
+Bounty
+Brawny
+Viva
+Puffs
+Tide
+Tide Pods
+All Free Clear, all free and clear
+Arm & Hammer, arm and hammer
+OxiClean, oxi clean
+Downy
+Snuggle
+Bounce
+Purex
+Clorox
+Lysol
+Windex
+Pine-Sol, pine sol
+Mr. Clean
+Scrubbing Bubbles
+Soft Scrub
+Bar Keepers Friend
+Comet
+Formula 409, 409
+Dawn
+Palmolive
+Cascade
+Electrasol
+Seventh Generation
+Mrs. Meyer's, mrs meyers
+Glad
+Hefty
+Ziploc
+Reynolds, reynolds wrap
+Saran Wrap, saran
+Dixie
+Febreze
+Kingsford
+Raid
+OFF! Deep Woods
+# PERSONAL
+Olay
+Aveeno
+Suave
+Pert
+Irish Spring
+Softsoap
+Old Spice
+Degree
+Speed Stick
+Schick
+Barbasol
+Crest
+Arm & Hammer Toothpaste
+Scope
+Burt's Bees, burts bees
+ChapStick, chap stick
+Blistex
+Jergens
+Lubriderm
+Gold Bond
+Q-tips, q tips
+Kotex
+U by Kotex
+Playtex
+Poise
+Banana Boat
+Coppertone
+Hawaiian Tropic
+Revlon
+CoverGirl, cover girl
+NYX
+e.l.f., elf cosmetics
+Wet n Wild
+Clairol
+John Frieda
+OGX
+Not Your Mother's
+# HEALTH
+Tylenol
+Advil
+Motrin
+Aleve
+Excedrin
+Bayer
+NyQuil, nyquil
+DayQuil, dayquil
+Mucinex
+Robitussin
+Delsym
+Theraflu
+Alka-Seltzer, alka seltzer
+Zicam
+Halls
+Claritin
+Zyrtec
+Allegra
+Benadryl
+Flonase
+Afrin
+Pepto-Bismol, pepto bismol, pepto
+Tums
+Rolaids
+Imodium A-D
+Dulcolax
+Miralax
+Prilosec
+Pepcid
+Zantac
+Neosporin
+Band-Aid, band aid, bandaid
+Hydrocortisone Cortizone, cortizone
+Visine
+Nature Made
+One A Day, one a day
+Emergen-C, emergen c
+Airborne
+Flintstones Vitamins, flintstones
+Vitafusion
+Olly
+Metamucil
+Unisom
+ZzzQuil, zzzquil
+# BABY
+Luvs
+Similac
+Enfamil
+Gerber Good Start
+Earth's Best, earths best
+Happy Baby
+Plum Organics
+Honest Company
+Boudreaux's, boudreauxs
+Desitin
+Aquaphor
+Johnson's Baby Shampoo
+Munchkin
+Dr. Brown's, dr browns
+# PETS
+Fancy Feast
+Meow Mix
+Iams
+Blue Buffalo
+Rachael Ray Nutrish, nutrish
+Beneful
+Kibbles 'n Bits, kibbles n bits
+Milk-Bone, milk bone
+Greenies
+Temptations
+Tidy Cats
+Fresh Step
+Arm & Hammer Litter
+Science Diet
+Purina Pro Plan, pro plan
+Purina ONE
+Cat Chow
+Dog Chow
+Nylabone
+KONG
+# HOME
+Pyrex
+Corelle
+OXO
+Rubbermaid
+Sterilite
+Libbey
+Cuisinart
+Calphalon
+All-Clad, all clad
+T-fal, tfal
+Lodge Cast Iron
+Hydro Flask, hydroflask
+Yeti
+Stanley Cup
+Mainstays
+Threshold
+Room Essentials
+Better Homes & Gardens, better homes and gardens
+# DIY
+Behr
+Sherwin-Williams, sherwin williams
+Valspar
+Benjamin Moore
+Rust-Oleum, rustoleum, rust oleum
+Kilz
+Zinsser
+Minwax
+DAP
+Elmer's, elmers
+Liquid Nails
+Great Stuff
+Craftsman
+Kobalt
+Husky
+Ridgid
+Porter-Cable, porter cable
+Skil
+Klein Tools
+Leviton
+Lutron
+GE Lighting, ge
+Cree
+Feit
+Kwikset
+Schlage
+Simpson Strong-Tie
+# GARDEN
+Scotts
+Ortho
+Spectracide
+Preen
+Sevin
+Burpee
+Ferry-Morse, ferry morse
+Toro
+Craftsman Mower
+Troy-Bilt, troy bilt
+Greenworks
+Traeger
+Blackstone
+Kingsford Charcoal
+# ELECTRONICS
+Hamilton Beach
+Mr. Coffee, mr coffee
+Keurig K-Cup, k cups, k-cups
+Oster
+Crock-Pot, crockpot, crock pot
+Black+Decker Appliances
+Bissell
+Eureka
+Frigidaire
+Maytag
+GE Appliances
+Kenmore
+Vizio
+Insignia
+Onn
+Amazon Basics, amazonbasics
+Arlo
+Wyze
+Ecobee
+Skullcandy
+# OFFICE
+Expo
+Paper Mate, papermate
+Five Star
+Avery
+Swingline
+Ticonderoga
+Crayola
+Elmer's Glue
+Scotch Tape
+Post-it Notes
+Sharpie Markers
+Composition Notebook
+# TOYS
+Little Tikes
+Melissa & Doug
+Step2
+Radio Flyer
+Funko
+Hot Wheels Monster Trucks
+# AUTO
+Pennzoil
+Quaker State
+Valvoline
+Mobil 1
+STP
+Rain-X, rain x
+Armor All
+Meguiar's
+Chemical Guys
+Prestone
+Fram
+# ANY
+Great Value
+Equate
+Mainstays
+Marketside
+Sam's Choice, sams choice
+Member's Mark, members mark
+Kirkland, kirkland signature
+Good & Gather, good and gather
+Up&Up, up and up
+Market Pantry
+Favorite Day
+365, 365 by whole foods, whole foods 365
+Trader Joe's, trader joes
+Kroger
+Simple Truth
+Private Selection
+Signature Select
+O Organics
+Open Nature
+Lucerne
+Publix
+H-E-B, heb
+Hill Country Fare
+Wegmans
+Food Lion
+Clover Valley
+Amazon Fresh
+Happy Belly
+Aldi
+Walmart
+Target
+Costco

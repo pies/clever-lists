@@ -250,7 +250,6 @@ Dallmayr
 Woseba
 Prima
 Mk Cafe, mk kafe
-Astra
 Davidoff
 Nescafé, nescafe
 Nescafe Gold
@@ -543,7 +542,6 @@ Cif
 Ajax
 Mr. Proper, mr proper, mister proper
 Tytan
-Clin
 Pronto
 Sidolux
 General Fresh
@@ -558,8 +556,6 @@ Ambi Pur, ambipur
 Brise
 Glade
 Air Wick, airwick
-Kret
-Bref
 Harpic
 Vileda
 Spontex
@@ -567,10 +563,7 @@ York
 Paclan
 Jan Niezbędny, jan niezbedny
 Stella Pack
-Velvet
-Regina
 Foxy
-Mola
 Zewa
 Kleenex
 Tempo
@@ -633,7 +626,6 @@ Naturella
 Bella
 Tampax
 O.B., ob
-Carefree
 Durex
 Ziaja
 Eveline
@@ -655,7 +647,6 @@ Isana
 Balea
 Alterra
 Joanna
-Marion
 Barwa
 Luksja
 Protex
@@ -932,3 +923,321 @@ Lidl
 Leclerc, leklerk
 Stokrotka
 Żabka, zabka
+
+# Non-food brands sold in Poland
+# PERSONAL
+Ziaja
+Eveline
+Bielenda
+Soraya
+Tołpa, tolpa
+Dr Irena Eris, irena eris
+Inglot
+Wibo
+Lirene
+Joanna
+Barwa
+Cztery Pory Roku
+Alterra
+Isana
+Rival de Loop, rival de lup
+Facelle
+Pharmaceris
+AA Cosmetics
+Nacomi
+Resibo
+Anwen
+Kallos
+Venita
+Golden Rose
+Eveline Cosmetics
+Nivea Men
+Blend-a-med, blend a med
+Elmex Sensitive
+Lacalut
+Gillette Mach3, mach3
+Bic Flex
+Naturella
+# HOUSEHOLD
+Domol
+Ludwik
+Pollena
+Cleanic
+Sidolux
+Tytan
+Yplon
+Lakma
+Jan Niezbędny, jan niezbedny
+Stella Pack
+Paclan
+Anna Zaradna
+Dzidziuś, dzidzius
+# HEALTH
+Apap
+Ibuprom
+Gripex
+Rutinoscorbin
+Polopiryna
+Ketonal
+Scorbolamid
+Fervex
+Theraflu
+Neosine
+Sinupret
+Acatar
+Xylometazolin
+Stoperan
+Smecta
+Espumisan
+Linomag
+Altacet
+Octenisept
+Tantum Verde
+Cholinex
+Neo-Angin, neoangin
+Magne B6, magne b6
+Vigantoletten, vigantol
+Devikap
+Pikovit
+Multi-Tabs, multitabs
+Zdrovit
+Olimp
+Doppelherz
+Swanson
+Bayer Aspirin, aspiryna bayer
+Opokan
+Diclac
+Aviomarin
+Lakcid
+Trilac
+Dicoflor
+Enterol
+Hascovir
+Aflofarm
+Polpharma
+Hasco
+Herbapol
+# BABY
+Bobini
+Bambino
+Bebiko
+BoboVita, bobovita
+Nutricia
+Humana
+Lovi
+Canpol, canpol babies
+Dada
+Lupilu
+Toujours
+Babydream
+Sudocrem
+Oillan
+Linomag Baby
+Mustela
+Emolium
+Atoperal
+# PETS
+Dolina Noteci
+Benek
+Cat's Best, cats best
+Super Benek
+Chappi
+Kitekat
+Fitmin
+Sanabelle
+Animonda Carny, carny
+Karmeo
+Perfect Fit
+Butcher's
+Zolux
+# HOME
+Ambition
+Galicja
+Berlinger Haus
+Gerlach
+Florentyna
+Altom
+Krosno
+Ćmielów, cmielow
+Lubiana
+Wawel Porcelana
+Polskie Szkło
+Bolesławiec, boleslawiec
+Fuchs
+Kingoff
+Kinghoff
+Klausberg
+Cookini
+Smukee
+Lamart
+Jysk
+Agata
+Black Red White, brw
+Dekoria
+Westwing
+# DIY
+Śnieżka, sniezka
+Dekoral
+Tikkurila
+Beckers
+Magnat
+Sadolin
+Drewnochron
+Vidaron
+Altax
+Bondex
+Hammerite
+Atlas kleje
+Ceresit
+Knauf
+Kreisel
+Baumit
+Weber Saint-Gobain
+Megarum
+Dolina Nidy
+Franspol
+Den Braven
+Tytan Professional
+Topex
+Yato
+Graphite
+Neo Tools
+Verto
+Dedra
+Stalco
+Sthor
+Fieldmann
+Niteo Tools
+Mar-Pol, marpol
+Scheppach
+Parkside
+Lux Tools, lux tools
+Erbauer
+Macallister
+Brennenstuhl
+Kontakt-Simon
+Ospel
+Hager
+Legrand
+Schneider
+Spectrum LED
+Kanlux
+Activejet
+# GARDEN
+Cellfast
+Bradas
+Florovit
+Substral Osmocote, osmocote
+Biopon
+Agrecol
+Hollas
+Kronen
+Toro
+Vilmorin
+PNOS
+Torseed
+Legutko
+Prosperplast
+Dajar
+Ogród Start, ogrod start
+Landmann
+Kamino
+# ELECTRONICS
+Kruger&Matz, kruger matz, kruger and matz
+Manta
+Tracer
+Natec
+Genesis
+Modecom
+Goclever
+Vakoss
+Amica
+Zelmer
+Eldom
+MPM
+Łucznik, lucznik
+Ravanson
+Camry
+Adler
+Esperanza
+Media-Tech, media tech
+Hama
+Vivanco
+Unitek
+Sencor
+Teesa
+Mesko
+Gotze & Jensen
+Hykker
+Silvercrest
+Ernesto
+Livarno
+# OFFICE
+Herlitz
+Interdruk
+Top 2000, top2000
+Bambino Plastelina
+Kreska
+St. Majewski, majewski
+Penmate
+Donau
+Titanum
+Starpak
+Unipap
+Coolpack
+Strigo
+Happy Color
+# CLOTHES
+Reserved
+Cropp
+Mohito
+Sinsay
+4F
+Big Star
+Wólczanka, wolczanka
+Vistula
+Bytom
+Gino Rossi
+Wittchen
+Ochnik
+Lasocki
+Lancerto
+Pako Lorente
+Esotiq
+Henderson
+Cornette
+Gatta
+Lupo Line
+Esmara
+Livergy
+Lupilu
+Pepperts
+Crivit
+Martes Sport
+# TOYS
+Trefl
+Alexander
+Granna
+Wader
+Smily Play
+Dumel
+Cobi
+Adamigo
+Tactic
+Egmont
+Kapitan Nauka
+CzuCzu, czuczu
+Mega Bloks
+Zabawki Polesie, polesie
+Playtive
+# AUTO
+Orlen Oil, orlen oil
+Lotos olej
+Moje Auto
+Boll
+Turtle Wax
+Sonax
+Holts
+Amtra
+Carlson
+Bosch Car Service
