@@ -107,7 +107,7 @@ fun rememberStoreAsk(repo: Repository): () -> Unit {
   return remember {
     ask@{
       val now = System.currentTimeMillis()
-      if (repo.prefs.neverAskStore || currentStores.isEmpty() || now - repo.prefs.lastStoreAsk < StorePlaces.ASK_GAP) return@ask
+      if (repo.prefs.neverAskStore || currentStores.isEmpty() || now - repo.prefs.lastStoreAsk < repo.prefs.storeAskGap) return@ask
       repo.prefs.lastStoreAsk = now
       scope.launch {
         // Already in a remembered store: nothing to ask.

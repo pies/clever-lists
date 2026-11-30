@@ -255,6 +255,9 @@ class Prefs(context: Context) {
     get() = sp.getLong("lastStoreAsk", 0)
     set(v) { sp.edit().putLong("lastStoreAsk", v).apply() }
 
+  /** How long after asking which store we're in not to ask again (no UI; set by hand for testing). */
+  val storeAskGap: Long get() = sp.getLong("storeAskGapMs", pl.ninozaur.lists.places.StorePlaces.ASK_GAP)
+
   /** Notify on arriving at a remembered store. */
   var storeNotifications: Boolean
     get() = sp.getBoolean("storeNotifications", true)
