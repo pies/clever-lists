@@ -7,6 +7,11 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
+import android.Manifest
+import android.os.Build
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import pl.ninozaur.lists.places.StorePlaces
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Close
 import pl.ninozaur.lists.data.StoreEntity
@@ -47,6 +52,38 @@ fun SettingsScreen(repo: Repository, back: () -> Unit) {
   val scope = rememberCoroutineScope()
   val context = LocalContext.current
   val activity = context as? android.app.Activity
+  val places by repo.dao.placesFlow().collectAsState(initial = emptyList())
+  var askStore by remember { mutableStateOf(!repo.prefs.neverAskStore) }
+  var reminders by remember { mutableStateOf(repo.prefs.storeNotifications) }
+  // Rechecked when coming back from the system's permission screens.
+  var permissionsChecked by remember { mutableIntStateOf(0) }
+  val hasBackground = remember(permissionsChecked) { StorePlaces.hasLocation(context) && StorePlaces.hasBackground(context) }
+  var hereFor by remember { mutableStateOf<StoreEntity?>(null) }
+  suspend fun rememberHere(store: StoreEntity) {
+    StorePlaces.here(context)?.let { StorePlaces.remember(context, repo, store.id, it) }
+  }
+  val backgroundLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
+    permissionsChecked++; scope.launch { StorePlaces.sync(context, repo) }
+  }
+  val notificationLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
+    if (Build.VERSION.SDK_INT >= 29) backgroundLauncher.launch(Manifest.permission.ACCESS_BACKGROUND_LOCATION)
+  }
+  val locationLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { res ->
+    permissionsChecked++
+    val store = hereFor; hereFor = null
+    if (res.values.any { it }) {
+      if (store != null) scope.launch { rememberHere(store) }
+      else if (Build.VERSION.SDK_INT >= 33 && !StorePlaces.hasNotifications(context)) notificationLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+      else if (Build.VERSION.SDK_INT >= 29) backgroundLauncher.launch(Manifest.permission.ACCESS_BACKGROUND_LOCATION)
+    }
+  }
+  fun allowReminders() {
+    when {
+      !StorePlaces.hasLocation(context) -> locationLauncher.launch(arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION))
+      Build.VERSION.SDK_INT >= 33 && !StorePlaces.hasNotifications(context) -> notificationLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+      Build.VERSION.SDK_INT >= 29 -> backgroundLauncher.launch(Manifest.permission.ACCESS_BACKGROUND_LOCATION)
+    }
+  }
   var appLanguage by remember { mutableStateOf(AppLanguage.effective(context).takeIf { it == "pl" } ?: "en") }
   val listState = rememberLazyListState()
   var listBounds by remember { mutableStateOf(Rect.Zero) }
@@ -95,7 +132,30 @@ fun SettingsScreen(repo: Repository, back: () -> Unit) {
       item(key = "stores") {
         DragOrder(stores, key = { it.id }, listState = listState, viewport = listBounds,
           onMoved = { scope.launch { repo.reorderStores(it) } }, onClick = { editingStore = it },
-          leading = { StoreLogo(it.name, it.chain, 28.dp) }) { it.name }
+          leading = { StoreLogo(it.name, it.chain, 28.dp) }) { s ->
+          val n = places.count { it.storeId == s.id }
+          if (n > 0) "${s.name}  ·  📍$n" else s.name
+        }
+      }
+      item(key = "store-location") {
+        Spacer(Modifier.height(8.dp))
+        Row(verticalAlignment = Alignment.CenterVertically) {
+          Text(stringResource(R.string.ask_store), Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
+          Switch(askStore, { askStore = it; repo.prefs.neverAskStore = !it; if (it) repo.prefs.lastStoreAsk = 0 })
+        }
+        Row(verticalAlignment = Alignment.CenterVertically) {
+          Text(stringResource(R.string.store_reminders), Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
+          Switch(reminders, {
+            reminders = it; repo.prefs.storeNotifications = it
+            scope.launch { StorePlaces.sync(context, repo) }
+            if (it && !hasBackground) allowReminders()
+          })
+        }
+        if (reminders && !hasBackground) Row(verticalAlignment = Alignment.CenterVertically) {
+          Text(stringResource(R.string.reminders_need_location), Modifier.weight(1f), style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.error)
+          TextButton(::allowReminders) { Text(stringResource(R.string.allow)) }
+        }
       }
       item {
         Spacer(Modifier.height(24.dp))
@@ -131,8 +191,13 @@ fun SettingsScreen(repo: Repository, back: () -> Unit) {
   }
   if (addingStore) AddStoreSheet(country, stores, dismiss = { addingStore = false }) { name -> scope.launch { repo.addStore(name) } }
   editingStore?.let { st ->
-    StoreDialog(st, dismiss = { editingStore = null },
+    StoreDialog(st, places.filter { it.storeId == st.id }, dismiss = { editingStore = null },
       rename = { n -> editingStore = null; scope.launch { repo.renameStore(st, n) } },
-      delete = { editingStore = null; scope.launch { repo.deleteStore(st.id) } })
+      delete = { editingStore = null; scope.launch { repo.deleteStore(st.id); StorePlaces.sync(context, repo) } },
+      forgetPlace = { p -> scope.launch { repo.dao.deletePlace(p.id); StorePlaces.sync(context, repo) } },
+      rememberHere = {
+        if (StorePlaces.hasLocation(context)) scope.launch { rememberHere(st) }
+        else { hereFor = st; locationLauncher.launch(arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION)) }
+      })
   }
 }

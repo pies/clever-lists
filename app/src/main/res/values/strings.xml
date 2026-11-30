@@ -113,4 +113,24 @@
   <string name="country_PL">Poland</string>
   <string name="country_GB">UK</string>
   <string name="country_US">USA</string>
+  <string name="channel_stores">At a store</string>
+  <string name="at_store">You\'re at %1$s</string>
+  <plurals name="to_buy_n">
+    <item quantity="one">%d thing to buy</item>
+    <item quantity="other">%d things to buy</item>
+  </plurals>
+  <string name="which_store">Which store are you in?</string>
+  <string name="which_store_hint">I\'ll remember this place and remind you what to buy when you\'re back.</string>
+  <string name="not_now">Not now</string>
+  <string name="never_ask">Never ask</string>
+  <string name="background_title">Reminders at the store</string>
+  <string name="background_hint">To remind you when you\'re at %1$s again, allow location “All the time” for Clever Lists in the next screen.</string>
+  <string name="allow">Allow</string>
+  <string name="ask_store">Ask which store I\'m in when I tick items</string>
+  <string name="store_reminders">Remind me what to buy when I\'m at a remembered store</string>
+  <string name="reminders_need_location">Needs location “All the time”.</string>
+  <string name="places">Remembered places</string>
+  <string name="places_none">No places yet. Tick items in this store and pick it when asked.</string>
+  <string name="place_added">Added %1$s</string>
+  <string name="here_now">Remember it here</string>
 </resources>

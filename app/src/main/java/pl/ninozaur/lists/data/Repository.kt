@@ -82,7 +82,7 @@ class Repository(context: Context) {
 
   /** Deletes a store; its items stay on the lists, for any store. */
   suspend fun deleteStore(id: Long) = db.withTransaction {
-    dao.unassignItems(id); dao.unassignProducts(id); dao.deleteStore(id)
+    dao.unassignItems(id); dao.unassignProducts(id); dao.deletePlacesOf(id); dao.deleteStore(id)
   }
 
   suspend fun createList(name: String, kind: ListKind): Long =
@@ -244,6 +244,24 @@ class Prefs(context: Context) {
     sp.edit().putString("country", c.code).apply()
     _country.value = c
   }
+
+  /** Don't ask which store we're in when ticking items. */
+  var neverAskStore: Boolean
+    get() = sp.getBoolean("neverAskStore", false)
+    set(v) { sp.edit().putBoolean("neverAskStore", v).apply() }
+
+  /** When it last asked (or knew) which store we're in. */
+  var lastStoreAsk: Long
+    get() = sp.getLong("lastStoreAsk", 0)
+    set(v) { sp.edit().putLong("lastStoreAsk", v).apply() }
+
+  /** Notify on arriving at a remembered store. */
+  var storeNotifications: Boolean
+    get() = sp.getBoolean("storeNotifications", true)
+    set(v) { sp.edit().putBoolean("storeNotifications", v).apply() }
+
+  fun lastNotified(storeId: Long) = sp.getLong("notified_$storeId", 0)
+  fun setNotified(storeId: Long, at: Long) = sp.edit().putLong("notified_$storeId", at).apply()
 
   var storesSeeded: Boolean
     get() = sp.getBoolean("storesSeeded", false)

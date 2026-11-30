@@ -111,4 +111,26 @@
   <string name="country_PL">Polska</string>
   <string name="country_GB">Wlk. Brytania</string>
   <string name="country_US">USA</string>
+  <string name="channel_stores">W sklepie</string>
+  <string name="at_store">Jesteś w: %1$s</string>
+  <plurals name="to_buy_n">
+    <item quantity="one">%d rzecz do kupienia</item>
+    <item quantity="few">%d rzeczy do kupienia</item>
+    <item quantity="many">%d rzeczy do kupienia</item>
+    <item quantity="other">%d rzeczy do kupienia</item>
+  </plurals>
+  <string name="which_store">W jakim sklepie jesteś?</string>
+  <string name="which_store_hint">Zapamiętam to miejsce i przypomnę, co kupić, gdy tu wrócisz.</string>
+  <string name="not_now">Nie teraz</string>
+  <string name="never_ask">Nie pytaj więcej</string>
+  <string name="background_title">Przypomnienia w sklepie</string>
+  <string name="background_hint">Żeby przypomnieć Ci o zakupach, gdy znów będziesz w: %1$s, zezwól na następnym ekranie na lokalizację „Zawsze”.</string>
+  <string name="allow">Zezwól</string>
+  <string name="ask_store">Pytaj, w jakim sklepie jestem, gdy odhaczam</string>
+  <string name="store_reminders">Przypominaj, co kupić, gdy jestem w zapamiętanym sklepie</string>
+  <string name="reminders_need_location">Wymaga lokalizacji „Zawsze”.</string>
+  <string name="places">Zapamiętane miejsca</string>
+  <string name="places_none">Brak. Odhacz coś w tym sklepie i wybierz go, gdy zapytam.</string>
+  <string name="place_added">Dodano: %1$s</string>
+  <string name="here_now">Zapamiętaj tutaj</string>
 </resources>

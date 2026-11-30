@@ -21,6 +21,7 @@ class App : Application() {
     repo = Repository(this)
     if (!languageChosen()) firstRun(if (Locale.getDefault().language == "pl") "pl" else "en")
     scope.launch { repo.seedStores() }
+    scope.launch { pl.ninozaur.lists.places.StorePlaces.sync(this@App, repo) }
   }
 
   /** First start: the app takes the phone's language (Polish, or else English), and gets one

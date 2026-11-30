@@ -32,6 +32,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import pl.ninozaur.lists.R
 import pl.ninozaur.lists.data.StoreEntity
+import pl.ninozaur.lists.data.StorePlaceEntity
 import pl.ninozaur.lists.smart.Chain
 import pl.ninozaur.lists.smart.Chains
 import pl.ninozaur.lists.smart.productKey
@@ -157,14 +158,36 @@ fun AddStoreSheet(country: Country, have: List<StoreEntity>, dismiss: () -> Unit
   }
 }
 
-/** Renaming or deleting a store. */
+/** Renaming or deleting a store, and the places it's remembered at. */
 @Composable
-fun StoreDialog(store: StoreEntity, dismiss: () -> Unit, rename: (String) -> Unit, delete: () -> Unit) {
+fun StoreDialog(
+  store: StoreEntity, places: List<StorePlaceEntity>, dismiss: () -> Unit, rename: (String) -> Unit, delete: () -> Unit,
+  forgetPlace: (StorePlaceEntity) -> Unit, rememberHere: () -> Unit,
+) {
   var name by remember { mutableStateOf(store.name) }
   AlertDialog(dismiss,
     icon = { StoreLogo(store.name, store.chain, 40.dp) },
     title = { Text(stringResource(R.string.store)) },
-    text = { OutlinedTextField(name, { name = it }, singleLine = true) },
+    text = {
+      Column(Modifier.verticalScroll(rememberScrollState())) {
+        OutlinedTextField(name, { name = it }, singleLine = true)
+        Spacer(Modifier.height(16.dp))
+        Text(stringResource(R.string.places), style = MaterialTheme.typography.titleSmall)
+        if (places.isEmpty()) Text(stringResource(R.string.places_none), style = MaterialTheme.typography.bodySmall,
+          color = MaterialTheme.colorScheme.onSurfaceVariant)
+        places.forEach { p ->
+          Row(verticalAlignment = Alignment.CenterVertically) {
+            Icon(Icons.Default.Place, null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.primary)
+            Spacer(Modifier.width(8.dp))
+            Text("%.4f, %.4f".format(p.lat, p.lng), Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
+            IconButton({ forgetPlace(p) }) { Icon(Icons.Default.Close, stringResource(R.string.forget)) }
+          }
+        }
+        TextButton(rememberHere) {
+          Icon(Icons.Default.MyLocation, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(stringResource(R.string.here_now))
+        }
+      }
+    },
     confirmButton = { TextButton({ if (name.isNotBlank()) rename(name.trim()) }) { Text(stringResource(R.string.save)) } },
     dismissButton = {
       Row {

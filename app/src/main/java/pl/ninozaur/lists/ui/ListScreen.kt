@@ -77,6 +77,8 @@ fun ListScreen(repo: Repository, listId: Long, back: () -> Unit) {
   val storeById = stores.associateBy { it.id }
   // Each item is in a store's section; those not put in one are in the grocery store.
   val storeOf = { item: ItemEntity -> placeOf(item.storeId, item.category, storeById) }
+  // Ticking the first thing in a while: which store are we in?
+  val askStore = rememberStoreAsk(repo)
 
   // Adding: text typed or said is split into items. One snackbar per add, with undo.
   val addedText = @Composable { n: Int -> pluralStringResource(R.plurals.added_n, n, n) }
@@ -200,7 +202,10 @@ fun ListScreen(repo: Repository, listId: Long, back: () -> Unit) {
       val row: @Composable (ItemEntity) -> Unit = { item ->
         ItemRow(item, uiPolish, if (shopping) storeById else null, storeOf(item),
           move = { to -> scope.launch { repo.moveToStore(item, to) } },
-          toggle = { scope.launch { repo.setChecked(item, !item.checked) } },
+          toggle = {
+            if (shopping && !item.checked) askStore()
+            scope.launch { repo.setChecked(item, !item.checked) }
+          },
           edit = { editing = item },
           delete = { scope.launch { repo.dao.deleteItems(listOf(item.id)) } })
       }

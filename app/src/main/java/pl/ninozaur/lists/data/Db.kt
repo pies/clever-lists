@@ -54,6 +54,16 @@ data class ProductEntity(
   @ColumnInfo(defaultValue = "NULL") val storeId: Long? = null,
 )
 
+/** Where one of the user's stores is: a shop of it they said they were in. */
+@Entity(tableName = "store_places", indices = [Index("storeId")])
+data class StorePlaceEntity(
+  @PrimaryKey(autoGenerate = true) val id: Long = 0,
+  val storeId: Long,
+  val lat: Double,
+  val lng: Double,
+  val createdAt: Long = System.currentTimeMillis(),
+)
+
 /** A shop the user buys in. [chain] is a [pl.ninozaur.lists.smart.Chain] id, for its logo. */
 @Entity(tableName = "stores")
 data class StoreEntity(
@@ -125,14 +135,26 @@ interface ListDao {
   @Query("DELETE FROM stores WHERE id = :id") suspend fun deleteStore(id: Long)
   @Query("UPDATE items SET storeId = NULL WHERE storeId = :id") suspend fun unassignItems(id: Long)
   @Query("UPDATE products SET storeId = NULL WHERE storeId = :id") suspend fun unassignProducts(id: Long)
+
+  @Query("SELECT * FROM store_places") suspend fun places(): List<StorePlaceEntity>
+  @Query("SELECT * FROM store_places ORDER BY createdAt") fun placesFlow(): Flow<List<StorePlaceEntity>>
+  @Query("SELECT * FROM store_places WHERE id = :id") suspend fun place(id: Long): StorePlaceEntity?
+  @Insert suspend fun insertPlace(p: StorePlaceEntity): Long
+  @Query("DELETE FROM store_places WHERE id = :id") suspend fun deletePlace(id: Long)
+  @Query("DELETE FROM store_places WHERE storeId = :storeId") suspend fun deletePlacesOf(storeId: Long)
+  @Query("SELECT * FROM stores WHERE id = :id") suspend fun store(id: Long): StoreEntity?
+
+  /** Everything still to buy, on every shopping list. */
+  @Query("SELECT i.* FROM items i JOIN lists l ON l.id = i.listId WHERE l.kind = 'SHOPPING' AND NOT i.checked ORDER BY i.listId, i.position")
+  suspend fun openShoppingItems(): List<ItemEntity>
   @Query("SELECT * FROM products WHERE key LIKE :prefix || '%' OR key LIKE '% ' || :prefix || '%' ORDER BY uses DESC, lastUsed DESC LIMIT 8")
   suspend fun suggest(prefix: String): List<ProductEntity>
 }
 
 @Database(
-  entities = [ListEntity::class, ItemEntity::class, ProductEntity::class, AliasEntity::class, StoreEntity::class],
-  version = 3,
-  autoMigrations = [AutoMigration(from = 1, to = 2), AutoMigration(from = 2, to = 3)],
+  entities = [ListEntity::class, ItemEntity::class, ProductEntity::class, AliasEntity::class, StoreEntity::class, StorePlaceEntity::class],
+  version = 4,
+  autoMigrations = [AutoMigration(from = 1, to = 2), AutoMigration(from = 2, to = 3), AutoMigration(from = 3, to = 4)],
 )
 @TypeConverters(Converters::class)
 abstract class AppDb : RoomDatabase() {
