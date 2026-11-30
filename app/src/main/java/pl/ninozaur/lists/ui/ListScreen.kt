@@ -40,6 +40,7 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import kotlinx.coroutines.launch
@@ -200,7 +201,8 @@ fun ListScreen(repo: Repository, listId: Long, back: () -> Unit) {
     }
     LazyColumn(Modifier.fillMaxSize().padding(pad), contentPadding = PaddingValues(bottom = 16.dp)) {
       val row: @Composable (ItemEntity) -> Unit = { item ->
-        ItemRow(item, uiPolish, if (shopping) storeById else null, storeOf(item),
+        // Under a store's header (open shopping items) rows sit further in, so the stores stand out.
+        ItemRow(item, uiPolish, if (shopping) storeById else null, storeOf(item), indent = if (shopping && !item.checked) 16.dp else 0.dp,
           move = { to -> scope.launch { repo.moveToStore(item, to) } },
           toggle = {
             if (shopping && !item.checked) askStore()
@@ -275,7 +277,7 @@ private fun StoreHeader(id: Long, stores: Map<Long, StoreEntity>, count: Int) {
 
 @Composable
 private fun SectionHeader(text: String) {
-  Text(text, Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surface).padding(16.dp, 14.dp, 16.dp, 4.dp),
+  Text(text, Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surface).padding(32.dp, 14.dp, 16.dp, 4.dp),
     style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.SemiBold)
 }
 
@@ -284,7 +286,7 @@ private fun SectionHeader(text: String) {
 private fun ItemRow(
   item: ItemEntity, polish: Boolean,
   /** Stores it can be moved to, by holding it; null on to-do lists. */
-  stores: Map<Long, StoreEntity>?, place: Long, move: (Long) -> Unit,
+  stores: Map<Long, StoreEntity>?, place: Long, indent: Dp, move: (Long) -> Unit,
   toggle: () -> Unit, edit: () -> Unit, delete: () -> Unit,
 ) {
   val state = rememberSwipeToDismissBoxState()
@@ -303,7 +305,7 @@ private fun ItemRow(
     Row(Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surface)
       .combinedClickable(onClick = edit, onLongClick = if (stores == null) null else ({
         haptics.performHapticFeedback(HapticFeedbackType.LongPress); moving = true }))
-      .padding(start = 4.dp, end = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+      .padding(start = 4.dp + indent, end = 16.dp), verticalAlignment = Alignment.CenterVertically) {
       Checkbox(item.checked, { toggle() })
       Text(item.name, Modifier.weight(1f).padding(vertical = 12.dp), style = MaterialTheme.typography.bodyLarge,
         textDecoration = if (item.checked) TextDecoration.LineThrough else null,
