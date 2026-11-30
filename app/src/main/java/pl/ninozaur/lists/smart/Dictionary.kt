@@ -20,6 +20,9 @@ package pl.ninozaur.lists.smart
 class Entry(val category: Category, val pl: List<String>, val en: List<String>, val brand: Boolean = false, val learned: Boolean = false) {
   /** All sections it can be in; more than one only for brands. */
   var categories: Set<Category> = setOf(category)
+  /** Forms (as [productKey]s) that are another grammatical case of a name ("farbę do ścian"): said,
+   *  but not how it's written. Marked "~" in products.txt. */
+  var oblique: Set<String> = emptySet()
 
   fun display(polish: Boolean) = (if (polish) pl.firstOrNull() else en.firstOrNull()) ?: pl.firstOrNull() ?: en.first()
 }
@@ -112,7 +115,8 @@ object Dictionary {
         }
         forms.map { if ('#' in it) it.substringBefore('#').trim() else it }.distinct()
       }
-      entries += Entry(category, sides[0], sides.getOrElse(1) { emptyList() })
+      val oblique = sides[0].filter { it.startsWith("~") }.map { productKey(it) }.toSet()
+      entries += Entry(category, sides[0].map { it.removePrefix("~") }, sides.getOrElse(1) { emptyList() }).also { it.oblique = oblique }
     }
     val brandEntries = linkedMapOf<String, Entry>()
     var anyCategory = false

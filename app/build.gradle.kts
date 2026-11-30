@@ -61,3 +61,8 @@ dependencies {
   testImplementation(libs.junit)
   testImplementation(libs.kotlinx.coroutines.test)
 }
+
+// Unit tests read the dictionary and logos from the assets folder: rerun them when it changes.
+tasks.withType<Test>().configureEach {
+  inputs.dir("src/main/assets").withPropertyName("assets").withPathSensitivity(PathSensitivity.RELATIVE)
+}

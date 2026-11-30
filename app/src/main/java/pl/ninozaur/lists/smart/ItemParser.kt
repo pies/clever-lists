@@ -61,10 +61,15 @@ object ItemParser {
     // A product line after its brand: "Jacobs Kronung", "Coca-Cola Zero".
     if (prev != null && Matcher.all(words.map { it.norm }).lastOrNull()?.let { it.form.entry.brand && it.start + it.length == words.size } == true) return true
     if (words.isNotEmpty() && t.raw.first().isUpperCase()) return true  // a brand: "kawa Lavazza"
+    if (words.isNotEmpty() && t.raw.any { it.isDigit() }) return true  // a model or size: "żarówka e27", "baterie 9v"
     if (!polish) return false  // English descriptions come before the product
     val closed = words.any { it.norm in joiners }
     return if (closed) genitive.matches(t.norm) else adjective.matches(t.norm)
   }
+
+  /** English words ending in "s" that say who a product is for, not a product: "kids socks". */
+  private val englishWho = setOf("kids", "kid's", "kids'", "childrens", "children's", "womens", "women's", "mens", "men's",
+    "girls", "girls'", "boys", "boys'", "ladies", "ladies'", "babys", "baby's", "dogs", "cats", "pets")
 
   private val englishHeads = setOf(
     "juice", "sauce", "jam", "butter", "cheese", "chips", "crisps", "soup", "cream", "paste", "powder", "oil",
@@ -74,7 +79,14 @@ object ItemParser {
   )
 
   private sealed interface Tok
-  private data class Word(val raw: String, val norm: String) : Tok
+  /** [hyphen]: written joined to the word before by a hyphen ("usb-c" is "usb" and "c"). */
+  private data class Word(val raw: String, val norm: String, val hyphen: Boolean = false) : Tok
+
+  /** Words as written, hyphenated ones joined again. */
+  private fun written(ws: List<Word>): List<String> = ws.fold(mutableListOf()) { out, w ->
+    if (w.hyphen && out.isNotEmpty()) out[out.lastIndex] = out.last() + "-" + w.raw else out += w.raw
+    out
+  }
   private data class Num(val value: Double, val raw: String) : Tok
   private data object Sep : Tok
 
@@ -89,15 +101,20 @@ object ItemParser {
       else if (Measure.fromSpoken(norm(m.groupValues[2])) != null) sequenceOf(m.groupValues[1], m.groupValues[2])
       else sequenceOf("\u0000$t")
     }.toList()
-    return raw.map { t ->
-      when {
+    return raw.flatMap { t ->
+      // Hyphenated words are matched word by word, as the dictionary's forms are ("usb-c", "coca-cola").
+      if ('-' in t && t.first() != '\u0000' && !t.first().isDigit()) {
+        val parts = t.split('-').filter { it.isNotEmpty() }
+        if (parts.size > 1) return@flatMap parts.mapIndexed { i, p -> Word(p, norm(p), hyphen = i > 0) }
+      }
+      listOf(when {
         t.first() == '\u0000' -> t.drop(1).let { Word(it, norm(it)) }
         t.first().isDigit() && '/' in t -> t.split('/').let { (a, b) -> Num(a.toDouble() / b.toDouble().coerceAtLeast(1.0), t) }
         t.first().isDigit() -> Num(t.replace(',', '.').toDouble(), t)
         t in setOf(",", ";", ".", "!", "?", "\n") -> Sep
         t == "×" -> Word(t, "x")
         else -> Word(t, norm(t).replace("’", "'"))
-      }
+      })
     }
   }
 
@@ -183,7 +200,7 @@ object ItemParser {
             // are not ("pełnotłuste mleko", "goat cheese").
             val lonePrefix = !hasProduct && !joined && words.isNotEmpty() && words.any { w ->
               w.norm !in fillers && w.norm !in joiners && !w.raw.first().isUpperCase() &&
-                if (polish) !adjective.matches(w.norm) else w.norm.endsWith("s") && !w.norm.endsWith("ss")
+                if (polish) !adjective.matches(w.norm) else w.norm.endsWith("s") && !w.norm.endsWith("ss") && w.norm !in englishWho
             }
             if (lonePrefix) flush()
             if (hasProduct && !joined && !englishCompound) {
@@ -289,6 +306,14 @@ object ItemParser {
     val norms = kept.map { it.norm }
     // Exactly something the user taught: write it their way ("kale sony" → "Kalesony").
     Matcher.at(norms, 0)?.takeIf { it.form.entry.learned && it.length == norms.size }?.let { return it.form.entry.pl.first().capitalised() }
+    // A product said in another case ("farbę do ścian", "żarówek led"): write its name ("farba do ścian").
+    if (polish && norms.size > 1) Matcher.at(norms, 0)?.takeIf { it.exact && !it.form.entry.brand }?.let { m ->
+      val said = norms.take(m.length)
+      if (said.joinToString(" ") in m.form.entry.oblique) {
+        val name = m.form.entry.pl.firstOrNull { f -> productKey(f) !in m.form.entry.oblique && sameWords(productKey(f).split(" "), said) }
+        if (name != null) return (listOf(name) + written(kept.drop(m.length))).joinToString(" ").capitalised()
+      }
+    }
     // One known word said in another grammatical form ("jabłek", "kawę"): write its list form.
     val text = if (norms.size == 1) listForm(norms[0]) ?: kept[0].raw else {
       // Brands in their own spelling ("coca cola" → "Coca-Cola"), other words as said.
@@ -297,7 +322,7 @@ object ItemParser {
       while (j < kept.size) {
         val m = Matcher.at(norms, j)
         if (m != null && m.exact && m.form.entry.brand) { out += m.form.entry.pl.first(); j += m.length }
-        else { out += kept[j].raw; j++ }
+        else { if (kept[j].hyphen && out.isNotEmpty()) out[out.lastIndex] += "-" + kept[j].raw else out += kept[j].raw; j++ }
       }
       (if (polish) nominative(out) else out).joinToString(" ")
     }
@@ -324,6 +349,11 @@ object ItemParser {
       else -> w
     }
     return listOf(head) + words.drop(1).map { if (it.first().isLowerCase()) adjective(it) else it }
+  }
+
+  /** Two phrases are the same words in other cases: "farbę do ścian" ~ "farba do ścian". */
+  private fun sameWords(a: List<String>, b: List<String>) = a.size == b.size && a.zip(b).all { (x, y) ->
+    val n = minOf(3, x.length, y.length); x.take(n) == y.take(n)
   }
 
   /** The first listed form of the same word: shares its beginning, unlike a synonym ("kartofle"). */
