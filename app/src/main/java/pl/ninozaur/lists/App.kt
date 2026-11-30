@@ -17,12 +17,10 @@ class App : Application() {
 
   override fun onCreate() {
     super.onCreate()
-    Dictionary.source = {
-      assets.open("products.txt").bufferedReader().readText() to assets.open("brands.txt").bufferedReader().readText()
-    }
+    Dictionary.source = { name -> runCatching { assets.open(name).bufferedReader().readText() }.getOrNull() }
     repo = Repository(this)
     if (!languageChosen()) firstRun(if (Locale.getDefault().language == "pl") "pl" else "en")
-    scope.launch { repo.seedStores(AppLanguage.effective(this@App) == "pl") }
+    scope.launch { repo.seedStores() }
   }
 
   /** First start: the app takes the phone's language (Polish, or else English), and gets one

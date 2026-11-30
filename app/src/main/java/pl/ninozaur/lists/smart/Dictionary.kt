@@ -1,7 +1,8 @@
 package pl.ninozaur.lists.smart
 
 /**
- * Known products and brands, read from `assets/products.txt` and `assets/brands.txt`.
+ * Known products and brands, read from `assets/products.txt`, `assets/brands.txt` (sold everywhere)
+ * and `assets/brands_<country>.txt` (sold in the user's [country]: "Łaciate" in Poland, "Cathedral City" in the UK).
  *
  * products.txt: under a `# CATEGORY` heading, one product per line, "Polish forms | English forms",
  * forms separated by commas. The first form on each side is how the product is written on the
@@ -32,8 +33,12 @@ class Form(val words: List<String>, val polish: Boolean, val entry: Entry)
 
 object Dictionary {
   @Volatile private var loaded: Loaded? = null
-  /** Gives the two files' text; set by the app (assets) or by tests (files). */
-  @Volatile var source: (() -> Pair<String, String>)? = null
+  /** Gives a data file's text by its name, or null if there's none; set by the app (assets) or by tests (files). */
+  @Volatile var source: ((String) -> String?)? = null
+
+  /** Whose brands are known. Changing it reloads the brands. */
+  @Volatile var country: Country = Country.PL
+    set(v) { if (v != field) { field = v; loaded = null } }
 
   private class Loaded(
     val entries: List<Entry>, val byFirstWord: Map<String, List<Form>>, val byStem: Map<String, List<Form>>,
@@ -42,8 +47,9 @@ object Dictionary {
 
   private fun data(): Loaded = loaded ?: synchronized(this) {
     loaded ?: run {
-      val (products, brands) = source?.invoke() ?: error("Dictionary.source isn't set")
-      parse(products, brands).also { loaded = it }
+      val read = source ?: error("Dictionary.source isn't set")
+      val brands = listOfNotNull(read("brands.txt"), read("brands_${country.code}.txt")).joinToString("\n# END\n")
+      parse(read("products.txt") ?: error("no products.txt"), brands).also { loaded = it }
     }
   }
 

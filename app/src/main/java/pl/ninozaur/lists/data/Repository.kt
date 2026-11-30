@@ -6,6 +6,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import pl.ninozaur.lists.smart.Categorizer
 import pl.ninozaur.lists.smart.Chains
+import pl.ninozaur.lists.smart.Country
+import pl.ninozaur.lists.smart.StoreKind
 import pl.ninozaur.lists.smart.Category
 import pl.ninozaur.lists.smart.Dictionary
 import pl.ninozaur.lists.smart.ItemParser
@@ -24,6 +26,14 @@ class Repository(context: Context) {
   private var learnedLoaded = false
   val categorizer = Categorizer { learned[it] }
   val prefs = Prefs(context)
+
+  init { Dictionary.country = prefs.country.value }
+
+  /** The country whose shops and brands the app knows. */
+  fun setCountry(c: Country) {
+    prefs.setCountry(c)
+    Dictionary.country = c
+  }
 
   private suspend fun loadLearned() {
     if (learnedLoaded) return
@@ -50,22 +60,22 @@ class Repository(context: Context) {
   private suspend fun storeWords(): Map<String, List<String>> =
     dao.stores().associate { s -> s.name to (Chains.byId(s.chain)?.let { listOf(it.name) + it.said } ?: emptyList()) }
 
-  /** First start (or the first after an update): the big Polish chains for Polish, none for English. */
-  suspend fun seedStores(polish: Boolean) {
+  /** First start (or the first after an update): the country's biggest grocery chains. */
+  suspend fun seedStores() {
     if (prefs.storesSeeded) return
     prefs.storesSeeded = true
-    if (!polish || dao.storeCount() > 0) return
-    Chains.starters.forEach { addStore(it) }
+    if (dao.storeCount() > 0) return
+    Chains.starters(prefs.country.value).forEach { addStore(it) }
   }
 
   /** Adds a store; a known chain's name gets its logo. */
   suspend fun addStore(name: String): Long {
-    val chain = Chains.find(name)
+    val chain = Chains.find(name, prefs.country.value)
     return dao.insertStore(StoreEntity(name = name, chain = chain?.id, position = (dao.stores().maxOfOrNull { it.position } ?: 0) + 1))
   }
 
   suspend fun renameStore(store: StoreEntity, name: String) =
-    dao.updateStores(listOf(store.copy(name = name, chain = Chains.find(name)?.id ?: store.chain)))
+    dao.updateStores(listOf(store.copy(name = name, chain = Chains.find(name, prefs.country.value)?.id ?: store.chain)))
 
   suspend fun reorderStores(stores: List<StoreEntity>) =
     dao.updateStores(stores.mapIndexed { i, s -> s.copy(position = i) })
@@ -191,8 +201,10 @@ class Repository(context: Context) {
     refreshLearned()
   }
 
-  /** Puts an item in a store (null: the grocery store); its product goes there from now on. */
-  suspend fun moveToStore(item: ItemEntity, storeId: Long?) = db.withTransaction {
+  /** Puts an item in a store, of the user's or generic (a [StoreKind] id); its product goes there from
+   *  now on. The generic shop for its section is stored as none, so it follows the section. */
+  suspend fun moveToStore(item: ItemEntity, place: Long) = db.withTransaction {
+    val storeId = place.takeIf { it != StoreKind.forCategory(Category.of(item.category)).id }
     dao.updateItem(item.copy(storeId = storeId))
     dao.product(item.key)?.let { dao.upsertProduct(it.copy(storeId = storeId)) }
   }
@@ -223,6 +235,15 @@ class Prefs(context: Context) {
   private val _order = MutableStateFlow(readOrder())
   /** Shop sections in the order the user walks through the shop. */
   val categoryOrder: StateFlow<List<Category>> = _order
+
+  private val _country = MutableStateFlow(Country.of(sp.getString("country", null)) ?: Country.default(java.util.Locale.getDefault()))
+  /** Whose shops and brands: the phone's country until chosen in Settings. */
+  val country: StateFlow<Country> = _country
+
+  fun setCountry(c: Country) {
+    sp.edit().putString("country", c.code).apply()
+    _country.value = c
+  }
 
   var storesSeeded: Boolean
     get() = sp.getBoolean("storesSeeded", false)

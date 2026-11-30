@@ -10,7 +10,11 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Storefront
+import androidx.compose.material.icons.filled.*
+import androidx.compose.ui.graphics.vector.ImageVector
+import pl.ninozaur.lists.smart.Category
+import pl.ninozaur.lists.smart.Country
+import pl.ninozaur.lists.smart.StoreKind
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -58,29 +62,68 @@ fun StoreLogo(name: String, chain: String?, size: Dp = 24.dp) {
   }
 }
 
-/** Items not put in a store go to a generic grocery store. */
-const val GROCERY = -1L
+/** A kind of shop's icon. */
+fun kindIcon(k: StoreKind): ImageVector = when (k) {
+  StoreKind.GROCERY -> Icons.Default.Storefront
+  StoreKind.DRUGSTORE -> Icons.Default.Spa
+  StoreKind.PHARMACY -> Icons.Default.LocalPharmacy
+  StoreKind.HOME -> Icons.Default.Chair
+  StoreKind.DIY -> Icons.Default.Handyman
+  StoreKind.ELECTRONICS -> Icons.Default.Devices
+  StoreKind.PETS -> Icons.Default.Pets
+  StoreKind.OFFICE -> Icons.Default.Edit
+  StoreKind.CLOTHES -> Icons.Default.Checkroom
+  StoreKind.TOYS -> Icons.Default.Toys
+  StoreKind.FUEL -> Icons.Default.LocalGasStation
+}
 
-/** The generic grocery store's badge: a shop front. */
 @Composable
-fun GroceryLogo(size: Dp = 24.dp) {
+fun kindLabel(k: StoreKind): String = stringResource(when (k) {
+  StoreKind.GROCERY -> R.string.kind_GROCERY
+  StoreKind.DRUGSTORE -> R.string.kind_DRUGSTORE
+  StoreKind.PHARMACY -> R.string.kind_PHARMACY
+  StoreKind.HOME -> R.string.kind_HOME
+  StoreKind.DIY -> R.string.kind_DIY
+  StoreKind.ELECTRONICS -> R.string.kind_ELECTRONICS
+  StoreKind.PETS -> R.string.kind_PETS
+  StoreKind.OFFICE -> R.string.kind_OFFICE
+  StoreKind.CLOTHES -> R.string.kind_CLOTHES
+  StoreKind.TOYS -> R.string.kind_TOYS
+  StoreKind.FUEL -> R.string.kind_FUEL
+})
+
+/** A generic shop's badge: its kind's icon. */
+@Composable
+fun KindLogo(k: StoreKind, size: Dp = 24.dp) {
   Box(Modifier.size(size).clip(RoundedCornerShape(size / 4)).background(MaterialTheme.colorScheme.primaryContainer),
     contentAlignment = Alignment.Center) {
-    Icon(Icons.Default.Storefront, null, Modifier.size(size * 0.7f), tint = MaterialTheme.colorScheme.onPrimaryContainer)
+    Icon(kindIcon(k), null, Modifier.size(size * 0.7f), tint = MaterialTheme.colorScheme.onPrimaryContainer)
   }
 }
 
-/** A store's badge, the grocery store's for null. */
+/** Where an item is bought: one of the user's stores (id ≥ 0) or a generic shop (a [StoreKind] id). */
 @Composable
-fun StoreLogo(store: StoreEntity?, size: Dp = 24.dp) {
-  if (store == null) GroceryLogo(size) else StoreLogo(store.name, store.chain, size)
+fun PlaceLogo(id: Long, stores: Map<Long, StoreEntity>, size: Dp = 24.dp) {
+  val store = stores[id]
+  if (store != null) StoreLogo(store.name, store.chain, size) else KindLogo(StoreKind.of(id) ?: StoreKind.GROCERY, size)
 }
 
-/** Adding stores: popular chains for the app's language (tap to add), or a name of one's own. */
+@Composable
+fun placeName(id: Long, stores: Map<Long, StoreEntity>): String =
+  stores[id]?.name ?: kindLabel(StoreKind.of(id) ?: StoreKind.GROCERY)
+
+/** Where an item is: its store if it has one (of the user's or generic), else the generic shop for its section. */
+fun placeOf(storeId: Long?, category: String?, stores: Map<Long, StoreEntity>): Long =
+  storeId?.takeIf { it in stores || StoreKind.of(it) != null } ?: StoreKind.forCategory(Category.of(category)).id
+
+/** Every place to buy in, in list order: the grocery store, the user's stores, the other kinds of shop. */
+fun placeOrder(stores: List<StoreEntity>): List<Long> =
+  listOf(StoreKind.GROCERY.id) + stores.sortedBy { it.position }.map { it.id } + StoreKind.entries.drop(1).map { it.id }
+
+/** Adding stores: popular chains in the user's country by kind (tap to add), or a name of one's own. */
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
-fun AddStoreSheet(have: List<StoreEntity>, dismiss: () -> Unit, add: (String) -> Unit) {
-  val polish = uiIsPolish()
+fun AddStoreSheet(country: Country, have: List<StoreEntity>, dismiss: () -> Unit, add: (String) -> Unit) {
   var name by remember { mutableStateOf("") }
   val taken = have.map { productKey(it.name) }.toSet()
   fun addOwn() { if (name.isNotBlank()) { add(name.trim()); name = "" } }
@@ -98,10 +141,16 @@ fun AddStoreSheet(have: List<StoreEntity>, dismiss: () -> Unit, add: (String) ->
         Spacer(Modifier.width(8.dp))
         FilledTonalButton(::addOwn, enabled = name.isNotBlank()) { Text(stringResource(R.string.add)) }
       }
-      Text(stringResource(R.string.popular_stores), style = MaterialTheme.typography.labelLarge)
-      FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-        Chains.forLanguage(polish).filter { productKey(it.name) !in taken }.forEach { c: Chain ->
-          AssistChip({ add(c.name) }, { Text(c.name) }, leadingIcon = { StoreLogo(c.name, c.id, 20.dp) })
+      Chains.forCountry(country).filter { productKey(it.name) !in taken }.groupBy { it.kind }.forEach { (kind, chains) ->
+        Row(verticalAlignment = Alignment.CenterVertically) {
+          Icon(kindIcon(kind), null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.primary)
+          Spacer(Modifier.width(8.dp))
+          Text(kindLabel(kind), style = MaterialTheme.typography.labelLarge)
+        }
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+          chains.forEach { c: Chain ->
+            AssistChip({ add(c.name) }, { Text(c.name) }, leadingIcon = { StoreLogo(c.name, c.id, 20.dp) })
+          }
         }
       }
     }
@@ -113,7 +162,7 @@ fun AddStoreSheet(have: List<StoreEntity>, dismiss: () -> Unit, add: (String) ->
 fun StoreDialog(store: StoreEntity, dismiss: () -> Unit, rename: (String) -> Unit, delete: () -> Unit) {
   var name by remember { mutableStateOf(store.name) }
   AlertDialog(dismiss,
-    icon = { StoreLogo(store, 40.dp) },
+    icon = { StoreLogo(store.name, store.chain, 40.dp) },
     title = { Text(stringResource(R.string.store)) },
     text = { OutlinedTextField(name, { name = it }, singleLine = true) },
     confirmButton = { TextButton({ if (name.isNotBlank()) rename(name.trim()) }) { Text(stringResource(R.string.save)) } },

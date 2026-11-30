@@ -41,6 +41,6 @@ class StoresTest {
 
   @Test fun chainsHaveLogos() {
     val dir = java.io.File("src/main/assets/stores")
-    (Chains.polish + Chains.english).forEach { c -> assert(java.io.File(dir, "${c.id}.png").exists()) { "no logo for ${c.id}" } }
+    Chains.all.forEach { c -> assert(java.io.File(dir, "${c.id}.png").exists()) { "no logo for ${c.id}" } }
   }
 }

@@ -32,6 +32,15 @@ fun categoryLabel(c: Category): String = stringResource(
     Category.PERSONAL -> R.string.cat_PERSONAL
     Category.BABY -> R.string.cat_BABY
     Category.PETS -> R.string.cat_PETS
+    Category.HEALTH -> R.string.cat_HEALTH
+    Category.HOME -> R.string.cat_HOME
+    Category.DIY -> R.string.cat_DIY
+    Category.GARDEN -> R.string.cat_GARDEN
+    Category.ELECTRONICS -> R.string.cat_ELECTRONICS
+    Category.OFFICE -> R.string.cat_OFFICE
+    Category.CLOTHES -> R.string.cat_CLOTHES
+    Category.TOYS -> R.string.cat_TOYS
+    Category.AUTO -> R.string.cat_AUTO
     Category.OTHER -> R.string.cat_OTHER
   }
 )
@@ -41,7 +50,9 @@ fun categoryEmoji(c: Category) = when (c) {
   Category.DAIRY -> "🧀"; Category.CHILLED -> "🧊"; Category.FROZEN -> "❄️"; Category.PANTRY -> "🥫"
   Category.SPICES -> "🧂"; Category.BREAKFAST -> "☕"; Category.SNACKS -> "🍫"; Category.DRINKS -> "🧃"
   Category.ALCOHOL -> "🍷"; Category.HOUSEHOLD -> "🧽"; Category.PERSONAL -> "🧴"; Category.BABY -> "🍼"
-  Category.PETS -> "🐾"; Category.OTHER -> "🛒"
+  Category.PETS -> "🐾"; Category.OTHER -> "🛒"; Category.HEALTH -> "💊"; Category.HOME -> "🏠"
+  Category.DIY -> "🔨"; Category.GARDEN -> "🌱"; Category.ELECTRONICS -> "🔌"; Category.OFFICE -> "✏️"
+  Category.CLOTHES -> "👕"; Category.TOYS -> "🧸"; Category.AUTO -> "🚗"
 }
 
 fun formatQty(q: Double, polish: Boolean): String =

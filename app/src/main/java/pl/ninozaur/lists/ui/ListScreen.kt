@@ -76,7 +76,7 @@ fun ListScreen(repo: Repository, listId: Long, back: () -> Unit) {
   val stores by repo.dao.storesFlow().collectAsState(initial = emptyList())
   val storeById = stores.associateBy { it.id }
   // Each item is in a store's section; those not put in one are in the grocery store.
-  val storeOf = { item: ItemEntity -> item.storeId?.takeIf { it in storeById } ?: GROCERY }
+  val storeOf = { item: ItemEntity -> placeOf(item.storeId, item.category, storeById) }
 
   // Adding: text typed or said is split into items. One snackbar per add, with undo.
   val addedText = @Composable { n: Int -> pluralStringResource(R.plurals.added_n, n, n) }
@@ -198,18 +198,19 @@ fun ListScreen(repo: Repository, listId: Long, back: () -> Unit) {
     }
     LazyColumn(Modifier.fillMaxSize().padding(pad), contentPadding = PaddingValues(bottom = 16.dp)) {
       val row: @Composable (ItemEntity) -> Unit = { item ->
-        ItemRow(item, uiPolish, if (shopping) stores else null,
+        ItemRow(item, uiPolish, if (shopping) storeById else null, storeOf(item),
           move = { to -> scope.launch { repo.moveToStore(item, to) } },
           toggle = { scope.launch { repo.setChecked(item, !item.checked) } },
           edit = { editing = item },
           delete = { scope.launch { repo.dao.deleteItems(listOf(item.id)) } })
       }
       if (shopping) {
-        // Stores in the user's order, the grocery store first; in each, the sections in shop order.
+        // The generic grocery store, the user's stores in their order, then other kinds of shop;
+        // in each, the sections in shop order.
         val byStore = open.groupBy(storeOf)
-        (listOf(GROCERY) + stores.map { it.id }).filter { it in byStore }.forEach { sid ->
+        placeOrder(stores).filter { it in byStore }.forEach { sid ->
           val inStore = byStore.getValue(sid)
-          stickyHeader(key = "s-$sid") { StoreHeader(storeById[sid], inStore.size) }
+          stickyHeader(key = "s-$sid") { StoreHeader(sid, storeById, inStore.size) }
           val groups = inStore.groupBy { Category.of(it.category) ?: Category.OTHER }
           order.filter { it in groups }.forEach { c ->
             item(key = "h-$sid-${c.name}") { SectionHeader("${categoryEmoji(c)}  ${categoryLabel(c)}") }
@@ -255,12 +256,12 @@ fun ListScreen(repo: Repository, listId: Long, back: () -> Unit) {
 }
 
 @Composable
-private fun StoreHeader(store: StoreEntity?, count: Int) {
+private fun StoreHeader(id: Long, stores: Map<Long, StoreEntity>, count: Int) {
   Surface(color = MaterialTheme.colorScheme.surfaceContainer, modifier = Modifier.fillMaxWidth()) {
     Row(Modifier.padding(16.dp, 10.dp), verticalAlignment = Alignment.CenterVertically) {
-      StoreLogo(store, 28.dp)
+      PlaceLogo(id, stores, 28.dp)
       Spacer(Modifier.width(12.dp))
-      Text(store?.name ?: stringResource(R.string.any_store), Modifier.weight(1f), style = MaterialTheme.typography.titleMedium,
+      Text(placeName(id, stores), Modifier.weight(1f), style = MaterialTheme.typography.titleMedium,
         fontWeight = FontWeight.SemiBold)
       Text("$count", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
@@ -278,7 +279,7 @@ private fun SectionHeader(text: String) {
 private fun ItemRow(
   item: ItemEntity, polish: Boolean,
   /** Stores it can be moved to, by holding it; null on to-do lists. */
-  stores: List<StoreEntity>?, move: (Long?) -> Unit,
+  stores: Map<Long, StoreEntity>?, place: Long, move: (Long) -> Unit,
   toggle: () -> Unit, edit: () -> Unit, delete: () -> Unit,
 ) {
   val state = rememberSwipeToDismissBoxState()
@@ -312,10 +313,9 @@ private fun ItemRow(
     if (stores != null) DropdownMenu(moving, { moving = false }, offset = DpOffset(48.dp, 0.dp)) {
       Text(stringResource(R.string.move_to), Modifier.padding(16.dp, 8.dp), style = MaterialTheme.typography.labelLarge,
         color = MaterialTheme.colorScheme.onSurfaceVariant)
-      val here = item.storeId?.takeIf { id -> stores.any { it.id == id } }
-      (listOf<StoreEntity?>(null) + stores).filter { it?.id != here }.forEach { st ->
-        DropdownMenuItem({ Text(st?.name ?: stringResource(R.string.any_store)) }, { moving = false; move(st?.id) },
-          leadingIcon = { StoreLogo(st, 24.dp) })
+      placeOrder(stores.values.toList()).filter { it != place }.forEach { id ->
+        DropdownMenuItem({ Text(placeName(id, stores)) }, { moving = false; move(id) },
+          leadingIcon = { PlaceLogo(id, stores, 24.dp) })
       }
     }
     }

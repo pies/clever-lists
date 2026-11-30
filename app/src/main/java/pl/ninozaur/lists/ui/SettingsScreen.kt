@@ -10,6 +10,7 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Close
 import pl.ninozaur.lists.data.StoreEntity
+import pl.ninozaur.lists.smart.Country
 import kotlinx.coroutines.launch
 import pl.ninozaur.lists.smart.Category
 import androidx.compose.material.icons.Icons
@@ -41,6 +42,7 @@ fun SettingsScreen(repo: Repository, back: () -> Unit) {
   val aliases by repo.dao.aliasesFlow().collectAsState(initial = emptyList())
   val stores by repo.dao.storesFlow().collectAsState(initial = emptyList())
   var addingStore by remember { mutableStateOf(false) }
+  val country by repo.prefs.country.collectAsState()
   var editingStore by remember { mutableStateOf<StoreEntity?>(null) }
   val scope = rememberCoroutineScope()
   val context = LocalContext.current
@@ -68,6 +70,18 @@ fun SettingsScreen(repo: Repository, back: () -> Unit) {
           }
         }
         Spacer(Modifier.height(16.dp))
+        Text(stringResource(R.string.country), style = MaterialTheme.typography.titleMedium)
+        Text(stringResource(R.string.country_hint), style = MaterialTheme.typography.bodySmall,
+          color = MaterialTheme.colorScheme.onSurfaceVariant)
+        val countries = listOf(Country.PL to R.string.country_PL, Country.GB to R.string.country_GB, Country.US to R.string.country_US)
+        SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
+          countries.forEachIndexed { i, (c, label) ->
+            SegmentedButton(country == c, { repo.setCountry(c) }, SegmentedButtonDefaults.itemShape(i, countries.size)) {
+              Text(stringResource(label), maxLines = 1)
+            }
+          }
+        }
+        Spacer(Modifier.height(16.dp))
         Row(verticalAlignment = Alignment.CenterVertically) {
           Text(stringResource(R.string.stores), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
           TextButton({ addingStore = true }) {
@@ -81,7 +95,7 @@ fun SettingsScreen(repo: Repository, back: () -> Unit) {
       item(key = "stores") {
         DragOrder(stores, key = { it.id }, listState = listState, viewport = listBounds,
           onMoved = { scope.launch { repo.reorderStores(it) } }, onClick = { editingStore = it },
-          leading = { StoreLogo(it, 28.dp) }) { it.name }
+          leading = { StoreLogo(it.name, it.chain, 28.dp) }) { it.name }
       }
       item {
         Spacer(Modifier.height(24.dp))
@@ -115,7 +129,7 @@ fun SettingsScreen(repo: Repository, back: () -> Unit) {
       }
     }
   }
-  if (addingStore) AddStoreSheet(stores, dismiss = { addingStore = false }) { name -> scope.launch { repo.addStore(name) } }
+  if (addingStore) AddStoreSheet(country, stores, dismiss = { addingStore = false }) { name -> scope.launch { repo.addStore(name) } }
   editingStore?.let { st ->
     StoreDialog(st, dismiss = { editingStore = null },
       rename = { n -> editingStore = null; scope.launch { repo.renameStore(st, n) } },

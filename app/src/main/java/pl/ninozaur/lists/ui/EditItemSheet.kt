@@ -17,6 +17,7 @@ import pl.ninozaur.lists.R
 import pl.ninozaur.lists.data.ItemEntity
 import pl.ninozaur.lists.data.Repository
 import pl.ninozaur.lists.smart.Category
+import pl.ninozaur.lists.smart.StoreKind
 import pl.ninozaur.lists.smart.Measure
 import pl.ninozaur.lists.smart.productKey
 
@@ -69,13 +70,14 @@ fun EditItemSheet(
           FilterChip(unit == null, { unit = null }, { Text(stringResource(R.string.no_unit)) })
           Measure.entries.forEach { u -> FilterChip(unit == u, { unit = u }, { Text(u.label(polish)) }) }
         }
-        if (stores.isNotEmpty()) {
-          Text(stringResource(R.string.store), style = MaterialTheme.typography.labelLarge)
-          FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            FilterChip(storeId == null, { storeId = null }, { Text(stringResource(R.string.any_store)) }, leadingIcon = { GroceryLogo(20.dp) })
-            stores.forEach { st ->
-              FilterChip(storeId == st.id, { storeId = st.id }, { Text(st.name) }, leadingIcon = { StoreLogo(st, 20.dp) })
-            }
+        // Where to buy it: the generic shop for its section until another is picked.
+        val storeMap = stores.associateBy { it.id }
+        val place = placeOf(storeId, category.name, storeMap)
+        Text(stringResource(R.string.store), style = MaterialTheme.typography.labelLarge)
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+          placeOrder(stores).forEach { id ->
+            FilterChip(place == id, { storeId = if (id == StoreKind.forCategory(category).id) null else id },
+              { Text(placeName(id, storeMap)) }, leadingIcon = { PlaceLogo(id, storeMap, 20.dp) })
           }
         }
         Text(stringResource(R.string.category), style = MaterialTheme.typography.labelLarge)
