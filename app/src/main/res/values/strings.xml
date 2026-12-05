@@ -124,7 +124,7 @@
   <string name="not_now">Not now</string>
   <string name="never_ask">Never ask</string>
   <string name="background_title">Reminders at the store</string>
-  <string name="background_hint">To remind you when you\'re at %1$s again, allow location “All the time” for Clever Lists in the next screen.</string>
+  <string name="background_disclosure">Clever Lists collects location data to remind you what to buy when you\'re at one of your saved stores, even when the app is closed or not in use.\n\nYour location stays on this phone and isn\'t sent anywhere. You can turn reminders off in Settings at any time.\n\nNext, choose location “Allow all the time” for Clever Lists.</string>
   <string name="allow">Allow</string>
   <string name="ask_store">Ask which store I\'m in when I tick items</string>
   <string name="store_reminders">Remind me what to buy when I\'m at a remembered store</string>

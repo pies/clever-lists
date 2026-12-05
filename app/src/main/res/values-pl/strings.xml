@@ -124,7 +124,7 @@
   <string name="not_now">Nie teraz</string>
   <string name="never_ask">Nie pytaj więcej</string>
   <string name="background_title">Przypomnienia w sklepie</string>
-  <string name="background_hint">Żeby przypomnieć Ci o zakupach, gdy znów będziesz w: %1$s, zezwól na następnym ekranie na lokalizację „Zawsze”.</string>
+  <string name="background_disclosure">Clever Lists zbiera dane o lokalizacji, żeby przypominać Ci, co kupić, gdy jesteś w jednym z zapamiętanych sklepów, nawet gdy aplikacja jest zamknięta lub nieużywana.\n\nTwoja lokalizacja zostaje na tym telefonie i nie jest nigdzie wysyłana. Przypomnienia możesz w każdej chwili wyłączyć w Ustawieniach.\n\nNastępnie wybierz dla Clever Lists lokalizację „Zezwalaj zawsze”.</string>
   <string name="allow">Zezwól</string>
   <string name="ask_store">Pytaj, w jakim sklepie jestem, gdy odhaczam</string>
   <string name="store_reminders">Przypominaj, co kupić, gdy jestem w zapamiętanym sklepie</string>

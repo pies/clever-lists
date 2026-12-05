@@ -59,6 +59,8 @@ fun SettingsScreen(repo: Repository, back: () -> Unit) {
   var permissionsChecked by remember { mutableIntStateOf(0) }
   val hasBackground = remember(permissionsChecked) { StorePlaces.hasLocation(context) && StorePlaces.hasBackground(context) }
   var hereFor by remember { mutableStateOf<StoreEntity?>(null) }
+  // The disclosure comes before any of the permission screens for reminders.
+  var disclosing by remember { mutableStateOf(false) }
   suspend fun rememberHere(store: StoreEntity) {
     StorePlaces.here(context)?.let { StorePlaces.remember(context, repo, store.id, it) }
   }
@@ -84,6 +86,7 @@ fun SettingsScreen(repo: Repository, back: () -> Unit) {
       Build.VERSION.SDK_INT >= 29 -> backgroundLauncher.launch(Manifest.permission.ACCESS_BACKGROUND_LOCATION)
     }
   }
+  if (disclosing) BackgroundLocationDisclosure(allow = { disclosing = false; allowReminders() }, dismiss = { disclosing = false })
   var appLanguage by remember { mutableStateOf(AppLanguage.effective(context).takeIf { it == "pl" } ?: "en") }
   val listState = rememberLazyListState()
   var listBounds by remember { mutableStateOf(Rect.Zero) }
@@ -148,13 +151,13 @@ fun SettingsScreen(repo: Repository, back: () -> Unit) {
           Switch(reminders, {
             reminders = it; repo.prefs.storeNotifications = it
             scope.launch { StorePlaces.sync(context, repo) }
-            if (it && !hasBackground) allowReminders()
+            if (it && !hasBackground) disclosing = true
           })
         }
         if (reminders && !hasBackground) Row(verticalAlignment = Alignment.CenterVertically) {
           Text(stringResource(R.string.reminders_need_location), Modifier.weight(1f), style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.error)
-          TextButton(::allowReminders) { Text(stringResource(R.string.allow)) }
+          TextButton({ disclosing = true }) { Text(stringResource(R.string.allow)) }
         }
       }
       item {

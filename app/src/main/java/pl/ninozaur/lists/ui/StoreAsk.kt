@@ -89,18 +89,14 @@ fun rememberStoreAsk(repo: Repository): () -> Unit {
   )
 
   remindersFor?.let { s ->
-    AlertDialog({ remindersFor = null },
-      icon = { StoreLogo(s.name, s.chain, 40.dp) },
-      title = { Text(stringResource(R.string.background_title)) },
-      text = { Text(stringResource(R.string.background_hint, s.name)) },
-      confirmButton = {
-        TextButton({
-          remindersFor = null
-          if (Build.VERSION.SDK_INT >= 33 && !StorePlaces.hasNotifications(context)) notifications.launch(Manifest.permission.POST_NOTIFICATIONS)
-          else askBackground()
-        }) { Text(stringResource(R.string.allow)) }
+    BackgroundLocationDisclosure(
+      allow = {
+        remindersFor = null
+        if (Build.VERSION.SDK_INT >= 33 && !StorePlaces.hasNotifications(context)) notifications.launch(Manifest.permission.POST_NOTIFICATIONS)
+        else askBackground()
       },
-      dismissButton = { TextButton({ remindersFor = null }) { Text(stringResource(R.string.not_now)) } },
+      dismiss = { remindersFor = null },
+      icon = { StoreLogo(s.name, s.chain, 40.dp) },
     )
   }
 
