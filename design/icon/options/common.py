@@ -1,5 +1,5 @@
 # Shared parts for the Clever Lists icon options: the bulb, glass, thread, glow, outline and metal
-# of Clever Audiobook Player (~/ai/audiobooks/design/icon/make_launcher.py, LOOK), drawn with
+# of Clever Audiobook Player (Clever Audiobooks' design/icon/make_launcher.py, LOOK), drawn with
 # absolute shapes only (no skew, filters or relative gradients), so a chosen option converts to
 # Android vector drawables the same way.
 import math

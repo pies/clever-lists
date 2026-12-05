@@ -35,24 +35,16 @@ fun rememberStoreAsk(repo: Repository): () -> Unit {
   val currentStores by rememberUpdatedState(stores)
   var asking by remember { mutableStateOf(false) }
   var waitingForLocation by remember { mutableStateOf<StoreEntity?>(null) }
-  var remindersFor by remember { mutableStateOf<StoreEntity?>(null) }
   val addedText = stringResource(R.string.place_added)
 
   suspend fun save(store: StoreEntity) {
     val at = StorePlaces.here(context) ?: return
     StorePlaces.remember(context, repo, store.id, at)
     Toast.makeText(context, String.format(addedText, store.name), Toast.LENGTH_SHORT).show()
-    if (repo.prefs.storeNotifications && (!StorePlaces.hasBackground(context) || !StorePlaces.hasNotifications(context))) remindersFor = store
-  }
-
-  val background = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
+    // Reminders, and the background location they need, are only offered in Settings.
     scope.launch { StorePlaces.sync(context, repo) }
   }
-  fun askBackground() {
-    if (Build.VERSION.SDK_INT >= 29 && !StorePlaces.hasBackground(context)) background.launch(Manifest.permission.ACCESS_BACKGROUND_LOCATION)
-    else scope.launch { StorePlaces.sync(context, repo) }
-  }
-  val notifications = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { askBackground() }
+
   val location = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { res ->
     val store = waitingForLocation
     waitingForLocation = null
@@ -87,18 +79,6 @@ fun rememberStoreAsk(repo: Repository): () -> Unit {
     confirmButton = { TextButton({ asking = false }) { Text(stringResource(R.string.not_now)) } },
     dismissButton = { TextButton({ asking = false; repo.prefs.neverAskStore = true }) { Text(stringResource(R.string.never_ask)) } },
   )
-
-  remindersFor?.let { s ->
-    BackgroundLocationDisclosure(
-      allow = {
-        remindersFor = null
-        if (Build.VERSION.SDK_INT >= 33 && !StorePlaces.hasNotifications(context)) notifications.launch(Manifest.permission.POST_NOTIFICATIONS)
-        else askBackground()
-      },
-      dismiss = { remindersFor = null },
-      icon = { StoreLogo(s.name, s.chain, 40.dp) },
-    )
-  }
 
   return remember {
     ask@{

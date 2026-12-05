@@ -73,7 +73,7 @@ def morfologik(words):
   for j in JARS:
     dst = os.path.join(cache, os.path.basename(j))
     if not os.path.exists(dst): urllib.request.urlretrieve("https://repo1.maven.org/maven2/" + j, dst)
-  java = os.path.join(os.environ.get("JAVA_HOME", "/usr/lib/jvm/java-21-openjdk-amd64"), "bin/java")
+  java = os.path.join(os.environ["JAVA_HOME"], "bin/java") if "JAVA_HOME" in os.environ else "java"  # Java 21 or later
   cp = ":".join(os.path.join(cache, os.path.basename(j)) for j in JARS)
   res = subprocess.run([java, "-cp", cp, os.path.join(ROOT, "tools/dictionary/Forms.java")],
                        input="\n".join(sorted(words)), capture_output=True, text=True, check=True)

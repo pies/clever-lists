@@ -16,10 +16,27 @@ Android shopping and to-do lists, in Polish and English.
   Polish dictionary, © 2016 Marcin Miłkowski, BSD license (`app/src/main/assets/products.LICENSE.txt`).
 - Store names and logos are trademarks of their owners. They are shown only so you can recognise the store.
 
+## Store reminders and permissions
+
+- **Microphone:** only while you dictate. Speech is recognised by the phone's speech service.
+- **Location:** when you tick items, the app can ask which store you're in and remember the place.
+  Store reminders (what to buy when you're at a remembered store) are off until you turn them on in
+  Settings, which then asks for location "Allow all the time" and notifications.
+- Your lists and places stay on the phone. The app has no internet access.
+- Starter stores (with their logos) are the biggest chains in Poland, the UK and the US; elsewhere you
+  add your own.
+
 ## Build
 
-Build: `JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64 ./gradlew assembleDebug testDebugUnitTest`
-Icon options: `design/icon` (not chosen yet; the launcher icon is a placeholder).
+You need JDK 21 and the Android SDK (API level 37).
+
+```sh
+./gradlew assembleDebug testDebugUnitTest
+adb install app/build/outputs/apk/debug/app-debug.apk
+```
+
+The product dictionary is `app/src/main/assets/products.txt`; `tools/dictionary/merge.py` rebuilds it
+(it needs Java 21: `java` on the PATH, or `JAVA_HOME`).
 
 ## License
 

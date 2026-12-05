@@ -64,7 +64,7 @@ class Repository(context: Context) {
   suspend fun seedStores() {
     if (prefs.storesSeeded) return
     prefs.storesSeeded = true
-    if (dao.storeCount() > 0) return
+    if (dao.storeCount() > 0 || !prefs.countryKnown) return
     Chains.starters(prefs.country.value).forEach { addStore(it) }
   }
 
@@ -236,6 +236,11 @@ class Prefs(context: Context) {
   /** Shop sections in the order the user walks through the shop. */
   val categoryOrder: StateFlow<List<Category>> = _order
 
+  /** The country was chosen, or the phone's is one the app has chains for. */
+  val countryKnown: Boolean get() = sp.contains("country") || java.util.Locale.getDefault().let {
+    it.country.uppercase() in setOf("PL", "GB", "UK", "IE", "US") || it.language == "pl"
+  }
+
   private val _country = MutableStateFlow(Country.of(sp.getString("country", null)) ?: Country.default(java.util.Locale.getDefault()))
   /** Whose shops and brands: the phone's country until chosen in Settings. */
   val country: StateFlow<Country> = _country
@@ -255,13 +260,17 @@ class Prefs(context: Context) {
     get() = sp.getLong("lastStoreAsk", 0)
     set(v) { sp.edit().putLong("lastStoreAsk", v).apply() }
 
-  /** How long after asking which store we're in not to ask again (no UI; set by hand for testing). */
-  val storeAskGap: Long get() = sp.getLong("storeAskGapMs", pl.ninozaur.lists.places.StorePlaces.ASK_GAP)
+  /** How long after asking which store we're in not to ask again (debug builds: storeAskGapMs, set by hand for testing). */
+  val storeAskGap: Long get() = if (pl.ninozaur.lists.BuildConfig.DEBUG) sp.getLong("storeAskGapMs", pl.ninozaur.lists.places.StorePlaces.ASK_GAP)
+    else pl.ninozaur.lists.places.StorePlaces.ASK_GAP
 
-  /** Notify on arriving at a remembered store. */
+  /** Notify on arriving at a remembered store. Off until turned on in Settings. */
   var storeNotifications: Boolean
-    get() = sp.getBoolean("storeNotifications", true)
+    get() = sp.getBoolean("storeNotifications", false)
     set(v) { sp.edit().putBoolean("storeNotifications", v).apply() }
+
+  /** Whether storeNotifications was ever set (installs from when it was on by default keep it on). */
+  val storeNotificationsSet: Boolean get() = sp.contains("storeNotifications")
 
   fun lastNotified(storeId: Long) = sp.getLong("notified_$storeId", 0)
   fun setNotified(storeId: Long, at: Long) = sp.edit().putLong("notified_$storeId", at).apply()

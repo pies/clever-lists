@@ -19,6 +19,8 @@ class App : Application() {
     super.onCreate()
     Dictionary.source = { name -> runCatching { assets.open(name).bufferedReader().readText() }.getOrNull() }
     repo = Repository(this)
+    // Store reminders used to be on by default: where background location was granted for them, they stay on.
+    if (!repo.prefs.storeNotificationsSet && pl.ninozaur.lists.places.StorePlaces.hasBackground(this)) repo.prefs.storeNotifications = true
     if (!languageChosen()) firstRun(if (Locale.getDefault().language == "pl") "pl" else "en")
     scope.launch { repo.seedStores() }
     scope.launch { pl.ninozaur.lists.places.StorePlaces.sync(this@App, repo) }
@@ -31,6 +33,8 @@ class App : Application() {
     val sp = getSharedPreferences("prefs", MODE_PRIVATE)
     sp.edit().putBoolean("languageChosen", true).apply()
     repo.prefs.setVoicePolish(language == "pl")
+    // The store question waits for a later shopping trip, not the first items ticked after installing.
+    repo.prefs.lastStoreAsk = System.currentTimeMillis()
     if (!sp.getBoolean("seeded", false)) {
       sp.edit().putBoolean("seeded", true).apply()
       val res = createConfigurationContext(Configuration(resources.configuration).apply { setLocale(Locale(language)) }).resources

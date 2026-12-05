@@ -39,7 +39,7 @@ class SpeechInput(private val context: Context, private val events: Events) {
   val available get() = SpeechRecognizer.isRecognitionAvailable(context)
 
   fun start(polish: Boolean) {
-    language = if (polish) "pl-PL" else "en-US"
+    language = if (polish) "pl-PL" else englishTag()
     active = true
     stopping = false
     silentRounds = 0
@@ -150,10 +150,13 @@ class SpeechInput(private val context: Context, private val events: Events) {
       error == SpeechRecognizer.ERROR_LANGUAGE_UNAVAILABLE
 
     fun fallbackIntent(polish: Boolean) = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
-      val lang = if (polish) "pl-PL" else "en-US"
+      val lang = if (polish) "pl-PL" else englishTag()
       putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
       putExtra(RecognizerIntent.EXTRA_LANGUAGE, lang)
       putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, lang)
     }
   }
 }
+
+/** English as spoken where the phone is set: en-GB, en-US, en-IE… (en-US when the phone isn't in English). */
+private fun englishTag(): String = java.util.Locale.getDefault().let { if (it.language == "en" && it.country.isNotEmpty()) "en-${it.country}" else "en-US" }
